@@ -35,23 +35,25 @@ const linkLabels: Record<keyof ProjectLinks, string> = {
   github: "GitHub",
 };
 
-/** Left label column + content, the same rhythm as Experience and Tech stack. */
-const rowClass = "grid gap-2 border-b border-border md:grid-cols-[12rem_minmax(0,1fr)] md:gap-8";
+/** 3-column label + 9-column content, the same rhythm as Experience and Tech stack. */
+const rowClass = "grid gap-2 border-b border-divider md:grid-cols-12 md:gap-grid";
+const labelClass = "md:col-span-3";
+const contentClass = "min-w-0 md:col-span-9";
 
 function Fact({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className={cn(rowClass, "py-4 md:items-center")}>
-      <dt className="text-label-md text-muted-foreground">{label}</dt>
-      <dd className="text-body-md text-foreground">{children}</dd>
+      <dt className={cn(labelClass, "text-label-md text-on-surface-muted")}>{label}</dt>
+      <dd className={cn(contentClass, "text-body-md text-on-surface")}>{children}</dd>
     </div>
   );
 }
 
 function ContentSection({ id, title, children }: { id: string; title: string; children: React.ReactNode }) {
   return (
-    <section aria-labelledby={id} className={cn(rowClass, "gap-4 py-12")}>
-      <h2 id={id} className="text-headline-sm">{title}</h2>
-      <div className="max-w-2xl text-body-md text-muted-foreground">{children}</div>
+    <section aria-labelledby={id} className={cn(rowClass, "gap-4 py-10 lg:py-12")}>
+      <h2 id={id} className={cn(labelClass, "text-headline-sm")}>{title}</h2>
+      <div className={cn(contentClass, "max-w-reading text-body-md text-on-surface-muted")}>{children}</div>
     </section>
   );
 }
@@ -67,14 +69,14 @@ export default async function ProjectDetailPage({ params }: Props) {
     .map((key) => ({ label: linkLabels[key], href: project.links[key] as string }));
 
   return (
-    <main className="mx-auto w-full max-w-6xl px-5 pb-16 pt-8 md:px-8 md:pt-16">
+    <main className="page-container pt-10 pb-section lg:pt-16">
       <JsonLd data={getProjectStructuredData(project)} />
       <header>
         <h1 className="text-headline-display">{project.title}</h1>
-        <p className="mt-6 max-w-2xl text-body-lg text-muted-foreground">{project.summary}</p>
+        <p className="mt-6 max-w-reading text-body-lg text-on-surface-muted">{project.summary}</p>
       </header>
 
-      <dl className="mt-12 border-t border-border">
+      <dl className="mt-12 border-t border-divider">
         <Fact label="Role">{project.role}</Fact>
         <Fact label="For">{project.context}</Fact>
         <Fact label="Year">{project.year}</Fact>
@@ -96,7 +98,7 @@ export default async function ProjectDetailPage({ params }: Props) {
       </dl>
 
       {(project.screens.length > 0 || project.video) && (
-        <div className="border-b border-border py-12">
+        <div className="flex flex-col gap-grid border-b border-divider py-10 lg:py-12">
           <ScreenGallery title={project.title} format={project.format} screens={project.screens} />
           {project.video && (
             <video
@@ -104,7 +106,7 @@ export default async function ProjectDetailPage({ params }: Props) {
               controls
               preload="metadata"
               aria-label={`${project.title} demo video`}
-              className="aspect-video w-full rounded-sm bg-tag"
+              className="aspect-video w-full rounded-lg bg-surface-neutral-1"
             />
           )}
         </div>
@@ -115,7 +117,7 @@ export default async function ProjectDetailPage({ params }: Props) {
       </ContentSection>
 
       <ContentSection id="built-heading" title="What I built">
-        <ul className="list-disc space-y-2 pl-6 marker:text-muted-foreground">
+        <ul className="list-disc space-y-2 pl-5 marker:text-outline">
           {project.built.map((item) => (
             <li key={item}>{item}</li>
           ))}
@@ -128,12 +130,15 @@ export default async function ProjectDetailPage({ params }: Props) {
         </ContentSection>
       )}
 
-      <nav aria-label="Next project" className="border-b border-border">
+      <nav aria-label="Next project" className="border-b border-divider">
         <Link href={`/projects/${nextProject.slug}`} className="group flex min-h-16 items-center justify-between gap-4 rounded-sm py-8">
-          <span className="text-label-md text-muted-foreground">Next project</span>
-          <span className="flex items-center gap-4 text-headline-sm text-foreground transition-colors duration-200 ease-standard group-hover:text-primary-text">
+          <span className="text-label-md text-on-surface-muted">Next project</span>
+          <span className="flex items-center gap-4 text-headline-sm text-on-surface underline-offset-4 group-hover:underline">
             {nextProject.title}
-            <ArrowRight aria-hidden="true" className="size-5" />
+            <ArrowRight
+              aria-hidden="true"
+              className="size-5 transition-transform duration-fast ease-standard group-hover:translate-x-0.5"
+            />
           </span>
         </Link>
       </nav>

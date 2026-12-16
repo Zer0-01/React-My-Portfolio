@@ -3,31 +3,36 @@
 import { useId, useState } from "react";
 import Image from "next/image";
 
+import { Surface } from "@/components/custom/Surface";
 import type { Project } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
 type ScreenGalleryProps = Pick<Project, "title" | "format" | "screens">;
 
 /** Mobile apps: every screen side by side at the real phone ratio (first three on small viewports).
-    All current phone captures are ~0.46 wide-to-tall, so one ratio fits them all. */
+    All current phone captures are ~0.46 wide-to-tall, so one ratio fits them all.
+    The gallery is one tonal level above its parent; each screen frame one level above that. */
 function MobileScreens({ title, screens }: Omit<ScreenGalleryProps, "format">) {
   return (
-    <ul className="grid grid-cols-3 gap-4 rounded-sm bg-tag p-4 sm:p-8 md:grid-cols-5">
-      {screens.map((src, index) => (
-        <li
-          key={src}
-          className={cn("relative aspect-[591/1280] overflow-hidden rounded-sm bg-surface", index >= 3 && "hidden md:block")}
-        >
-          <Image
-            src={src}
-            alt={`${title} screen ${index + 1} of ${screens.length}`}
-            fill
-            sizes="(min-width: 768px) 200px, 30vw"
-            className="object-cover"
-          />
-        </li>
-      ))}
-    </ul>
+    <Surface className="rounded-md p-4 sm:p-8">
+      <ul className="grid grid-cols-3 gap-4 md:grid-cols-5">
+        {screens.map((src, index) => (
+          <Surface
+            as="li"
+            key={src}
+            className={cn("relative aspect-[591/1280] overflow-hidden rounded-sm", index >= 3 && "hidden md:block")}
+          >
+            <Image
+              src={src}
+              alt={`${title} screen ${index + 1} of ${screens.length}`}
+              fill
+              sizes="(min-width: 768px) 200px, 30vw"
+              className="object-cover"
+            />
+          </Surface>
+        ))}
+      </ul>
+    </Surface>
   );
 }
 
@@ -37,8 +42,8 @@ function DesktopScreens({ title, screens }: Omit<ScreenGalleryProps, "format">) 
   const panelId = useId();
 
   return (
-    <div className="rounded-sm bg-tag p-4 sm:p-8">
-      <div id={panelId} className="relative aspect-video overflow-hidden rounded-sm bg-surface">
+    <Surface className="rounded-md p-4 sm:p-8">
+      <Surface id={panelId} className="relative aspect-video overflow-hidden rounded-sm">
         {/* Every screen stays mounted so each one is already loaded before it is shown.
             The selected screen fades in on top; the previous one hides only after that fade ends. */}
         {screens.map((src, index) => {
@@ -48,7 +53,7 @@ function DesktopScreens({ title, screens }: Omit<ScreenGalleryProps, "format">) 
               key={src}
               aria-hidden={!isSelected}
               className={cn(
-                "absolute inset-0 transition-opacity duration-150 ease-standard",
+                "absolute inset-0 transition-opacity duration-fast ease-standard",
                 isSelected ? "z-10 opacity-100" : "opacity-0 delay-150",
               )}
             >
@@ -62,7 +67,7 @@ function DesktopScreens({ title, screens }: Omit<ScreenGalleryProps, "format">) 
             </div>
           );
         })}
-      </div>
+      </Surface>
 
       <ul
         aria-label={`${title} screens`}
@@ -80,8 +85,8 @@ function DesktopScreens({ title, screens }: Omit<ScreenGalleryProps, "format">) 
                 aria-controls={panelId}
                 onClick={() => setSelected(index)}
                 className={cn(
-                  "relative block aspect-video w-full overflow-hidden rounded-sm border-2 bg-surface transition-colors duration-200 ease-standard",
-                  isSelected ? "border-primary-outline" : "border-transparent hover:border-muted-foreground",
+                  "relative block aspect-video w-full overflow-hidden rounded-xs border-2 transition-colors duration-fast ease-standard",
+                  isSelected ? "border-control-outline-primary" : "border-transparent hover:border-outline",
                 )}
               >
                 <Image src={src} alt="" fill sizes="80px" className="object-cover object-top" />
@@ -90,7 +95,7 @@ function DesktopScreens({ title, screens }: Omit<ScreenGalleryProps, "format">) 
           );
         })}
       </ul>
-    </div>
+    </Surface>
   );
 }
 

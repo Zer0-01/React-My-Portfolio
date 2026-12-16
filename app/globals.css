@@ -92,14 +92,6 @@
   --color-destructive: var(--error);
   --color-destructive-foreground: var(--error-container);
 
-  /* ---------- Legacy aliases (burgundy-era names, still used by components) ----------
-     Remove each one once no component references it. Do not use in new code. */
-  --color-surface: var(--surface-neutral-1); /* → surface-neutral-1 */
-  --color-primary-text: var(--link); /* → link */
-  --color-primary-outline: var(--control-outline-primary); /* → control-outline-primary */
-  --color-gold: var(--action-accent); /* → action-accent */
-  --color-tag: var(--surface-neutral-2); /* → surface-neutral-2 */
-
   /* ---------- Typography: families ---------- */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
@@ -226,6 +218,14 @@
       opacity: 0;
     }
   }
+}
+
+/* Centered page content: 1440px cap after the responsive page gutter → page-container */
+@utility page-container {
+  width: 100%;
+  max-width: --theme(--container-content);
+  margin-inline: auto;
+  padding-inline: var(--layout-margin);
 }
 
 /* ---------- Mode-independent layout and layering ---------- */

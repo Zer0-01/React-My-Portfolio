@@ -1,43 +1,23 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-import { ScreenGallery } from "@/components/custom/ScreenGallery";
-import { TechTagList } from "@/components/custom/TechTag";
-import { featuredSlugs, formatCredit, formatProjectType, getProject, projects, type Project } from "@/data/projects";
+import { PageSection } from "@/components/custom/PageSection";
+import { ProjectCard } from "@/components/custom/ProjectCard";
+import { featuredSlugs, formatProjectType, getProject, projects, type Project } from "@/data/projects";
 
 const featuredProjects = featuredSlugs
   .map((slug) => getProject(slug))
   .filter((project): project is Project => project !== undefined);
 const moreProjects = projects.filter(({ slug }) => !(featuredSlugs as readonly string[]).includes(slug));
 
-const linkClass =
-  "inline-flex min-h-11 items-center rounded-sm text-label-lg font-semibold text-primary-text underline-offset-4 hover:underline";
-
 export function SelectedWork() {
   return (
-    <section id="work" aria-labelledby="work-heading" className="w-full scroll-mt-24 py-16 md:py-24">
-      <h2 id="work-heading" className="text-headline-lg">Selected work</h2>
-
-      <ul className="mt-12 border-t border-border">
+    <PageSection id="work" title="Selected work">
+      {/* One card per row: the screen galleries need the full content width. */}
+      <ul className="flex flex-col gap-grid">
         {featuredProjects.map((project) => (
-          <li key={project.slug} className="border-b border-border py-12">
-            <article aria-labelledby={`${project.slug}-title`}>
-              <ScreenGallery title={project.title} format={project.format} screens={project.screens} />
-
-              <div className="mt-8 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2">
-                <h3 id={`${project.slug}-title`} className="text-headline-md">{project.title}</h3>
-                <p className="text-label-md text-muted-foreground">{formatCredit(project)}</p>
-              </div>
-              <p className="mt-4 max-w-2xl text-body-lg text-muted-foreground">{project.summary}</p>
-
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
-                <TechTagList technologies={project.technologies} label={`${project.title} technologies`} />
-                <Link href={`/projects/${project.slug}`} className={linkClass}>
-                  View project
-                  <span className="sr-only">: {project.title}</span>
-                </Link>
-              </div>
-            </article>
+          <li key={project.slug}>
+            <ProjectCard project={project} />
           </li>
         ))}
       </ul>
@@ -45,19 +25,22 @@ export function SelectedWork() {
       {moreProjects.length > 0 && (
         <div className="mt-16">
           <h3 className="text-headline-sm">More projects</h3>
-          <ul className="mt-6 border-t border-border">
+          <ul className="mt-6 border-t border-divider">
             {moreProjects.map((project) => (
-              <li key={project.slug} className="border-b border-border">
+              <li key={project.slug} className="border-b border-divider">
                 <Link
                   href={`/projects/${project.slug}`}
                   className="group flex min-h-16 items-center justify-between gap-4 rounded-sm py-4"
                 >
-                  <span className="text-label-lg font-semibold text-foreground transition-colors duration-200 ease-standard group-hover:text-primary-text">
+                  <span className="text-label-lg text-on-surface underline-offset-4 group-hover:underline">
                     {project.title}
                   </span>
-                  <span className="flex shrink-0 items-center gap-4 text-label-md text-muted-foreground">
+                  <span className="flex shrink-0 items-center gap-4 text-label-md text-on-surface-muted">
                     {formatProjectType(project)}
-                    <ArrowRight aria-hidden="true" className="size-4 transition-colors duration-200 ease-standard group-hover:text-primary-text" />
+                    <ArrowRight
+                      aria-hidden="true"
+                      className="size-4 transition-transform duration-fast ease-standard group-hover:translate-x-0.5"
+                    />
                   </span>
                 </Link>
               </li>
@@ -65,6 +48,6 @@ export function SelectedWork() {
           </ul>
         </div>
       )}
-    </section>
+    </PageSection>
   );
 }

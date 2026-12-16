@@ -30,6 +30,12 @@ const portfolioButtonVariants = cva(
           "border border-control-outline-neutral bg-transparent text-on-surface hover:bg-surface-neutral-2 active:bg-surface-neutral-3",
         /** Low-emphasis navigation or icon control. */
         ghost: "bg-transparent text-on-surface hover:bg-surface-neutral-2 active:bg-surface-neutral-3",
+        /** Ghost on an inverse petrol panel (floating nav, contact panel). */
+        "ghost-inverse":
+          "bg-transparent text-inverse-on-surface hover:bg-inverse-on-surface/10 active:bg-inverse-on-surface/15 focus-visible:outline-inverse-on-surface",
+        /** Outline on an inverse petrol panel. */
+        "outline-inverse":
+          "border border-inverse-muted bg-transparent text-inverse-on-surface hover:bg-inverse-on-surface/10 active:bg-inverse-on-surface/15 focus-visible:outline-inverse-on-surface",
       },
       size: {
         default: "min-h-control px-4 py-2 has-[>svg]:px-4",

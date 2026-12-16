@@ -26,7 +26,7 @@ app/                   # Routes: page.tsx (home), projects/[slug]/, layout.tsx, 
 components/ui/         # Base shadcn/ui primitives. Vendor code, do not edit
 components/custom/     # Wrappers, sections and layout (Hero, SiteHeader, PrimaryLinkButton, ...)
 data/                  # All content: profile, projects, experience, tech-stack, navigation
-lib/                   # utils.ts (cn), seo.ts, projectSeo.ts, ogImage.tsx, hooks (useActiveSection, useHeaderScroll)
+lib/                   # utils.ts (cn), seo.ts, projectSeo.ts, ogImage.tsx, hooks (useActiveSection)
 public/projects/<slug>/  # Project screenshots and media
 tests/                 # *.test.ts against the running dev server
 deploy/, Dockerfile    # Production container and deploy scripts
@@ -111,14 +111,24 @@ DESIGN.md suggests `components/shared/`, `layout/` and `sections/`. This repo us
 
 - **Done (step 1):** `app/globals.css` implements the DESIGN.md tokens. The theme follows Light, Dark and System (`defaultTheme="system"`). Inter, Space Grotesk and JetBrains Mono are loaded in `app/layout.tsx`.
 - **Done (step 2):** base wrappers in `components/custom/`:
-  - `PortfolioButton`: primary, accent, tonal, outline and ghost variants; `asChild` for links.
+  - `PortfolioButton`: primary, accent, tonal, outline and ghost variants, plus `ghost-inverse` and `outline-inverse` for petrol panels; `asChild` for links.
   - `ExternalLink`: a link that opens a new tab and tells screen readers.
   - `TechTag` and `TechTagList`.
   - `ThemeSwitcher`: a Light/Dark/System dropdown.
   - `Surface`: passes family and level to nested surfaces for tonal layering.
 
   Use these instead of styling a raw `Button` or `<a>` as a button.
-- **Legacy aliases:** `globals.css` keeps burgundy-era names (`surface`, `primary-text`, `primary-outline`, `gold`, `tag`) pointing at the new tokens. Never use them in new code. Replace them as each component is migrated, then delete the alias.
-- **Still legacy:** the section components (Hero, SiteHeader, SelectedWork, Experience, TechStack, ScreenGallery, SiteFooter, BrandMark, the project page) still use the old layouts and alias classes.
+- **Done (step 3):** every existing section uses the new design.
+  - `FloatingNav`: the petrol pill, which replaces `SiteHeader`.
+  - Bento `Hero`.
+  - `ProjectCard` in `SelectedWork`.
+  - `Experience` timeline and `TechStack`.
+  - `SiteFooter` with the inverse contact panel.
+  - The project page.
 
-Treat unmigrated components as legacy, not as the reference: follow DESIGN.md for new work.
+  Shared pieces: `BentoCard` (a `Surface` with card shape), `StatusBadge`, `PageSection` (anchor, section gap and heading), and the `page-container` utility in `globals.css`.
+
+  The legacy token aliases are gone. The favicon (`app/icon.svg`) and the OG images (`lib/ogImage.tsx`, which mirrors the hex values because image rendering can't read CSS variables) use the petrol palette.
+- **Not done:** `app/favicon.ico` is still the burgundy mark. Step 4 adds the DESIGN.md features that don't exist yet (about, education, contact form, project catalogue, 404, back to top, loading states).
+
+Follow DESIGN.md and the existing wrappers for new work.

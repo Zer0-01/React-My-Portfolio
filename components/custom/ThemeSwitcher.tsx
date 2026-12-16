@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ComponentProps } from "react";
 import { Monitor, Moon, Sun, SunMoon, type LucideIcon } from "lucide-react";
 import { useTheme } from "next-themes";
 
@@ -19,8 +19,14 @@ const themes: { value: string; label: string; Icon: LucideIcon }[] = [
   { value: "system", label: "System", Icon: Monitor },
 ];
 
+interface ThemeSwitcherProps {
+  /** Use "ghost-inverse" on the petrol navigation pill. */
+  triggerVariant?: Extract<ComponentProps<typeof PortfolioButton>["variant"], "ghost" | "ghost-inverse">;
+  triggerClassName?: string;
+}
+
 /** DESIGN.md ThemeSwitcher: labelled Light / Dark / System choice; next-themes persists it. */
-export function ThemeSwitcher() {
+export function ThemeSwitcher({ triggerVariant = "ghost", triggerClassName }: ThemeSwitcherProps) {
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
 
@@ -33,12 +39,15 @@ export function ThemeSwitcher() {
   const TriggerIcon = current?.Icon ?? SunMoon;
 
   return (
-    <DropdownMenu>
+    // Non-modal: a modal menu locks scrolling with `overflow: hidden` on <body>, which makes the
+    // sticky FloatingNav (and this menu's trigger) jump to the top of the document when scrolled.
+    <DropdownMenu modal={false}>
       <DropdownMenuTrigger asChild>
         <PortfolioButton
           type="button"
-          variant="ghost"
+          variant={triggerVariant}
           size="icon"
+          className={triggerClassName}
           aria-label={current ? `Color theme: ${current.label}` : "Choose color theme"}
         >
           <TriggerIcon aria-hidden="true" className="size-5" />

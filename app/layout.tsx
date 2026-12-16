@@ -3,7 +3,7 @@ import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 
 import { JsonLd } from "@/components/custom/JsonLd";
 import { Providers } from "@/app/providers";
-import { SiteHeader } from "@/components/custom/SiteHeader";
+import { FloatingNav } from "@/components/custom/FloatingNav";
 import { SiteFooter } from "@/components/custom/SiteFooter";
 import { experience } from "@/data/experience";
 import { githubHref, linkedinHref } from "@/data/profile";
@@ -122,7 +122,7 @@ export default function RootLayout({
       >
         <JsonLd data={structuredData} />
         <Providers>
-          <SiteHeader />
+          <FloatingNav />
           {children}
           <SiteFooter />
         </Providers>
