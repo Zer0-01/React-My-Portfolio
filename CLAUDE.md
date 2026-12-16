@@ -21,7 +21,7 @@ Before finishing a change, run `npm test`, `npx tsc --noEmit` and `npm run build
 
 ```text
 DESIGN.md              # Design source of truth (see below)
-app/                   # Routes: page.tsx (home), projects/[slug]/, layout.tsx, providers.tsx,
+app/                   # Routes: page.tsx (home), projects/ (catalogue), projects/[slug]/, not-found.tsx, layout.tsx, providers.tsx,
                        # globals.css (design tokens), robots.ts, sitemap.ts, opengraph-image.tsx
 components/ui/         # Base shadcn/ui primitives. Vendor code, do not edit
 components/custom/     # Wrappers, sections and layout (Hero, SiteHeader, PrimaryLinkButton, ...)
@@ -129,6 +129,20 @@ DESIGN.md suggests `components/shared/`, `layout/` and `sections/`. This repo us
   Shared pieces: `BentoCard` (a `Surface` with card shape), `StatusBadge`, `PageSection` (anchor, section gap and heading), and the `page-container` utility in `globals.css`.
 
   The legacy token aliases are gone. The favicon (`app/icon.svg`) and the OG images (`lib/ogImage.tsx`, which mirrors the hex values because image rendering can't read CSS variables) use the petrol palette.
-- **Not done:** `app/favicon.ico` is still the burgundy mark. Step 4 adds the DESIGN.md features that don't exist yet (about, education, contact form, project catalogue, 404, back to top, loading states).
+- **Done (step 4, group A):**
+  - `/projects` catalogue (`app/projects/page.tsx`): a Mobile/Web `FilterChip` filter kept in `?type=`, a result count and compact `ProjectCard`s with a `ProjectCover`. It renders per request because it reads `searchParams`.
+  - Custom 404 (`app/not-found.tsx`).
+  - Floating `BackToTop`.
+  - `ScreenLightbox`: full-size gallery screens with previous/next and arrow keys.
+  - A petrol `app/favicon.ico`.
+
+  `catalogLink` and `NavItem` live in `data/navigation.ts`.
+- **Modals and sticky positioning:** keep `<html>` free of `overflow` rules. Radix modals lock scrolling with `overflow: hidden` on `<body>`; this only works with the sticky `FloatingNav` while `<body>`'s overflow propagates to the viewport.
+- **Lightbox and mobile menu use Radix Dialog directly:** shadcn's `DialogContent` always renders a fixed black overlay, which can't use the `scrim` token without editing the vendor file.
+- **Not done (step 4, groups B–D):**
+  - About, currently working on, engineering principles and education: these need content from the owner.
+  - Contact form: needs a delivery service decision.
+  - Résumé PDF.
+  - Deeper case studies.
 
 Follow DESIGN.md and the existing wrappers for new work.

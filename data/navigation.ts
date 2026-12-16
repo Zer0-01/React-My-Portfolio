@@ -11,3 +11,14 @@ export const navSections = [
 ] as const satisfies readonly NavSection[];
 
 export const navSectionIds = navSections.map(({ id }) => id);
+
+/** The full project catalogue, linked from the navigation alongside the home sections. */
+export const catalogLink = { href: "/projects", label: "Projects" } as const;
+
+/** A rendered navigation link. */
+export interface NavItem {
+  href: string;
+  label: string;
+  /** "location" for the home section in view, "page" for the current route. */
+  current?: "location" | "page";
+}

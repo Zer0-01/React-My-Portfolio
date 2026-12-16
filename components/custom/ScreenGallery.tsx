@@ -3,16 +3,22 @@
 import { useId, useState } from "react";
 import Image from "next/image";
 
+import { ScreenLightbox } from "@/components/custom/ScreenLightbox";
 import { Surface } from "@/components/custom/Surface";
 import type { Project } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
 type ScreenGalleryProps = Pick<Project, "title" | "format" | "screens">;
 
+/** Clicking or pressing Enter on a screen opens it full size in the lightbox. */
+const openButtonClass = "absolute inset-0 cursor-zoom-in rounded-sm focus-visible:-outline-offset-2";
+
 /** Mobile apps: every screen side by side at the real phone ratio (first three on small viewports).
     All current phone captures are ~0.46 wide-to-tall, so one ratio fits them all.
     The gallery is one tonal level above its parent; each screen frame one level above that. */
 function MobileScreens({ title, screens }: Omit<ScreenGalleryProps, "format">) {
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+
   return (
     <Surface className="rounded-md p-4 sm:p-8">
       <ul className="grid grid-cols-3 gap-4 md:grid-cols-5">
@@ -22,16 +28,30 @@ function MobileScreens({ title, screens }: Omit<ScreenGalleryProps, "format">) {
             key={src}
             className={cn("relative aspect-[591/1280] overflow-hidden rounded-sm", index >= 3 && "hidden md:block")}
           >
-            <Image
-              src={src}
-              alt={`${title} screen ${index + 1} of ${screens.length}`}
-              fill
-              sizes="(min-width: 768px) 200px, 30vw"
-              className="object-cover"
-            />
+            <button
+              type="button"
+              aria-label={`View ${title} screen ${index + 1} of ${screens.length} full size`}
+              onClick={() => setLightboxIndex(index)}
+              className={openButtonClass}
+            >
+              <Image
+                src={src}
+                alt={`${title} screen ${index + 1} of ${screens.length}`}
+                fill
+                sizes="(min-width: 768px) 200px, 30vw"
+                className="object-cover"
+              />
+            </button>
           </Surface>
         ))}
       </ul>
+      <ScreenLightbox
+        title={title}
+        screens={screens}
+        index={lightboxIndex}
+        onIndexChange={setLightboxIndex}
+        onClose={() => setLightboxIndex(null)}
+      />
     </Surface>
   );
 }
@@ -39,6 +59,7 @@ function MobileScreens({ title, screens }: Omit<ScreenGalleryProps, "format">) {
 /** Web apps: one large screen, with real thumbnails the visitor uses to switch screens. */
 function DesktopScreens({ title, screens }: Omit<ScreenGalleryProps, "format">) {
   const [selected, setSelected] = useState(0);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const panelId = useId();
 
   return (
@@ -67,6 +88,12 @@ function DesktopScreens({ title, screens }: Omit<ScreenGalleryProps, "format">) 
             </div>
           );
         })}
+        <button
+          type="button"
+          aria-label={`View ${title} screen ${selected + 1} of ${screens.length} full size`}
+          onClick={() => setLightboxIndex(selected)}
+          className={cn(openButtonClass, "z-20")}
+        />
       </Surface>
 
       <ul
@@ -95,6 +122,16 @@ function DesktopScreens({ title, screens }: Omit<ScreenGalleryProps, "format">) 
           );
         })}
       </ul>
+      <ScreenLightbox
+        title={title}
+        screens={screens}
+        index={lightboxIndex}
+        onIndexChange={(index) => {
+          setLightboxIndex(index);
+          setSelected(index);
+        }}
+        onClose={() => setLightboxIndex(null)}
+      />
     </Surface>
   );
 }

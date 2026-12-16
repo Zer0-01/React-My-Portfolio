@@ -4,7 +4,7 @@ import { ArrowUp } from "lucide-react";
 import { CursorMark } from "@/components/custom/CursorMark";
 import { ExternalLink } from "@/components/custom/ExternalLink";
 import { PortfolioButton } from "@/components/custom/PortfolioButton";
-import { navSections } from "@/data/navigation";
+import { catalogLink, navSections } from "@/data/navigation";
 import { contactHref, cvHref, email, githubHref, linkedinHref } from "@/data/profile";
 
 const profileLinks = [
@@ -66,6 +66,11 @@ export function SiteFooter() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href={catalogLink.href} className={footerLinkClass}>
+                {catalogLink.label}
+              </Link>
+            </li>
           </ul>
           <ul>
             {profileLinks.map((link) => (

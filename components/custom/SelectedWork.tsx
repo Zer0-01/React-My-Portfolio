@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 
 import { PageSection } from "@/components/custom/PageSection";
 import { ProjectCard } from "@/components/custom/ProjectCard";
+import { catalogLink } from "@/data/navigation";
 import { featuredSlugs, formatProjectType, getProject, projects, type Project } from "@/data/projects";
 
 const featuredProjects = featuredSlugs
@@ -48,6 +49,17 @@ export function SelectedWork() {
           </ul>
         </div>
       )}
+
+      <Link
+        href={catalogLink.href}
+        className="group mt-8 inline-flex min-h-control items-center gap-2 rounded-sm text-label-lg text-link underline-offset-4 hover:underline"
+      >
+        Browse all projects
+        <ArrowRight
+          aria-hidden="true"
+          className="size-4 transition-transform duration-fast ease-standard group-hover:translate-x-0.5"
+        />
+      </Link>
     </PageSection>
   );
 }

@@ -9,23 +9,23 @@ import { BrandMark } from "@/components/custom/BrandMark";
 import { ContactButton } from "@/components/custom/ContactButton";
 import { MobileMenu } from "@/components/custom/MobileMenu";
 import { ThemeSwitcher } from "@/components/custom/ThemeSwitcher";
-import { navSectionIds, navSections } from "@/data/navigation";
+import { catalogLink, navSectionIds, navSections, type NavItem } from "@/data/navigation";
 import { useActiveSection } from "@/lib/useActiveSection";
 import { cn } from "@/lib/utils";
 
 /** DESIGN.md surface-enter easing and state-change duration. */
 const transition = { duration: 0.2, ease: [0.16, 1, 0.3, 1] } as const;
 
-function NavLinks({ activeId }: { activeId: string | null }) {
+function NavLinks({ items }: { items: NavItem[] }) {
   return (
     <ul className="flex items-center gap-1">
-      {navSections.map((section) => {
-        const isActive = activeId === section.id;
+      {items.map((item) => {
+        const isActive = item.current !== undefined;
         return (
-          <li key={section.id}>
+          <li key={item.href}>
             <Link
-              href={`/#${section.id}`}
-              aria-current={isActive ? "location" : undefined}
+              href={item.href}
+              aria-current={item.current}
               className={cn(
                 "relative flex min-h-control items-center rounded-full px-4 text-label-md transition-colors duration-fast ease-standard",
                 "focus-visible:outline-inverse-on-surface",
@@ -40,7 +40,7 @@ function NavLinks({ activeId }: { activeId: string | null }) {
                   transition={transition}
                 />
               )}
-              <span className="relative">{section.label}</span>
+              <span className="relative">{item.label}</span>
             </Link>
           </li>
         );
@@ -51,9 +51,18 @@ function NavLinks({ activeId }: { activeId: string | null }) {
 
 /** DESIGN.md FloatingNav: a centred inverse petrol pill; amber marks the active section. */
 export function FloatingNav() {
-  const isHome = usePathname() === "/";
-  const activeId = useActiveSection(navSectionIds, isHome);
+  const pathname = usePathname();
+  const activeId = useActiveSection(navSectionIds, pathname === "/");
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const items: NavItem[] = [
+    ...navSections.map((section) => ({
+      href: `/#${section.id}`,
+      label: section.label,
+      current: activeId === section.id ? ("location" as const) : undefined,
+    })),
+    { ...catalogLink, current: pathname === catalogLink.href ? "page" : undefined },
+  ];
 
   // Always visible: the bar stays pinned to the top while the page scrolls.
   return (
@@ -62,14 +71,14 @@ export function FloatingNav() {
         <BrandMark />
 
         <nav aria-label="Main navigation" className="hidden items-center gap-2 md:flex">
-          <NavLinks activeId={activeId} />
+          <NavLinks items={items} />
           <ContactButton variant="accent" className="rounded-full focus-visible:outline-inverse-on-surface" />
           <ThemeSwitcher triggerVariant="ghost-inverse" triggerClassName="rounded-full" />
         </nav>
 
         <div className="flex items-center gap-1 md:hidden">
           <ThemeSwitcher triggerVariant="ghost-inverse" triggerClassName="rounded-full" />
-          <MobileMenu open={menuOpen} onOpenChange={setMenuOpen} activeId={activeId} />
+          <MobileMenu open={menuOpen} onOpenChange={setMenuOpen} items={items} />
         </div>
       </div>
     </header>

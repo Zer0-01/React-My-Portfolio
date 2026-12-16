@@ -272,3 +272,37 @@ test("shows a breadcrumb back to selected work on project pages", () => {
   assert.match(projectPage, /aria-current="page"[^>]*>numeru</);
   assert.doesNotMatch(homePage, /aria-label="Breadcrumb"/);
 });
+
+test("lists every project in the catalogue and filters by type through the URL", async () => {
+  const allPage = await (await fetch(`${baseUrl}/projects`)).text();
+  assert.match(allPage, /<h1[^>]*>Projects<\/h1>/);
+  assert.match(allPage, /Showing <!-- -->7<!-- --> of <!-- -->7<!-- --> projects/);
+  assert.match(allPage, /aria-current="true"[^>]*>(?:<svg[\s\S]*?<\/svg>)?All</);
+
+  const mobilePage = await (await fetch(`${baseUrl}/projects?type=mobile`)).text();
+  assert.match(mobilePage, />Aonic Agriculture</);
+  assert.doesNotMatch(mobilePage, />LQ Studio</);
+  assert.match(mobilePage, /aria-current="true"[^>]*>(?:<svg[\s\S]*?<\/svg>)?Mobile</);
+
+  const unknownFilter = await (await fetch(`${baseUrl}/projects?type=desktop`)).text();
+  assert.match(unknownFilter, /Showing <!-- -->7<!-- --> of/);
+});
+
+test("links the catalogue from the navigation and lists it in the sitemap", () => {
+  assert.match(homePage, /href="\/projects"/);
+  assert.match(sitemap, /\/projects<\/loc>/);
+});
+
+test("answers unknown pages with a 404 that offers a way back", async () => {
+  const response = await fetch(`${baseUrl}/no-such-page`);
+  assert.equal(response.status, 404);
+  const page = await response.text();
+  assert.match(page, /<h1[^>]*>Page not found<\/h1>/);
+  assert.match(page, />Go to home page</);
+  assert.match(page, />Browse projects</);
+});
+
+test("opens project screens full size from the gallery", () => {
+  assert.match(homePage, /aria-label="View Aonic Agriculture screen 1 of 5 full size"/);
+  assert.match(homePage, /aria-label="View LQ Studio screen 1 of 6 full size"/);
+});

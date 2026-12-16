@@ -426,9 +426,11 @@
     @apply border-border;
   }
 
+  /* No overflow on <html>: it must stay `visible` so <body>'s overflow propagates to the viewport.
+     Otherwise a modal's scroll lock (`overflow: hidden` on <body>) turns <body> into a scroll
+     container and the sticky FloatingNav jumps to the top of the document. */
   html {
     scroll-behavior: smooth;
-    overflow-x: clip;
   }
 
   body {

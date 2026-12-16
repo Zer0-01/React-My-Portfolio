@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 
+import { BackToTop } from "@/components/custom/BackToTop";
 import { JsonLd } from "@/components/custom/JsonLd";
 import { Providers } from "@/app/providers";
 import { FloatingNav } from "@/components/custom/FloatingNav";
@@ -125,6 +126,7 @@ export default function RootLayout({
           <FloatingNav />
           {children}
           <SiteFooter />
+          <BackToTop />
         </Providers>
       </body>
     </html>

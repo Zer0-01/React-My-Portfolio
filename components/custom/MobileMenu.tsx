@@ -6,17 +6,17 @@ import { Menu, X } from "lucide-react";
 
 import { ContactButton } from "@/components/custom/ContactButton";
 import { PortfolioButton } from "@/components/custom/PortfolioButton";
-import { navSections } from "@/data/navigation";
+import type { NavItem } from "@/data/navigation";
 import { cn } from "@/lib/utils";
 
 interface MobileMenuProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  activeId: string | null;
+  items: NavItem[];
 }
 
 /** Full-screen sheet for small viewports. The trigger sits on the petrol navigation pill. */
-export function MobileMenu({ open, onOpenChange, activeId }: MobileMenuProps) {
+export function MobileMenu({ open, onOpenChange, items }: MobileMenuProps) {
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Trigger asChild>
@@ -41,14 +41,14 @@ export function MobileMenu({ open, onOpenChange, activeId }: MobileMenuProps) {
 
           <nav aria-label="Mobile navigation" className="mt-8">
             <ul className="flex flex-col gap-2">
-              {navSections.map((section) => {
-                const isActive = activeId === section.id;
+              {items.map((item) => {
+                const isActive = item.current !== undefined;
                 return (
-                  <li key={section.id}>
+                  <li key={item.href}>
                     <Dialog.Close asChild>
                       <Link
-                        href={`/#${section.id}`}
-                        aria-current={isActive ? "location" : undefined}
+                        href={item.href}
+                        aria-current={item.current}
                         className={cn(
                           "flex min-h-14 items-center gap-3 rounded-sm text-headline-md transition-colors duration-fast ease-standard hover:text-foreground",
                           isActive ? "text-foreground" : "text-muted-foreground",
@@ -59,7 +59,7 @@ export function MobileMenu({ open, onOpenChange, activeId }: MobileMenuProps) {
                           aria-hidden="true"
                           className={cn("size-2 shrink-0 rounded-full", isActive ? "bg-action-accent" : "bg-transparent")}
                         />
-                        {section.label}
+                        {item.label}
                       </Link>
                     </Dialog.Close>
                   </li>

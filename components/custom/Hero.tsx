@@ -7,6 +7,7 @@ import { ExternalLink } from "@/components/custom/ExternalLink";
 import { LocalTime } from "@/components/custom/LocalTime";
 import { PortfolioButton } from "@/components/custom/PortfolioButton";
 import { StatusBadge } from "@/components/custom/StatusBadge";
+import { catalogLink } from "@/data/navigation";
 import { contactHref, cvHref, githubHref, linkedinHref } from "@/data/profile";
 import { featuredSlugs, formatProjectType, getProject, type Project } from "@/data/projects";
 import { techStack } from "@/data/tech-stack";
@@ -119,6 +120,13 @@ export function Hero() {
             </li>
           ))}
         </ul>
+        <Link
+          href={catalogLink.href}
+          className="mt-4 inline-flex min-h-control items-center gap-2 rounded-xs text-label-md underline underline-offset-4"
+        >
+          All projects
+          <ArrowRight aria-hidden="true" className="size-4" />
+        </Link>
       </BentoCard>
     </section>
   );
