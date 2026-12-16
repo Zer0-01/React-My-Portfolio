@@ -67,6 +67,21 @@ test("leads with a project action and a résumé download", () => {
   assert.match(homePage, /Software Engineer/);
 });
 
+test("links the AZ app icons and web manifest", async () => {
+  assert.match(homePage, /<link rel="icon" href="\/icon\.svg[^"]*"[^>]*type="image\/svg\+xml"/);
+  assert.match(homePage, /<link rel="apple-touch-icon" href="\/apple-icon\.png[^"]*"/);
+  assert.match(homePage, /<link rel="manifest" href="\/manifest\.webmanifest"/);
+
+  const manifest = await (await fetch(`${baseUrl}/manifest.webmanifest`)).json();
+  assert.deepEqual(
+    manifest.icons.map((icon: { src: string; purpose: string }) => `${icon.src} ${icon.purpose}`),
+    ["/icons/icon-192.png any", "/icons/icon-512.png any", "/icons/icon-maskable-512.png maskable"],
+  );
+  for (const icon of manifest.icons) {
+    assert.equal((await fetch(`${baseUrl}${icon.src}`)).status, 200);
+  }
+});
+
 test("serves the résumé PDF", async () => {
   const response = await fetch(`${baseUrl}/resume.pdf`);
   assert.equal(response.status, 200);

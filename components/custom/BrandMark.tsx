@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import { CursorMark } from "@/components/custom/CursorMark";
+import { BrandIcon } from "@/components/custom/BrandIcon";
 import { cn } from "@/lib/utils";
 
 function getProjectSlug(pathname: string): string | null {
@@ -21,7 +21,7 @@ export function BrandMark() {
   return (
     <div className="flex min-w-0 items-center gap-2 font-mono text-technical">
       <Link href="/" className={cn("group shrink-0 gap-2 text-inverse-on-surface", linkClass)}>
-        <CursorMark />
+        <BrandIcon />
         <span className={cn(projectSlug && "sr-only sm:not-sr-only")}>Anas Zulkifli</span>
       </Link>
 

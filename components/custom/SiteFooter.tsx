@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 
-import { CursorMark } from "@/components/custom/CursorMark";
+import { BrandIcon } from "@/components/custom/BrandIcon";
 import { ExternalLink } from "@/components/custom/ExternalLink";
 import { catalogLink, navSections } from "@/data/navigation";
 import { email, githubHref, linkedinHref } from "@/data/profile";
@@ -23,7 +23,7 @@ export function SiteFooter() {
     <footer className="page-container">
       <div className="flex flex-col gap-8 border-t border-divider py-12 md:flex-row md:items-start md:justify-between">
         <div className="flex items-center gap-4">
-          <CursorMark />
+          <BrandIcon variant="tile" />
           <div className="font-mono text-technical">
             <p className="text-on-surface">Anas Zulkifli</p>
             <p className="text-on-surface-muted">Software Engineer</p>

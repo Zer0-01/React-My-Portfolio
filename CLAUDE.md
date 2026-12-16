@@ -152,6 +152,14 @@ DESIGN.md suggests `components/shared/`, `layout/` and `sections/`. This repo us
     - reduced motion disables both.
   - A "Skip to content" link targets `#main-content` on every `<main>`.
   - The full nav pill shows from `lg`; below that the compact header and menu are used.
+- **Brand icon (AZ monogram):**
+  - One geometry, a fused A and Z, drives everything. Its paths live in `components/custom/BrandIcon.tsx` and `brand/make-icons.cjs`; keep them in sync.
+  - `BrandIcon` has two variants: "monogram" in the nav, where the A takes the text colour, and "tile" in the footer.
+  - `node brand/make-icons.cjs "$PWD"` regenerates:
+    - `app/icon.svg`, `app/favicon.ico` and `app/apple-icon.png`;
+    - `public/icons/*.png`, which `app/manifest.ts` uses;
+    - the `brand/` exports: light, dark, single-colour and maskable variants as SVG plus 1024px PNG.
+  - Colours are DESIGN.md's, not the reference sheet's.
 - **Not done:**
   - Contact form: no delivery service yet (Resend was declined for now).
   - Deeper case studies.

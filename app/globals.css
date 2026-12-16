@@ -220,14 +220,6 @@
       translate: 0 12px;
     }
   }
-
-  /* Brand cursor: blinks only on logo hover/focus (neutralised by reduced motion below) */
-  --animate-cursor-blink: cursor-blink 1s steps(1, end) infinite;
-  @keyframes cursor-blink {
-    50% {
-      opacity: 0;
-    }
-  }
 }
 
 /* Centered page content: 1440px cap after the responsive page gutter → page-container */
