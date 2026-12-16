@@ -8,16 +8,17 @@ export const ogImageSize = { width: 1200, height: 630 };
 export const ogImageContentType = "image/png";
 
 /**
- * Dark theme values from `.dark` in app/globals.css. Image generation runs outside
- * the browser, so CSS variables are not available and the values are mirrored here.
+ * DESIGN.md inverse petrol panel values (`--inverse-*`, `--action-accent`, dark `--link` and
+ * dark `--border-primary-1` in app/globals.css). Image generation runs outside the browser,
+ * so CSS variables are not available and the values are mirrored here.
  */
 const colors = {
-  background: "#121212",
-  foreground: "#f5f5f5",
-  muted: "#a3a3a3",
-  primaryText: "#dca0ac",
-  gold: "#b89b5e",
-  border: "#29292b",
+  background: "#153f4a",
+  foreground: "#f7fafa",
+  muted: "#c8dde2",
+  link: "#a9d8e0",
+  accent: "#e5aa45",
+  border: "#365d68",
 };
 
 /** Static font files; the image renderer cannot read variable or woff2 fonts. */
@@ -78,7 +79,7 @@ export async function renderOgCard({ eyebrow, title, description, footer }: OgCa
               {title}
             </div>
             {/* The gold rule that ends the hero heading on the site. */}
-            <div style={{ width: 48, height: 9, marginLeft: 8, marginBottom: 20, backgroundColor: colors.gold }} />
+            <div style={{ width: 48, height: 9, marginLeft: 8, marginBottom: 20, backgroundColor: colors.accent }} />
           </div>
           <div style={{ marginTop: 24, maxWidth: 960, fontSize: 36, lineHeight: 1.4, color: colors.muted }}>
             {description}
@@ -96,7 +97,7 @@ export async function renderOgCard({ eyebrow, title, description, footer }: OgCa
           }}
         >
           <div style={{ color: colors.foreground }}>{footer}</div>
-          <div style={{ color: colors.primaryText }}>anaszulkifli.dev</div>
+          <div style={{ color: colors.link }}>anaszulkifli.dev</div>
         </div>
       </div>
     ),

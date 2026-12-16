@@ -1,7 +1,13 @@
 import type { Metadata } from "next";
 
+import { About } from "@/components/custom/About";
+import { ContactSection } from "@/components/custom/ContactSection";
+import { CurrentlyWorkingOn } from "@/components/custom/CurrentlyWorkingOn";
+import { Education } from "@/components/custom/Education";
+import { EngineeringPrinciples } from "@/components/custom/EngineeringPrinciples";
 import { Experience } from "@/components/custom/Experience";
 import { Hero } from "@/components/custom/Hero";
+import { SectionReveal } from "@/components/custom/SectionReveal";
 import { SelectedWork } from "@/components/custom/SelectedWork";
 import { TechStack } from "@/components/custom/TechStack";
 
@@ -10,13 +16,20 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+/** DESIGN.md homepage sequence. */
 export default function Home() {
   return (
-    <main className="mx-auto flex max-w-6xl flex-col items-center px-5 pb-12 md:px-8">
+    <main id="main-content" className="page-container pb-section">
       <Hero />
+      <About />
+      <CurrentlyWorkingOn />
       <SelectedWork />
       <Experience />
       <TechStack />
+      <EngineeringPrinciples />
+      <Education />
+      <ContactSection />
+      <SectionReveal />
     </main>
   );
 }

@@ -1,11 +1,10 @@
 import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 
-import { CursorMark } from "@/components/custom/CursorMark";
-import { OutlineLinkButton } from "@/components/custom/OutlineLinkButton";
-import { PrimaryLinkButton } from "@/components/custom/PrimaryLinkButton";
-import { navSections } from "@/data/navigation";
-import { contactHref, cvHref, email, githubHref, linkedinHref } from "@/data/profile";
+import { BrandIcon } from "@/components/custom/BrandIcon";
+import { ExternalLink } from "@/components/custom/ExternalLink";
+import { catalogLink, navSections } from "@/data/navigation";
+import { email, githubHref, linkedinHref } from "@/data/profile";
 
 const profileLinks = [
   { label: "LinkedIn", href: linkedinHref },
@@ -13,63 +12,62 @@ const profileLinks = [
 ];
 
 const footerLinkClass =
-  "inline-flex min-h-11 items-center rounded-sm text-label-md text-muted-foreground transition-colors duration-200 ease-standard hover:text-foreground";
+  "inline-flex min-h-control items-center rounded-sm text-label-md text-on-surface-muted underline-offset-4 transition-colors duration-fast ease-standard hover:text-on-surface hover:underline";
 
+/** DESIGN.md footer: flat neutral brand, navigation, social links, contact information and copyright. */
 export function SiteFooter() {
   // Set at build time; refreshed on every deploy.
   const year = new Date().getFullYear();
 
   return (
-    <footer className="mx-auto w-full max-w-6xl px-5 md:px-8">
-      <section aria-labelledby="footer-cta-heading" className="border-t border-border py-16 md:py-24">
-        <h2 id="footer-cta-heading" className="text-headline-md">Have a product in mind?</h2>
-        <div className="mt-8 flex flex-wrap items-center gap-4">
-          <PrimaryLinkButton href={contactHref} newTabHint="opens WhatsApp in a new tab">
-            Let&apos;s work together
-          </PrimaryLinkButton>
-          <OutlineLinkButton href={cvHref} newTabHint="opens in a new tab" className="h-12 px-6">
-            View CV
-          </OutlineLinkButton>
-        </div>
-        <p className="mt-6 text-body-md text-muted-foreground">
-          Or email{" "}
-          <a href={`mailto:${email}`} className="rounded-sm text-primary-text underline-offset-4 hover:underline">
-            {email}
-          </a>
-        </p>
-      </section>
-
-      <div className="flex flex-col gap-8 border-t border-border py-12 md:flex-row md:items-start md:justify-between">
+    <footer className="page-container">
+      <div className="flex flex-col gap-8 border-t border-divider py-12 md:flex-row md:items-start md:justify-between">
         <div className="flex items-center gap-4">
-          <CursorMark />
-          <div className="font-mono text-label-md">
-            <p className="font-semibold text-foreground">Anas Zulkifli</p>
-            <p className="text-muted-foreground">Software Engineer</p>
+          <BrandIcon variant="tile" />
+          <div className="font-mono text-technical">
+            <p className="text-on-surface">Anas Zulkifli</p>
+            <p className="text-on-surface-muted">Software Engineer</p>
           </div>
         </div>
 
-        <nav aria-label="Footer navigation" className="flex gap-12">
+        <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-12 gap-y-4">
           <ul>
             {navSections.map((section) => (
               <li key={section.id}>
-                <Link href={`/#${section.id}`} className={footerLinkClass}>{section.label}</Link>
+                <Link href={`/#${section.id}`} className={footerLinkClass}>
+                  {section.label}
+                </Link>
               </li>
             ))}
+            <li>
+              <Link href={catalogLink.href} className={footerLinkClass}>
+                {catalogLink.label}
+              </Link>
+            </li>
           </ul>
           <ul>
+            <li>
+              <Link href="/#contact" className={footerLinkClass}>
+                Contact
+              </Link>
+            </li>
             {profileLinks.map((link) => (
               <li key={link.label}>
-                <a href={link.href} target="_blank" rel="noopener noreferrer" className={footerLinkClass}>
+                <ExternalLink href={link.href} className={footerLinkClass}>
                   {link.label}
-                  <span className="sr-only">(opens in a new tab)</span>
-                </a>
+                </ExternalLink>
               </li>
             ))}
+            <li>
+              <a href={`mailto:${email}`} className={footerLinkClass}>
+                {email}
+              </a>
+            </li>
           </ul>
         </nav>
       </div>
 
-      <div className="flex items-center justify-between gap-4 border-t border-border py-4 text-label-md text-muted-foreground">
+      <div className="flex items-center justify-between gap-4 border-t border-divider py-4 text-label-md text-on-surface-muted">
         <p>© {year} Anas Zulkifli</p>
         {/* No element has id="top", so browsers scroll to the very top of the page. */}
         <a href="#top" className={footerLinkClass}>

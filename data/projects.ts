@@ -190,7 +190,7 @@ export const projects: Project[] = [
 ];
 
 /** Shown as full showcases on the home page, in this order. The rest appear under More projects. */
-export const featuredSlugs = ["aonic-agriculture", "lq-studio", "e-wedding"] as const;
+export const featuredSlugs = ["aonic-agriculture", "lq-studio", "e-wedding", "numeru"] as const;
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((project) => project.slug === slug);

@@ -1,84 +1,141 @@
-/* Design system: DESIGN.md · Burgundy Minimal Developer Portfolio · dark-default, flat, 4px geometry */
+/* Design tokens: runtime implementation of DESIGN.md (Petrol Blue & Amber).
+   DESIGN.md is the source of truth; change both files together. */
 @import "tailwindcss";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  /* ---------- Color: semantic roles (values live in :root / .dark) ---------- */
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-surface: var(--surface);
-  --color-card: var(--surface);
-  --color-card-foreground: var(--foreground);
-  --color-popover: var(--surface);
-  --color-popover-foreground: var(--foreground);
+  /* ---------- Color: surfaces (4 contextual levels × 3 families) ---------- */
+  --color-surface-neutral-0: var(--surface-neutral-0);
+  --color-surface-neutral-1: var(--surface-neutral-1);
+  --color-surface-neutral-2: var(--surface-neutral-2);
+  --color-surface-neutral-3: var(--surface-neutral-3);
+  --color-surface-primary-0: var(--surface-primary-0);
+  --color-surface-primary-1: var(--surface-primary-1);
+  --color-surface-primary-2: var(--surface-primary-2);
+  --color-surface-primary-3: var(--surface-primary-3);
+  --color-surface-secondary-0: var(--surface-secondary-0);
+  --color-surface-secondary-1: var(--surface-secondary-1);
+  --color-surface-secondary-2: var(--surface-secondary-2);
+  --color-surface-secondary-3: var(--surface-secondary-3);
 
-  /* Primary actions: burgundy fill + white label, darker burgundy on hover */
+  /* ---------- Color: foregrounds per family ---------- */
+  --color-on-surface: var(--on-surface);
+  --color-on-surface-muted: var(--on-surface-muted);
+  --color-on-surface-primary: var(--on-surface-primary);
+  --color-on-surface-secondary: var(--on-surface-secondary);
+
+  /* ---------- Color: borders (strength = component level) and control outlines ---------- */
+  --color-border-neutral-1: var(--border-neutral-1);
+  --color-border-neutral-2: var(--border-neutral-2);
+  --color-border-neutral-3: var(--border-neutral-3);
+  --color-border-primary-1: var(--border-primary-1);
+  --color-border-primary-2: var(--border-primary-2);
+  --color-border-primary-3: var(--border-primary-3);
+  --color-border-secondary-1: var(--border-secondary-1);
+  --color-border-secondary-2: var(--border-secondary-2);
+  --color-border-secondary-3: var(--border-secondary-3);
+  --color-control-outline-neutral: var(--control-outline-neutral);
+  --color-control-outline-primary: var(--control-outline-primary);
+  --color-control-outline-secondary: var(--control-outline-secondary);
+  --color-outline: var(--outline);
+  --color-divider: var(--divider);
+
+  /* ---------- Color: actions ---------- */
   --color-primary: var(--primary);
-  --color-primary-hover: var(--primary-hover);
   --color-primary-foreground: var(--on-primary);
-  /* Burgundy as text, links and outlines (light burgundy on dark backgrounds) */
-  --color-primary-text: var(--primary-text);
-  --color-primary-outline: var(--primary-outline);
-  /* Muted gold: restrained accent for small highlights only, never broad fills */
-  --color-gold: var(--brand-secondary);
-
-  /* Neutral supporting surfaces (shadcn roles mapped to tag / input tones) */
-  --color-secondary: var(--tag);
-  --color-secondary-foreground: var(--text-muted);
-  --color-muted: var(--tag);
-  --color-muted-foreground: var(--text-muted);
-  --color-accent: var(--tag);
-  --color-accent-foreground: var(--foreground);
-  --color-tag: var(--tag);
-  --color-tag-foreground: var(--text-muted);
-  --color-input: var(--input);
-  --color-border: var(--tag);
-
-  --color-ring: var(--focus);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-pressed: var(--primary-pressed);
+  /* Amber. Kept apart from shadcn's --secondary, which is a supporting tonal role */
+  --color-action-accent: var(--action-accent);
+  --color-on-action-accent: var(--on-action-accent);
+  --color-action-accent-hover: var(--action-accent-hover);
+  --color-action-accent-pressed: var(--action-accent-pressed);
+  --color-link: var(--link);
   --color-focus: var(--focus);
-  --color-destructive: var(--error);
-  --color-destructive-foreground: var(--on-primary);
-  --color-error: var(--error);
+  --color-disabled-surface: var(--disabled-surface);
+  --color-disabled-text: var(--disabled-text);
 
-  /* ---------- Typography ---------- */
+  /* ---------- Color: inverse panels (navigation pill, contact panel, tooltip) ---------- */
+  --color-inverse-surface: var(--inverse-surface);
+  --color-inverse-on-surface: var(--inverse-on-surface);
+  --color-inverse-muted: var(--inverse-muted);
+
+  /* ---------- Color: semantic feedback ---------- */
+  --color-success: var(--success);
+  --color-success-container: var(--success-container);
+  --color-warning: var(--warning);
+  --color-warning-container: var(--warning-container);
+  --color-error: var(--error);
+  --color-error-container: var(--error-container);
+  --color-info: var(--info);
+  --color-info-container: var(--info-container);
+  --color-scrim: var(--scrim);
+
+  /* ---------- Color: shadcn/ui roles ---------- */
+  --color-background: var(--surface-neutral-0);
+  --color-foreground: var(--on-surface);
+  --color-card: var(--surface-neutral-1);
+  --color-card-foreground: var(--on-surface);
+  --color-popover: var(--surface-neutral-2);
+  --color-popover-foreground: var(--on-surface);
+  --color-secondary: var(--surface-primary-2);
+  --color-secondary-foreground: var(--on-surface-primary);
+  --color-muted: var(--surface-neutral-2);
+  --color-muted-foreground: var(--on-surface-muted);
+  --color-accent: var(--surface-neutral-2);
+  --color-accent-foreground: var(--on-surface);
+  --color-border: var(--border-neutral-1);
+  --color-input: var(--control-outline-neutral);
+  --color-ring: var(--focus);
+  --color-destructive: var(--error);
+  --color-destructive-foreground: var(--error-container);
+
+  /* ---------- Typography: families ---------- */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Headlines (Space Grotesk via base heading styles) */
-  --text-headline-display: clamp(2.5rem, 1.5rem + 4vw, 4rem); /* 40px → 64px */
-  --text-headline-display--line-height: 1.1;
-  --text-headline-display--font-weight: 700;
-  --text-headline-display--letter-spacing: -0.03em;
-  --text-headline-lg: 2.5rem; /* 40px */
-  --text-headline-lg--line-height: 1.2;
+  /* ---------- Typography: headlines (Space Grotesk) ----------
+     Fluid sizes interpolate DESIGN.md's mobile / tablet / desktop anchors between 360px and 1280px.
+     Line height and tracking use the tablet anchor. */
+  --text-headline-display: clamp(2.25rem, 1.55rem + 3.05vw, 4rem); /* 36 → 48 → 64px */
+  --text-headline-display--line-height: 1.08;
+  --text-headline-display--font-weight: 600;
+  --text-headline-display--letter-spacing: -0.035em;
+  --text-headline-lg: clamp(1.875rem, 1.44rem + 1.96vw, 3rem); /* 30 → 38 → 48px */
+  --text-headline-lg--line-height: 1.15;
   --text-headline-lg--font-weight: 600;
   --text-headline-lg--letter-spacing: -0.03em;
-  --text-headline-md: 2rem; /* 32px */
+  --text-headline-md: clamp(1.5rem, 1.3rem + 0.87vw, 2rem); /* 24 → 28 → 32px */
   --text-headline-md--line-height: 1.2;
   --text-headline-md--font-weight: 600;
-  --text-headline-md--letter-spacing: -0.03em;
+  --text-headline-md--letter-spacing: -0.02em;
   --text-headline-sm: 1.5rem; /* 24px */
-  --text-headline-sm--line-height: 1.2;
+  --text-headline-sm--line-height: 1.3;
   --text-headline-sm--font-weight: 600;
-  --text-headline-sm--letter-spacing: -0.03em;
+  --text-headline-sm--letter-spacing: -0.02em;
+  --text-title-lg: 1.25rem; /* 20px */
+  --text-title-lg--line-height: 1.35;
+  --text-title-lg--font-weight: 600;
+  --text-title-lg--letter-spacing: -0.015em;
 
-  /* Body (Inter) */
+  /* ---------- Typography: body (Inter) ---------- */
   --text-body-lg: 1.125rem; /* 18px */
-  --text-body-lg--line-height: 1.6;
+  --text-body-lg--line-height: 1.65;
   --text-body-lg--font-weight: 400;
   --text-body-lg--letter-spacing: 0em;
   --text-body-md: 1rem; /* 16px */
-  --text-body-md--line-height: 1.6;
+  --text-body-md--line-height: 1.65;
   --text-body-md--font-weight: 400;
   --text-body-md--letter-spacing: 0em;
   --text-body-sm: 0.875rem; /* 14px */
-  --text-body-sm--line-height: 1.6;
+  --text-body-sm--line-height: 1.55;
   --text-body-sm--font-weight: 400;
   --text-body-sm--letter-spacing: 0em;
 
-  /* Labels (Inter): buttons, navigation, tags */
+  /* ---------- Typography: labels and metadata (Inter) ---------- */
   --text-label-lg: 1rem; /* 16px */
   --text-label-lg--line-height: 1.4;
   --text-label-lg--font-weight: 600;
@@ -88,92 +145,315 @@
   --text-label-md--font-weight: 500;
   --text-label-md--letter-spacing: 0em;
   --text-label-sm: 0.75rem; /* 12px */
-  --text-label-sm--line-height: 1.4;
+  --text-label-sm--line-height: 1.5;
   --text-label-sm--font-weight: 500;
   --text-label-sm--letter-spacing: 0em;
+  --text-caption: 0.75rem; /* 12px */
+  --text-caption--line-height: 1.5;
+  --text-caption--font-weight: 400;
+  --text-caption--letter-spacing: 0em;
+  --text-eyebrow: 0.75rem; /* 12px, uppercase short labels only */
+  --text-eyebrow--line-height: 1.5;
+  --text-eyebrow--font-weight: 600;
+  --text-eyebrow--letter-spacing: 0.08em;
 
-  /* ---------- Shape: one 4px radius for every rectangular component ---------- */
+  /* ---------- Typography: technical (JetBrains Mono, pair with font-mono) ---------- */
+  --text-technical: 0.8125rem; /* 13px */
+  --text-technical--line-height: 1.6;
+  --text-technical--font-weight: 400;
+  --text-technical--letter-spacing: 0em;
+  --text-code: 0.875rem; /* 14px */
+  --text-code--line-height: 1.65;
+  --text-code--font-weight: 400;
+  --text-code--letter-spacing: 0em;
+
+  /* ---------- Shape: contextual radius scale ---------- */
   --radius-none: 0px;
-  --radius-sm: 4px;
-  /* Aliases so vendor primitives (rounded-md / lg / xl …) stay on the 4px system */
-  --radius-xs: var(--radius-sm);
-  --radius-md: var(--radius-sm);
-  --radius-lg: var(--radius-sm);
-  --radius-xl: var(--radius-sm);
-  --radius-2xl: var(--radius-sm);
-  --radius-3xl: var(--radius-sm);
-  --radius-4xl: var(--radius-sm);
+  --radius-xs: 4px; /* technical tags, code blocks */
+  --radius-sm: 8px; /* ordinary controls */
+  --radius-md: 12px; /* compact containers, popovers */
+  --radius-lg: 16px; /* Bento and project cards, dialogs */
+  --radius-xl: 24px; /* large feature panels */
+  /* rounded-full (9999px) is built in: navigation pills, avatars, status badges */
 
-  /* ---------- Spacing: 8px scale ----------
-     Uses Tailwind's default 4px step (--spacing: 0.25rem); stay on these steps only:
-     xs 8px = 2 · sm 16px = 4 · md 24px = 6 · lg 32px = 8 · xl 48px = 12 · 2xl 64px = 16 · 3xl 96px = 24
-     (Named t-shirt spacing keys are avoided: they would override max-w-sm/md/lg… container sizes.) */
-  --spacing-gutter: 1.5rem; /* 24px standard grid gap → gap-gutter */
+  /* ---------- Spacing ----------
+     Tailwind's default 4px step (--spacing: 0.25rem) is DESIGN.md's 4px rhythm; stay on
+     4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96, 120px (1, 2, 3, 4, 6, 8, 10, 12, 16, 20, 24, 30).
+     T-shirt keys are avoided: they would override max-w-sm/md/lg container sizes. */
+  --spacing-page: var(--layout-margin); /* responsive page gutter → px-page */
+  --spacing-grid: var(--layout-gap); /* responsive grid gap → gap-grid */
+  --spacing-section: var(--layout-section-gap); /* responsive section gap → py-section, gap-section */
+  --spacing-control: 2.75rem; /* 44px minimum target → min-h-control, size-control */
 
   /* ---------- Layout ---------- */
-  --container-page: 75rem; /* 1200px content max width */
+  --container-content: 90rem; /* 1440px → max-w-content */
+  --container-reading: 45rem; /* 720px prose cap → max-w-reading */
 
-  /* ---------- Elevation: completely flat ---------- */
+  /* ---------- Elevation: flat by default, shadows only for floating UI ---------- */
   --shadow-*: initial;
   --inset-shadow-*: initial;
   --drop-shadow-*: initial;
   --text-shadow-*: initial;
   --blur-*: initial;
+  --shadow-floating: var(--elevation-floating); /* floating nav, back to top */
+  --shadow-popover: var(--elevation-popover); /* menus, popovers, tooltips, sheets */
+  --shadow-dialog: var(--elevation-dialog); /* modal, lightbox */
 
-  /* ---------- Motion: subtle color transitions only ---------- */
-  --duration-fast: 150ms;
-  --duration-normal: 200ms;
-  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  /* ---------- Motion ---------- */
+  --duration-press: 100ms;
+  --duration-fast: 150ms; /* state change, surface exit */
+  --duration-normal: 200ms; /* card hover, surface enter, theme change */
+  --duration-page: 250ms;
+  --duration-section: 350ms;
+  --duration-hero: 500ms;
+  --ease-standard: ease-out; /* state change, press, hover, section reveal */
+  --ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1); /* surface and hero entrance */
+  --ease-exit: ease-in;
+  --ease-theme: ease-in-out;
+  --duration-stagger: 60ms; /* hero entrance, between items */
 
-  /* Brand cursor: blinks only on logo hover/focus (neutralised by reduced motion below) */
-  --animate-cursor-blink: cursor-blink 1s steps(1, end) infinite;
-  @keyframes cursor-blink {
-    50% {
+  /* Hero entrance and section reveal: fade in while rising up to 12px */
+  --animate-enter: enter var(--duration-hero) var(--ease-emphasized) both;
+  @keyframes enter {
+    from {
       opacity: 0;
+      translate: 0 12px;
     }
   }
 }
 
-/* Light mode (user-selected alternative) */
-:root {
-  color-scheme: light;
-  --background: #faf9f6;
-  --surface: #ffffff;
-  --foreground: #242424;
-  --text-muted: #666666;
-
-  --primary: #8c3547;
-  --primary-hover: #752b3a;
-  --on-primary: #ffffff;
-  --primary-text: #8c3547;
-  --primary-outline: #8c3547;
-  --brand-secondary: #b89b5e;
-
-  --tag: #eeece9;
-  --input: #f0eeeb;
-  --focus: #8c3547;
-  --error: #b3261e;
+/* Centered page content: 1440px cap after the responsive page gutter → page-container */
+@utility page-container {
+  width: 100%;
+  max-width: --theme(--container-content);
+  margin-inline: auto;
+  padding-inline: var(--layout-margin);
 }
 
-/* Dark mode (default theme, applied via the .dark class) */
+/* DESIGN.md hero entrance: each direct child enters 60ms after the previous one. CSS only, so the
+   hero is visible without JavaScript; reduced motion removes the animation and delays below. */
+@utility hero-enter {
+  & > * {
+    animation: var(--animate-enter);
+  }
+  & > :nth-child(2) {
+    animation-delay: var(--duration-stagger);
+  }
+  & > :nth-child(3) {
+    animation-delay: calc(var(--duration-stagger) * 2);
+  }
+  & > :nth-child(4) {
+    animation-delay: calc(var(--duration-stagger) * 3);
+  }
+  & > :nth-child(n + 5) {
+    animation-delay: calc(var(--duration-stagger) * 4);
+  }
+}
+
+/* DESIGN.md section reveal, once per section. SectionReveal sets "hidden" only on sections below the
+   fold and only when motion is allowed, so content stays visible without JavaScript. */
+[data-reveal="hidden"] {
+  opacity: 0;
+  translate: 0 12px;
+}
+
+[data-reveal="shown"] {
+  transition:
+    opacity var(--duration-section) var(--ease-standard),
+    translate var(--duration-section) var(--ease-standard);
+}
+
+/* ---------- Mode-independent layout and layering ---------- */
+:root {
+  /* Responsive grid (DESIGN.md "Spacing and responsive grid"); breakpoints match Tailwind's */
+  --layout-margin: 1rem;
+  --layout-gap: 1rem;
+  --layout-section-gap: 4rem;
+
+  /* z-index scale: use as z-(--z-navigation) */
+  --z-base: 0;
+  --z-sticky: 20;
+  --z-navigation: 30;
+  --z-popover: 40;
+  --z-overlay: 50;
+  --z-dialog: 60;
+  --z-toast: 70;
+
+  /* shadcn radius base */
+  --radius: 8px;
+}
+
+@media (width >= 40rem) {
+  :root {
+    --layout-margin: 1.5rem;
+  }
+}
+
+@media (width >= 48rem) {
+  :root {
+    --layout-margin: 2rem;
+    --layout-gap: 1.25rem;
+    --layout-section-gap: 5rem;
+  }
+}
+
+@media (width >= 64rem) {
+  :root {
+    --layout-margin: 3rem;
+    --layout-gap: 1.5rem;
+    --layout-section-gap: 6rem;
+  }
+}
+
+@media (width >= 80rem) {
+  :root {
+    --layout-margin: 4rem;
+    --layout-section-gap: 7.5rem;
+  }
+}
+
+@media (width >= 96rem) {
+  :root {
+    --layout-margin: 6rem;
+  }
+}
+
+/* ---------- Light theme ---------- */
+:root {
+  color-scheme: light;
+
+  --surface-neutral-0: #f7fafa;
+  --surface-neutral-1: #eff3f3;
+  --surface-neutral-2: #e4ebec;
+  --surface-neutral-3: #d8e3e5;
+  --surface-primary-0: #edf4f5;
+  --surface-primary-1: #dce9ec;
+  --surface-primary-2: #c8dde2;
+  --surface-primary-3: #aecbd2;
+  --surface-secondary-0: #fffaf0;
+  --surface-secondary-1: #f9edd6;
+  --surface-secondary-2: #f0deb8;
+  --surface-secondary-3: #e8cc92;
+
+  --on-surface: #153f4a;
+  --on-surface-muted: #47646c;
+  --on-surface-primary: #153f4a;
+  --on-surface-secondary: #624616;
+
+  --border-neutral-1: #c9d4d6;
+  --border-neutral-2: #afbfc2;
+  --border-neutral-3: #94aaae;
+  --border-primary-1: #aec9d0;
+  --border-primary-2: #8aafb9;
+  --border-primary-3: #6c929e;
+  --border-secondary-1: #ddc28d;
+  --border-secondary-2: #caa464;
+  --border-secondary-3: #ae8849;
+  --control-outline-neutral: #526b73;
+  --control-outline-primary: #426873;
+  --control-outline-secondary: #79561d;
+  --outline: #647f86;
+  --divider: #d8e3e5;
+
+  --primary: #153f4a;
+  --on-primary: #ffffff;
+  --primary-hover: #235966;
+  --primary-pressed: #102f38;
+  --action-accent: #e5aa45;
+  --on-action-accent: #153f4a;
+  --action-accent-hover: #d99a32;
+  --action-accent-pressed: #da9c36;
+  --link: #153f4a;
+  --focus: #153f4a;
+  --disabled-surface: #d8e3e5;
+  --disabled-text: #496169;
+
+  --inverse-surface: #153f4a;
+  --inverse-on-surface: #f7fafa;
+  --inverse-muted: #c8dde2;
+
+  --success: #226b45;
+  --success-container: #e2f1e7;
+  --warning: #785514;
+  --warning-container: #f9edd6;
+  --error: #a12d38;
+  --error-container: #f8e6e8;
+  --info: #205d83;
+  --info-container: #e2eff7;
+  --scrim: rgb(7 26 32 / 0.55); /* #071A20 at 55% */
+
+  --elevation-floating: 0 4px 16px rgb(15 47 56 / 0.1);
+  --elevation-popover: 0 8px 24px rgb(15 47 56 / 0.14);
+  --elevation-dialog: 0 16px 48px rgb(15 47 56 / 0.18);
+}
+
+/* ---------- Dark theme (applied via the .dark class from next-themes) ---------- */
 .dark {
   color-scheme: dark;
-  --background: #121212;
-  --surface: #1c1c1e;
-  --foreground: #f5f5f5;
-  --text-muted: #a3a3a3;
 
-  --primary: #8c3547;
-  --primary-hover: #752b3a;
-  --on-primary: #ffffff;
-  --primary-text: #dca0ac;
-  --primary-outline: #dca0ac;
-  --brand-secondary: #b89b5e;
+  --surface-neutral-0: #0c2027;
+  --surface-neutral-1: #142b33;
+  --surface-neutral-2: #203740;
+  --surface-neutral-3: #2d444d;
+  --surface-primary-0: #102a33;
+  --surface-primary-1: #153943;
+  --surface-primary-2: #204853;
+  --surface-primary-3: #2c5662;
+  --surface-secondary-0: #241e15;
+  --surface-secondary-1: #352a1a;
+  --surface-secondary-2: #49391f;
+  --surface-secondary-3: #5a4628;
 
-  --tag: #29292b;
-  --input: #242426;
-  --focus: #dca0ac;
-  --error: #b3261e;
+  --on-surface: #e9f0f1;
+  --on-surface-muted: #b5c9ce;
+  --on-surface-primary: #e0f0f3;
+  --on-surface-secondary: #f9e5b8;
+
+  --border-neutral-1: #354c54;
+  --border-neutral-2: #49616a;
+  --border-neutral-3: #607a83;
+  --border-primary-1: #365d68;
+  --border-primary-2: #4a7784;
+  --border-primary-3: #6593a0;
+  --border-secondary-1: #685332;
+  --border-secondary-2: #8b6c38;
+  --border-secondary-3: #ae8b50;
+  --control-outline-neutral: #8ba8b0;
+  --control-outline-primary: #a1c6cf;
+  --control-outline-secondary: #d2ab65;
+  --outline: #78969e;
+  --divider: #30474f;
+
+  --primary: #9dcdd6;
+  --on-primary: #102f38;
+  --primary-hover: #b7dfe5;
+  --primary-pressed: #85b8c3;
+  --action-accent: #e5aa45;
+  --on-action-accent: #153f4a;
+  --action-accent-hover: #f0bd64;
+  --action-accent-pressed: #d99a32;
+  --link: #a9d8e0;
+  --focus: #a9d8e0;
+  --disabled-surface: #273c44;
+  --disabled-text: #9db0b6;
+
+  --inverse-surface: #153f4a;
+  --inverse-on-surface: #f7fafa;
+  --inverse-muted: #c8dde2;
+
+  --success: #9fe3b5;
+  --success-container: #1a382b;
+  --warning: #f3d18b;
+  --warning-container: #3d301c;
+  --error: #ffb4bc;
+  --error-container: #47252d;
+  --info: #a8d9f3;
+  --info-container: #203849;
+  --scrim: rgb(5 14 18 / 0.65); /* #050E12 at 65% */
+
+  --elevation-floating: 0 4px 16px rgb(0 0 0 / 0.28);
+  --elevation-popover: 0 8px 24px rgb(0 0 0 / 0.38);
+  --elevation-dialog: 0 16px 48px rgb(0 0 0 / 0.5);
 }
 
 @layer base {
@@ -181,17 +461,19 @@
     @apply border-border;
   }
 
+  /* No overflow on <html>: it must stay `visible` so <body>'s overflow propagates to the viewport.
+     Otherwise a modal's scroll lock (`overflow: hidden` on <body>) turns <body> into a scroll
+     container and the sticky FloatingNav jumps to the top of the document. */
   html {
     scroll-behavior: smooth;
-    overflow-x: clip;
   }
 
   body {
     @apply bg-background font-sans text-body-md text-foreground;
     overflow-x: clip;
     transition:
-      background-color var(--duration-normal) var(--ease-standard),
-      color var(--duration-normal) var(--ease-standard);
+      background-color var(--duration-normal) var(--ease-theme),
+      color var(--duration-normal) var(--ease-theme);
   }
 
   h1,
@@ -201,7 +483,6 @@
   h5,
   h6 {
     @apply font-heading;
-    letter-spacing: -0.03em;
     overflow-wrap: break-word;
     min-width: 0;
     text-wrap: balance;
@@ -226,7 +507,7 @@
   }
 
   * {
-    scrollbar-color: var(--tag) var(--background);
+    scrollbar-color: var(--border-neutral-2) var(--surface-neutral-0);
   }
 
   a,
@@ -250,6 +531,7 @@
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;

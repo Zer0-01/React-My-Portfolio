@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
-import { Inter, Space_Grotesk } from "next/font/google";
+import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
 
+import { BackToTop } from "@/components/custom/BackToTop";
 import { JsonLd } from "@/components/custom/JsonLd";
 import { Providers } from "@/app/providers";
-import { SiteHeader } from "@/components/custom/SiteHeader";
+import { FloatingNav } from "@/components/custom/FloatingNav";
+import { PortfolioButton } from "@/components/custom/PortfolioButton";
 import { SiteFooter } from "@/components/custom/SiteFooter";
+import { education } from "@/data/education";
 import { experience } from "@/data/experience";
 import { githubHref, linkedinHref } from "@/data/profile";
 import { techStack } from "@/data/tech-stack";
@@ -29,6 +32,11 @@ const inter = Inter({
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
+  subsets: ["latin"],
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-jetbrains-mono",
   subsets: ["latin"],
 });
 
@@ -85,6 +93,7 @@ const structuredData = {
       image: `${siteUrl}${profileImage}`,
       jobTitle: "Software Engineer",
       ...(currentEmployer && { worksFor: { "@type": "Organization", name: currentEmployer.company } }),
+      alumniOf: education.map((entry) => ({ "@type": "CollegeOrUniversity", name: entry.institution })),
       homeLocation: {
         "@type": "Place",
         name: "Kuala Lumpur, Malaysia",
@@ -111,15 +120,23 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang={siteLanguage} className="dark" suppressHydrationWarning>
+    <html lang={siteLanguage} suppressHydrationWarning>
       <body
-        className={`${inter.variable} ${spaceGrotesk.variable} min-h-screen bg-background text-foreground antialiased`}
+        className={`${inter.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable} min-h-screen bg-background text-foreground antialiased`}
       >
         <JsonLd data={structuredData} />
         <Providers>
-          <SiteHeader />
+          {/* First focusable element: skips the navigation for keyboard and screen reader users. */}
+          <PortfolioButton
+            asChild
+            className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:px-4 focus-visible:py-2 focus-visible:top-4 focus-visible:left-4 focus-visible:z-(--z-popover)"
+          >
+            <a href="#main-content">Skip to content</a>
+          </PortfolioButton>
+          <FloatingNav />
           {children}
           <SiteFooter />
+          <BackToTop />
         </Providers>
       </body>
     </html>
