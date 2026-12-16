@@ -105,10 +105,10 @@ DESIGN.md suggests `components/shared/`, `layout/` and `sections/`. This repo us
 
 ## Current state: design migration in progress
 
-`DESIGN.md` was rewritten for a new **Petrol Blue and Amber** system (light, dark and system themes, Space Grotesk, Inter and JetBrains Mono, a contextual radius scale from 4 to 24px, tonal surface levels). The code still implements the previous **burgundy** design:
+`DESIGN.md` was rewritten for a new **Petrol Blue and Amber** system. Migration order: (1) tokens and theme, (2) base wrappers, (3) restyle existing sections, (4) new features.
 
-- `app/globals.css` still has burgundy tokens, a single 4px radius for every component, no shadows, and no surface-level or border-family tokens.
-- `app/layout.tsx` and `app/providers.tsx` force dark mode (`defaultTheme="dark"`, `enableSystem={false}`). DESIGN.md requires Light, Dark and System.
-- JetBrains Mono is not loaded. Some wrapper doc comments still mention burgundy.
+- **Done (step 1):** `app/globals.css` implements the DESIGN.md tokens. The theme follows Light, Dark and System (`defaultTheme="system"`). Inter, Space Grotesk and JetBrains Mono are loaded in `app/layout.tsx`.
+- **Legacy aliases:** `globals.css` keeps burgundy-era names (`surface`, `primary-text`, `primary-outline`, `gold`, `tag`, `tag-foreground`, `gutter`) pointing at the new tokens. Never use them in new code. Replace them as each component is migrated, then delete the alias.
+- **Still legacy:** components in `components/custom/` use the old class names and layouts, and some doc comments still mention burgundy. `ThemeToggle` only switches between light and dark; the planned `ThemeSwitcher` adds a System option.
 
-Until the migration is done, treat the existing code as legacy, not as the reference: follow DESIGN.md for new work. Do not start migrating tokens or components unless the task asks for it.
+Treat unmigrated components as legacy, not as the reference: follow DESIGN.md for new work.
