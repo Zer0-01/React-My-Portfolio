@@ -5,8 +5,8 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { Menu, X } from "lucide-react";
 
 import { ContactButton } from "@/components/custom/ContactButton";
-import { ThemeToggle } from "@/components/custom/ThemeToggle";
-import { Button } from "@/components/ui/button";
+import { PortfolioButton } from "@/components/custom/PortfolioButton";
+import { ThemeSwitcher } from "@/components/custom/ThemeSwitcher";
 import { navSections } from "@/data/navigation";
 import { cn } from "@/lib/utils";
 
@@ -16,16 +16,13 @@ interface MobileMenuProps {
   activeId: string | null;
 }
 
-const iconButtonClass =
-  "size-11 rounded-sm text-foreground shadow-none hover:bg-tag hover:text-foreground dark:hover:bg-tag";
-
 export function MobileMenu({ open, onOpenChange, activeId }: MobileMenuProps) {
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Trigger asChild>
-        <Button type="button" variant="ghost" size="icon" className={cn(iconButtonClass, "md:hidden")} aria-label="Open menu">
-          <Menu aria-hidden="true" />
-        </Button>
+        <PortfolioButton type="button" variant="ghost" size="icon" className="md:hidden" aria-label="Open menu">
+          <Menu aria-hidden="true" className="size-5" />
+        </PortfolioButton>
       </Dialog.Trigger>
 
       <Dialog.Portal>
@@ -36,9 +33,9 @@ export function MobileMenu({ open, onOpenChange, activeId }: MobileMenuProps) {
           <div className="flex h-20 shrink-0 items-center justify-between">
             <Dialog.Title className="font-mono text-label-md text-muted-foreground">Menu</Dialog.Title>
             <Dialog.Close asChild>
-              <Button type="button" variant="ghost" size="icon" className={iconButtonClass} aria-label="Close menu">
-                <X aria-hidden="true" />
-              </Button>
+              <PortfolioButton type="button" variant="ghost" size="icon" aria-label="Close menu">
+                <X aria-hidden="true" className="size-5" />
+              </PortfolioButton>
             </Dialog.Close>
           </div>
 
@@ -67,8 +64,8 @@ export function MobileMenu({ open, onOpenChange, activeId }: MobileMenuProps) {
           </nav>
 
           <div className="mt-auto flex items-center justify-between gap-4 border-t border-border py-8">
-            <ContactButton className="h-11 flex-1" />
-            <ThemeToggle />
+            <ContactButton className="flex-1" />
+            <ThemeSwitcher />
           </div>
         </Dialog.Content>
       </Dialog.Portal>

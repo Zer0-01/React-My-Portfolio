@@ -77,11 +77,13 @@ DESIGN.md suggests `components/shared/`, `layout/` and `sections/`. This repo us
 ### 3. shadcn/ui is the base library
 
 - Use an existing shadcn/ui primitive before you build from scratch. Add new ones with `npx shadcn@latest add <name>` (config in `components.json`), and only when a task needs one.
+- The shadcn registry now generates files that import `cn` from the `cn` npm package and Radix from the umbrella `radix-ui` package. After adding a primitive, change only those two imports to `@/lib/utils` and the matching `@radix-ui/react-*` package, install that package, and do not keep `cn` or `radix-ui` as dependencies. This is the one allowed edit to `components/ui/`.
+- `@/lib/utils` teaches tailwind-merge the custom type and shadow tokens. When `globals.css` adds a `text-*` or `shadow-*` token, add it there too, or `cn()` will drop it.
 - Never edit files in `components/ui/` for styling, variants or behavior. Keep their accessibility, keyboard and focus behavior intact.
 
 ### 4. Customize with wrapper components
 
-- When a primitive needs customization, write a reusable wrapper in `components/custom/` that composes it (for example `PrimaryLinkButton` and `OutlineLinkButton` wrap `Button` with `asChild`). Apply tokens through `className`, `cn()` and supported props. Do not copy the primitive's source.
+- When a primitive needs customization, write a reusable wrapper in `components/custom/` that composes it (for example `PortfolioButton` wraps `Button`, and `ThemeSwitcher` composes `DropdownMenu`). Apply tokens through `className`, `cn()` and supported props. Do not copy the primitive's source.
 - Search `components/custom/` first, and extend an existing wrapper rather than adding a near-duplicate.
 - Wrappers must be type-safe, accessible, composable, responsive, and correct in both themes. DESIGN.md names the planned wrappers (`PortfolioButton`, `Surface`, `BentoCard`, `ProjectCard`, `TechTag`, `StatusBadge`, `FilterChip`, `FloatingNav`, `ThemeSwitcher`, ...). Use those names when you build them.
 
@@ -108,7 +110,15 @@ DESIGN.md suggests `components/shared/`, `layout/` and `sections/`. This repo us
 `DESIGN.md` was rewritten for a new **Petrol Blue and Amber** system. Migration order: (1) tokens and theme, (2) base wrappers, (3) restyle existing sections, (4) new features.
 
 - **Done (step 1):** `app/globals.css` implements the DESIGN.md tokens. The theme follows Light, Dark and System (`defaultTheme="system"`). Inter, Space Grotesk and JetBrains Mono are loaded in `app/layout.tsx`.
-- **Legacy aliases:** `globals.css` keeps burgundy-era names (`surface`, `primary-text`, `primary-outline`, `gold`, `tag`, `tag-foreground`, `gutter`) pointing at the new tokens. Never use them in new code. Replace them as each component is migrated, then delete the alias.
-- **Still legacy:** components in `components/custom/` use the old class names and layouts, and some doc comments still mention burgundy. `ThemeToggle` only switches between light and dark; the planned `ThemeSwitcher` adds a System option.
+- **Done (step 2):** base wrappers in `components/custom/`:
+  - `PortfolioButton`: primary, accent, tonal, outline and ghost variants; `asChild` for links.
+  - `ExternalLink`: a link that opens a new tab and tells screen readers.
+  - `TechTag` and `TechTagList`.
+  - `ThemeSwitcher`: a Light/Dark/System dropdown.
+  - `Surface`: passes family and level to nested surfaces for tonal layering.
+
+  Use these instead of styling a raw `Button` or `<a>` as a button.
+- **Legacy aliases:** `globals.css` keeps burgundy-era names (`surface`, `primary-text`, `primary-outline`, `gold`, `tag`) pointing at the new tokens. Never use them in new code. Replace them as each component is migrated, then delete the alias.
+- **Still legacy:** the section components (Hero, SiteHeader, SelectedWork, Experience, TechStack, ScreenGallery, SiteFooter, BrandMark, the project page) still use the old layouts and alias classes.
 
 Treat unmigrated components as legacy, not as the reference: follow DESIGN.md for new work.

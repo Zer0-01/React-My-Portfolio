@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { ScreenGallery } from "@/components/custom/ScreenGallery";
-import { TechTagList } from "@/components/custom/TechTagList";
+import { TechTagList } from "@/components/custom/TechTag";
 import { featuredSlugs, formatCredit, formatProjectType, getProject, projects, type Project } from "@/data/projects";
 
 const featuredProjects = featuredSlugs

@@ -8,7 +8,7 @@ import { motion } from "framer-motion";
 import { BrandMark } from "@/components/custom/BrandMark";
 import { ContactButton } from "@/components/custom/ContactButton";
 import { MobileMenu } from "@/components/custom/MobileMenu";
-import { ThemeToggle } from "@/components/custom/ThemeToggle";
+import { ThemeSwitcher } from "@/components/custom/ThemeSwitcher";
 import { navSectionIds, navSections } from "@/data/navigation";
 import { useActiveSection } from "@/lib/useActiveSection";
 import { useHeaderScroll } from "@/lib/useHeaderScroll";
@@ -87,7 +87,7 @@ export function SiteHeader() {
           <nav aria-label="Main navigation" className="hidden items-center gap-4 md:flex">
             <NavLinks activeId={activeId} />
             <ContactButton />
-            <ThemeToggle />
+            <ThemeSwitcher />
           </nav>
 
           <MobileMenu open={menuOpen} onOpenChange={setMenuOpen} activeId={activeId} />

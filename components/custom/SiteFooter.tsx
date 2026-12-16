@@ -2,8 +2,8 @@ import Link from "next/link";
 import { ArrowUp } from "lucide-react";
 
 import { CursorMark } from "@/components/custom/CursorMark";
-import { OutlineLinkButton } from "@/components/custom/OutlineLinkButton";
-import { PrimaryLinkButton } from "@/components/custom/PrimaryLinkButton";
+import { ExternalLink } from "@/components/custom/ExternalLink";
+import { PortfolioButton } from "@/components/custom/PortfolioButton";
 import { navSections } from "@/data/navigation";
 import { contactHref, cvHref, email, githubHref, linkedinHref } from "@/data/profile";
 
@@ -24,12 +24,14 @@ export function SiteFooter() {
       <section aria-labelledby="footer-cta-heading" className="border-t border-border py-16 md:py-24">
         <h2 id="footer-cta-heading" className="text-headline-md">Have a product in mind?</h2>
         <div className="mt-8 flex flex-wrap items-center gap-4">
-          <PrimaryLinkButton href={contactHref} newTabHint="opens WhatsApp in a new tab">
-            Let&apos;s work together
-          </PrimaryLinkButton>
-          <OutlineLinkButton href={cvHref} newTabHint="opens in a new tab" className="h-12 px-6">
-            View CV
-          </OutlineLinkButton>
+          <PortfolioButton asChild variant="primary">
+            <ExternalLink href={contactHref} newTabHint="opens WhatsApp in a new tab">
+              Let&apos;s work together
+            </ExternalLink>
+          </PortfolioButton>
+          <PortfolioButton asChild variant="outline">
+            <ExternalLink href={cvHref}>View CV</ExternalLink>
+          </PortfolioButton>
         </div>
         <p className="mt-6 text-body-md text-muted-foreground">
           Or email{" "}

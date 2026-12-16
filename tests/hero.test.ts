@@ -124,7 +124,7 @@ test("groups the tech stack into short labelled rows without a skills tab", () =
     assert.match(homePage, new RegExp(`>${group}</h3>`));
   }
   for (const technology of ["Flutter", "Bloc", "Swift", "Kotlin", "Next\\.js", "React", "Nuxt", "Vue", "Tailwind CSS", "NestJS", "Go", "PostgreSQL", "Firebase", "Claude", "Codex", "Git", "GitHub", "Fastlane", "Netlify"]) {
-    assert.match(homePage, new RegExp(`>${technology}</li>`));
+    assert.match(homePage, new RegExp(`<li><span[^>]*>${technology}</span></li>`));
   }
 
   assert.doesNotMatch(homePage, />Skills</);
@@ -167,8 +167,8 @@ test("lets visitors switch between web project screens", () => {
   assert.match(homePage, /aria-pressed="true"/);
 });
 
-test("keeps the theme toggle accessible without rendering a tooltip", () => {
-  assert.match(homePage, /aria-label="Toggle color theme"/);
+test("keeps the theme switcher accessible without rendering a tooltip", () => {
+  assert.match(homePage, /aria-label="Choose color theme"/);
   assert.doesNotMatch(homePage, /role="tooltip"/);
   assert.doesNotMatch(homePage, /theme-toggle-tooltip/);
 });

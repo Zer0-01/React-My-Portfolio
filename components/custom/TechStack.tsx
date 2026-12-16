@@ -1,4 +1,4 @@
-import { TechTagList } from "@/components/custom/TechTagList";
+import { TechTagList } from "@/components/custom/TechTag";
 import { techStack } from "@/data/tech-stack";
 
 export function TechStack() {

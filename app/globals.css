@@ -99,7 +99,6 @@
   --color-primary-outline: var(--control-outline-primary); /* → control-outline-primary */
   --color-gold: var(--action-accent); /* → action-accent */
   --color-tag: var(--surface-neutral-2); /* → surface-neutral-2 */
-  --color-tag-foreground: var(--on-surface); /* → on-surface */
 
   /* ---------- Typography: families ---------- */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
@@ -193,7 +192,6 @@
   --spacing-grid: var(--layout-gap); /* responsive grid gap → gap-grid */
   --spacing-section: var(--layout-section-gap); /* responsive section gap → py-section, gap-section */
   --spacing-control: 2.75rem; /* 44px minimum target → min-h-control, size-control */
-  --spacing-gutter: var(--layout-gap); /* legacy alias → grid */
 
   /* ---------- Layout ---------- */
   --container-content: 90rem; /* 1440px → max-w-content */

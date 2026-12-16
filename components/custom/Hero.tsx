@@ -1,9 +1,9 @@
 import Image from "next/image";
 import { Github, Linkedin } from "lucide-react";
 
+import { ExternalLink } from "@/components/custom/ExternalLink";
 import { LocalTime } from "@/components/custom/LocalTime";
-import { OutlineLinkButton } from "@/components/custom/OutlineLinkButton";
-import { PrimaryLinkButton } from "@/components/custom/PrimaryLinkButton";
+import { PortfolioButton } from "@/components/custom/PortfolioButton";
 import { contactHref, cvHref, githubHref, linkedinHref } from "@/data/profile";
 
 const profileLinks = [
@@ -41,12 +41,14 @@ export function Hero() {
       </p>
 
       <div className="mt-8 flex flex-wrap items-center gap-4">
-        <PrimaryLinkButton href={contactHref} newTabHint="opens WhatsApp in a new tab">
-          Let&apos;s work together
-        </PrimaryLinkButton>
-        <OutlineLinkButton href={cvHref} newTabHint="opens in a new tab" className="h-12 px-6">
-          View CV
-        </OutlineLinkButton>
+        <PortfolioButton asChild variant="primary">
+          <ExternalLink href={contactHref} newTabHint="opens WhatsApp in a new tab">
+            Let&apos;s work together
+          </ExternalLink>
+        </PortfolioButton>
+        <PortfolioButton asChild variant="outline">
+          <ExternalLink href={cvHref}>View CV</ExternalLink>
+        </PortfolioButton>
 
         <ul className="flex items-center gap-2">
           {profileLinks.map(({ label, href, Icon }) => (

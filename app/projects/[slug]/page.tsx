@@ -4,9 +4,10 @@ import { notFound } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 
 import { JsonLd } from "@/components/custom/JsonLd";
-import { OutlineLinkButton } from "@/components/custom/OutlineLinkButton";
+import { ExternalLink } from "@/components/custom/ExternalLink";
+import { PortfolioButton } from "@/components/custom/PortfolioButton";
 import { ScreenGallery } from "@/components/custom/ScreenGallery";
-import { TechTagList } from "@/components/custom/TechTagList";
+import { TechTagList } from "@/components/custom/TechTag";
 import { getNextProject, getProject, projects, type ProjectLinks } from "@/data/projects";
 import { getProjectMetadata, getProjectStructuredData } from "@/lib/projectSeo";
 import { cn } from "@/lib/utils";
@@ -85,9 +86,9 @@ export default async function ProjectDetailPage({ params }: Props) {
           <Fact label="Links">
             <div className="flex flex-wrap gap-2">
               {links.map((link) => (
-                <OutlineLinkButton key={link.label} href={link.href} newTabHint="opens in a new tab">
-                  {link.label}
-                </OutlineLinkButton>
+                <PortfolioButton key={link.label} asChild variant="outline">
+                  <ExternalLink href={link.href}>{link.label}</ExternalLink>
+                </PortfolioButton>
               ))}
             </div>
           </Fact>
