@@ -6,6 +6,7 @@ import { JsonLd } from "@/components/custom/JsonLd";
 import { Providers } from "@/app/providers";
 import { FloatingNav } from "@/components/custom/FloatingNav";
 import { SiteFooter } from "@/components/custom/SiteFooter";
+import { education } from "@/data/education";
 import { experience } from "@/data/experience";
 import { githubHref, linkedinHref } from "@/data/profile";
 import { techStack } from "@/data/tech-stack";
@@ -91,6 +92,7 @@ const structuredData = {
       image: `${siteUrl}${profileImage}`,
       jobTitle: "Software Engineer",
       ...(currentEmployer && { worksFor: { "@type": "Organization", name: currentEmployer.company } }),
+      alumniOf: education.map((entry) => ({ "@type": "CollegeOrUniversity", name: entry.institution })),
       homeLocation: {
         "@type": "Place",
         name: "Kuala Lumpur, Malaysia",

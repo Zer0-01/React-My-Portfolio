@@ -302,6 +302,18 @@ test("answers unknown pages with a 404 that offers a way back", async () => {
   assert.match(page, />Browse projects</);
 });
 
+test("shows education after the tech stack and names the university in structured data", () => {
+  const techStackIndex = homePage.indexOf('id="tech-stack"');
+  const educationIndex = homePage.indexOf('id="education"');
+  assert.ok(educationIndex > techStackIndex, "expected education after the tech stack");
+
+  assert.match(homePage, />Universiti Putra Malaysia \(UPM\)</);
+  assert.match(homePage, />Bachelor of Computer Science \(Multimedia\) with Honours</);
+  assert.match(homePage, />2020 – 2024</);
+  assert.match(homePage, />CGPA 3\.92</);
+  assert.match(homePage, /"alumniOf":\[\{"@type":"CollegeOrUniversity","name":"Universiti Putra Malaysia \(UPM\)"\}\]/);
+});
+
 test("opens project screens full size from the gallery", () => {
   assert.match(homePage, /aria-label="View Aonic Agriculture screen 1 of 5 full size"/);
   assert.match(homePage, /aria-label="View LQ Studio screen 1 of 6 full size"/);

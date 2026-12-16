@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 
+import { Education } from "@/components/custom/Education";
 import { Experience } from "@/components/custom/Experience";
 import { Hero } from "@/components/custom/Hero";
 import { SelectedWork } from "@/components/custom/SelectedWork";
@@ -17,6 +18,7 @@ export default function Home() {
       <SelectedWork />
       <Experience />
       <TechStack />
+      <Education />
     </main>
   );
 }

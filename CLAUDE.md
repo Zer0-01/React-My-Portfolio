@@ -140,7 +140,7 @@ DESIGN.md suggests `components/shared/`, `layout/` and `sections/`. This repo us
 - **Modals and sticky positioning:** keep `<html>` free of `overflow` rules. Radix modals lock scrolling with `overflow: hidden` on `<body>`; this only works with the sticky `FloatingNav` while `<body>`'s overflow propagates to the viewport.
 - **Lightbox and mobile menu use Radix Dialog directly:** shadcn's `DialogContent` always renders a fixed black overlay, which can't use the `scrim` token without editing the vendor file.
 - **Not done (step 4, groups B–D):**
-  - About, currently working on, engineering principles and education: these need content from the owner.
+  - About, currently working on and engineering principles: these need content from the owner. (Education is done: `data/education.ts` and `Education.tsx`, after Tech stack.)
   - Contact form: needs a delivery service decision.
   - Résumé PDF.
   - Deeper case studies.
