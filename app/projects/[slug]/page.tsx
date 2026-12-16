@@ -69,7 +69,7 @@ export default async function ProjectDetailPage({ params }: Props) {
     .map((key) => ({ label: linkLabels[key], href: project.links[key] as string }));
 
   return (
-    <main className="page-container pt-10 pb-section lg:pt-16">
+    <main id="main-content" className="page-container pt-10 pb-section lg:pt-16">
       <JsonLd data={getProjectStructuredData(project)} />
       <header>
         <h1 className="text-headline-display">{project.title}</h1>

@@ -4,19 +4,19 @@ import { Surface } from "@/components/custom/Surface";
 import type { Project } from "@/data/projects";
 import { cn } from "@/lib/utils";
 
-type ProjectCoverProps = Pick<Project, "format" | "screens">;
+type ProjectCoverProps = Pick<Project, "format" | "screens"> & { className?: string };
 
 /**
  * A static preview from real screens at a stable 16:9 frame: three phone screens side by side for
  * mobile apps, the first screen for web apps. Decorative; the card's text names the project.
  */
-export function ProjectCover({ format, screens }: ProjectCoverProps) {
+export function ProjectCover({ format, screens, className }: ProjectCoverProps) {
   if (screens.length === 0) return null;
   const isMobile = format === "mobile";
   const shown = isMobile ? screens.slice(0, 3) : screens.slice(0, 1);
 
   return (
-    <Surface className={cn("relative aspect-video overflow-hidden rounded-md", isMobile && "flex justify-center gap-3 p-4 sm:gap-4 sm:p-6")}>
+    <Surface className={cn("relative aspect-video overflow-hidden rounded-md", isMobile && "flex justify-center gap-3 p-4 sm:gap-4 sm:p-6", className)}>
       {shown.map((src) => (
         <Surface
           key={src}

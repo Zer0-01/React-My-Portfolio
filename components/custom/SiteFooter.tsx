@@ -3,9 +3,8 @@ import { ArrowUp } from "lucide-react";
 
 import { CursorMark } from "@/components/custom/CursorMark";
 import { ExternalLink } from "@/components/custom/ExternalLink";
-import { PortfolioButton } from "@/components/custom/PortfolioButton";
 import { catalogLink, navSections } from "@/data/navigation";
-import { contactHref, cvHref, email, githubHref, linkedinHref } from "@/data/profile";
+import { email, githubHref, linkedinHref } from "@/data/profile";
 
 const profileLinks = [
   { label: "LinkedIn", href: linkedinHref },
@@ -15,40 +14,14 @@ const profileLinks = [
 const footerLinkClass =
   "inline-flex min-h-control items-center rounded-sm text-label-md text-on-surface-muted underline-offset-4 transition-colors duration-fast ease-standard hover:text-on-surface hover:underline";
 
+/** DESIGN.md footer: flat neutral brand, navigation, social links, contact information and copyright. */
 export function SiteFooter() {
   // Set at build time; refreshed on every deploy.
   const year = new Date().getFullYear();
 
   return (
     <footer className="page-container">
-      {/* DESIGN.md contact panel: inverse petrol with an amber call to action. */}
-      <section
-        aria-labelledby="footer-cta-heading"
-        className="rounded-xl bg-inverse-surface p-6 text-inverse-on-surface md:p-8 lg:p-12"
-      >
-        <h2 id="footer-cta-heading" className="text-headline-lg">Have a product in mind?</h2>
-        <div className="mt-8 flex flex-wrap items-center gap-3">
-          <PortfolioButton asChild variant="accent" className="focus-visible:outline-inverse-on-surface">
-            <ExternalLink href={contactHref} newTabHint="opens WhatsApp in a new tab">
-              Let&apos;s work together
-            </ExternalLink>
-          </PortfolioButton>
-          <PortfolioButton asChild variant="outline-inverse">
-            <ExternalLink href={cvHref}>View CV</ExternalLink>
-          </PortfolioButton>
-        </div>
-        <p className="mt-6 text-body-md text-inverse-muted">
-          Or email{" "}
-          <a
-            href={`mailto:${email}`}
-            className="rounded-xs text-inverse-on-surface underline underline-offset-4 focus-visible:outline-inverse-on-surface"
-          >
-            {email}
-          </a>
-        </p>
-      </section>
-
-      <div className="mt-12 flex flex-col gap-8 border-t border-divider py-12 md:flex-row md:items-start md:justify-between">
+      <div className="flex flex-col gap-8 border-t border-divider py-12 md:flex-row md:items-start md:justify-between">
         <div className="flex items-center gap-4">
           <CursorMark />
           <div className="font-mono text-technical">
@@ -57,7 +30,7 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <nav aria-label="Footer navigation" className="flex gap-12">
+        <nav aria-label="Footer navigation" className="flex flex-wrap gap-x-12 gap-y-4">
           <ul>
             {navSections.map((section) => (
               <li key={section.id}>
@@ -73,6 +46,11 @@ export function SiteFooter() {
             </li>
           </ul>
           <ul>
+            <li>
+              <Link href="/#contact" className={footerLinkClass}>
+                Contact
+              </Link>
+            </li>
             {profileLinks.map((link) => (
               <li key={link.label}>
                 <ExternalLink href={link.href} className={footerLinkClass}>
@@ -80,6 +58,11 @@ export function SiteFooter() {
                 </ExternalLink>
               </li>
             ))}
+            <li>
+              <a href={`mailto:${email}`} className={footerLinkClass}>
+                {email}
+              </a>
+            </li>
           </ul>
         </nav>
       </div>

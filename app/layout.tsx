@@ -5,6 +5,7 @@ import { BackToTop } from "@/components/custom/BackToTop";
 import { JsonLd } from "@/components/custom/JsonLd";
 import { Providers } from "@/app/providers";
 import { FloatingNav } from "@/components/custom/FloatingNav";
+import { PortfolioButton } from "@/components/custom/PortfolioButton";
 import { SiteFooter } from "@/components/custom/SiteFooter";
 import { education } from "@/data/education";
 import { experience } from "@/data/experience";
@@ -125,6 +126,13 @@ export default function RootLayout({
       >
         <JsonLd data={structuredData} />
         <Providers>
+          {/* First focusable element: skips the navigation for keyboard and screen reader users. */}
+          <PortfolioButton
+            asChild
+            className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:px-4 focus-visible:py-2 focus-visible:top-4 focus-visible:left-4 focus-visible:z-(--z-popover)"
+          >
+            <a href="#main-content">Skip to content</a>
+          </PortfolioButton>
           <FloatingNav />
           {children}
           <SiteFooter />

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 /** DESIGN.md custom 404: clear heading, short explanation, and ways back. */
 export default function NotFound() {
   return (
-    <main className="page-container pt-section pb-section">
+    <main id="main-content" className="page-container pt-section pb-section">
       <div className="max-w-reading">
         <p className="font-mono text-technical text-on-surface-muted">
           404

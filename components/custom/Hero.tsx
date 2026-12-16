@@ -6,9 +6,10 @@ import { BentoCard } from "@/components/custom/BentoCard";
 import { ExternalLink } from "@/components/custom/ExternalLink";
 import { LocalTime } from "@/components/custom/LocalTime";
 import { PortfolioButton } from "@/components/custom/PortfolioButton";
+import { ResumeButton } from "@/components/custom/ResumeButton";
 import { StatusBadge } from "@/components/custom/StatusBadge";
 import { catalogLink } from "@/data/navigation";
-import { contactHref, cvHref, githubHref, linkedinHref } from "@/data/profile";
+import { githubHref, linkedinHref } from "@/data/profile";
 import { featuredSlugs, formatProjectType, getProject, type Project } from "@/data/projects";
 import { techStack } from "@/data/tech-stack";
 
@@ -29,7 +30,7 @@ const cardLabelClass = "text-eyebrow uppercase";
 /** DESIGN.md balanced Bento hero: introduction and portrait, then expertise, availability and work. */
 export function Hero() {
   return (
-    <section aria-labelledby="hero-heading" className="grid grid-cols-4 gap-grid pt-6 md:grid-cols-8 lg:grid-cols-12">
+    <section aria-labelledby="hero-heading" className="hero-enter grid grid-cols-4 gap-grid pt-6 md:grid-cols-8 lg:grid-cols-12">
       <BentoCard family="primary" className="col-span-4 flex flex-col md:col-span-5 lg:col-span-8">
         <p className="font-mono text-technical">Anas Zulkifli · Software Engineer</p>
 
@@ -41,14 +42,13 @@ export function Hero() {
         <p className="mt-6 max-w-xl text-body-lg">I design, build and ship web and mobile apps.</p>
 
         <div className="mt-8 flex flex-wrap items-center gap-3 lg:mt-auto lg:pt-12">
-          <PortfolioButton asChild variant="accent">
-            <ExternalLink href={contactHref} newTabHint="opens WhatsApp in a new tab">
-              Let&apos;s work together
-            </ExternalLink>
+          <PortfolioButton asChild>
+            <Link href={catalogLink.href}>
+              Explore projects
+              <ArrowRight aria-hidden="true" />
+            </Link>
           </PortfolioButton>
-          <PortfolioButton asChild variant="outline">
-            <ExternalLink href={cvHref}>View CV</ExternalLink>
-          </PortfolioButton>
+          <ResumeButton />
 
           <ul className="flex items-center gap-1">
             {profileLinks.map(({ label, href, Icon }) => (

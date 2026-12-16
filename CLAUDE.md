@@ -139,10 +139,22 @@ DESIGN.md suggests `components/shared/`, `layout/` and `sections/`. This repo us
   `catalogLink` and `NavItem` live in `data/navigation.ts`.
 - **Modals and sticky positioning:** keep `<html>` free of `overflow` rules. Radix modals lock scrolling with `overflow: hidden` on `<body>`; this only works with the sticky `FloatingNav` while `<body>`'s overflow propagates to the viewport.
 - **Lightbox and mobile menu use Radix Dialog directly:** shadcn's `DialogContent` always renders a fixed black overlay, which can't use the `scrim` token without editing the vendor file.
-- **Not done (step 4, groups B–D):**
-  - About, currently working on and engineering principles: these need content from the owner. (Education is done: `data/education.ts` and `Education.tsx`, after Tech stack.)
-  - Contact form: needs a delivery service decision.
-  - Résumé PDF.
+- **Done (home page migration):**
+  - The home page follows DESIGN.md's sequence: hero, About, Currently working on (`#now`), featured projects (`#projects`), Experience, Technology stack (`#skills`), Engineering principles, Education, Contact (`#contact`).
+  - Copy for About, current work and principles lives in `data/about.ts`. It must stay factual; the owner's CV is the source.
+  - Featured projects use a two-column grid of `ProjectCard`s. The whole card is the link. Screen galleries appear only on project pages.
+  - `ContactSection` is the inverse petrol panel. The footer is flat and neutral.
+  - `TechTagList withLogos` shows official Simple Icons marks through `TechLogo`, in the current text colour. Bloc and Codex have no mark.
+  - The résumé is `public/resume.pdf`, configured by `resume` in `data/profile.ts`, and downloaded through `ResumeButton`. Update `fileLabel` when you replace the PDF.
+  - Motion is CSS only:
+    - the hero uses the `hero-enter` utility (500ms, 60ms stagger);
+    - sections reveal once through `SectionReveal` and `data-reveal` on `PageSection`, and only below the fold;
+    - reduced motion disables both.
+  - A "Skip to content" link targets `#main-content` on every `<main>`.
+  - The full nav pill shows from `lg`; below that the compact header and menu are used.
+- **Not done:**
+  - Contact form: no delivery service yet (Resend was declined for now).
   - Deeper case studies.
+  - HSEntra has no project page yet.
 
 Follow DESIGN.md and the existing wrappers for new work.

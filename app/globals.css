@@ -210,6 +210,16 @@
   --ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1); /* surface and hero entrance */
   --ease-exit: ease-in;
   --ease-theme: ease-in-out;
+  --duration-stagger: 60ms; /* hero entrance, between items */
+
+  /* Hero entrance and section reveal: fade in while rising up to 12px */
+  --animate-enter: enter var(--duration-hero) var(--ease-emphasized) both;
+  @keyframes enter {
+    from {
+      opacity: 0;
+      translate: 0 12px;
+    }
+  }
 
   /* Brand cursor: blinks only on logo hover/focus (neutralised by reduced motion below) */
   --animate-cursor-blink: cursor-blink 1s steps(1, end) infinite;
@@ -226,6 +236,39 @@
   max-width: --theme(--container-content);
   margin-inline: auto;
   padding-inline: var(--layout-margin);
+}
+
+/* DESIGN.md hero entrance: each direct child enters 60ms after the previous one. CSS only, so the
+   hero is visible without JavaScript; reduced motion removes the animation and delays below. */
+@utility hero-enter {
+  & > * {
+    animation: var(--animate-enter);
+  }
+  & > :nth-child(2) {
+    animation-delay: var(--duration-stagger);
+  }
+  & > :nth-child(3) {
+    animation-delay: calc(var(--duration-stagger) * 2);
+  }
+  & > :nth-child(4) {
+    animation-delay: calc(var(--duration-stagger) * 3);
+  }
+  & > :nth-child(n + 5) {
+    animation-delay: calc(var(--duration-stagger) * 4);
+  }
+}
+
+/* DESIGN.md section reveal, once per section. SectionReveal sets "hidden" only on sections below the
+   fold and only when motion is allowed, so content stays visible without JavaScript. */
+[data-reveal="hidden"] {
+  opacity: 0;
+  translate: 0 12px;
+}
+
+[data-reveal="shown"] {
+  transition:
+    opacity var(--duration-section) var(--ease-standard),
+    translate var(--duration-section) var(--ease-standard);
 }
 
 /* ---------- Mode-independent layout and layering ---------- */
@@ -496,6 +539,7 @@
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;

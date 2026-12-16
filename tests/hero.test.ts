@@ -59,11 +59,50 @@ test("introduces Anas as an end-to-end product builder", () => {
   assert.match(homePage, /I design, build and ship web and mobile apps\./);
 });
 
-test("provides direct contact and portfolio actions", () => {
+test("leads with a project action and a résumé download", () => {
+  assert.match(homePage, /href="\/projects"[^>]*>Explore projects/);
+  assert.match(homePage, /href="\/resume\.pdf" download="Anas-Zulkifli-Resume\.pdf"[^>]*>[\s\S]*?Download résumé/);
+  assert.match(homePage, /\(PDF, 9 KB\)/);
+  assert.doesNotMatch(homePage, /docs\.google\.com|View CV/);
+  assert.match(homePage, /Software Engineer/);
+});
+
+test("serves the résumé PDF", async () => {
+  const response = await fetch(`${baseUrl}/resume.pdf`);
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get("content-type") ?? "", /application\/pdf/);
+});
+
+test("ends the home page with a contact section and keeps the footer flat", () => {
+  const educationIndex = homePage.indexOf('id="education"');
+  const contactIndex = homePage.indexOf('id="contact"');
+  assert.ok(contactIndex > educationIndex, "expected contact after education");
+  assert.match(homePage, />Have a product in mind\?</);
   assert.match(homePage, /href="https:\/\/wa\.me\/601154066082"/);
   assert.match(homePage, />Let(?:&#x27;|')s work together</);
-  assert.match(homePage, />View CV</);
-  assert.match(homePage, /Software Engineer/);
+
+  assert.doesNotMatch(projectPage, />Have a product in mind\?</);
+});
+
+test("follows the DESIGN.md home page order", () => {
+  const order = ["hero-heading", "about", "now", "projects", "experience", "skills", "principles", "education", "contact"];
+  const positions = order.map((id) => homePage.indexOf(`id="${id}"`));
+  positions.forEach((position, index) => assert.ok(position >= 0, `expected #${order[index]}`));
+  for (let index = 1; index < positions.length; index += 1) {
+    assert.ok(positions[index] > positions[index - 1], `expected #${order[index]} after #${order[index - 1]}`);
+  }
+});
+
+test("shows about, current work and principles drawn from real work", () => {
+  assert.match(homePage, /<h2[^>]*>About<\/h2>/);
+  assert.match(homePage, /shipped it to Google Play and the App Store/);
+  assert.match(homePage, /<h2[^>]*>Currently working on<\/h2>/);
+  assert.match(homePage, />HSEntra</);
+  assert.match(homePage, /href="https:\/\/app\.hsentra\.keyplee\.com"/);
+  assert.match(homePage, /<h2[^>]*>Engineering principles<\/h2>/);
+  for (const title of ["Ship it, then own it", "Automate the path to release", "Structure for change", "Solve the real workflow"]) {
+    assert.match(homePage, new RegExp(`>${title}</h3>`));
+  }
 });
 
 test("keeps professional profile links available without competing with the main actions", () => {
@@ -71,9 +110,8 @@ test("keeps professional profile links available without competing with the main
   assert.match(homePage, /href="https:\/\/github\.com\/Zer0-01"/);
 });
 
-test("closes every page with a contact prompt, email and footer links", () => {
+test("closes every page with a footer that has email and navigation", () => {
   for (const page of [homePage, projectPage]) {
-    assert.match(page, />Have a product in mind\?</);
     assert.match(page, /href="mailto:anas\.zulkifli2001@gmail\.com"/);
     assert.match(page, /aria-label="Footer navigation"/);
     assert.match(page, /href="#top"/);
@@ -89,7 +127,7 @@ test("omits the standalone portfolio statistics section", () => {
 
 test("places selected work directly after the hero, before experience", () => {
   const heroIndex = homePage.indexOf('id="hero-heading"');
-  const workIndex = homePage.indexOf('id="work"');
+  const workIndex = homePage.indexOf('id="projects"');
   const experienceIndex = homePage.indexOf('id="experience"');
 
   assert.ok(heroIndex >= 0, "expected the hero heading to be rendered");
@@ -113,32 +151,38 @@ test("shows role progression and concrete contributions without product names", 
 
 test("places the tech stack after experience", () => {
   const experienceIndex = homePage.indexOf('id="experience"');
-  const techStackIndex = homePage.indexOf('id="tech-stack"');
+  const techStackIndex = homePage.indexOf('id="skills"');
 
   assert.ok(experienceIndex >= 0, "expected experience to be rendered");
   assert.ok(techStackIndex > experienceIndex, "expected tech stack after experience");
 });
 
 test("groups the tech stack into short labelled rows without a skills tab", () => {
-  for (const group of ["Mobile", "Web", "Backend &amp; data", "AI tools", "Tooling"]) {
+  assert.match(homePage, /<h2[^>]*>Technology stack<\/h2>/);
+  for (const group of ["Mobile", "Web", "Backend &amp; data", "DevOps &amp; release", "AI tools"]) {
     assert.match(homePage, new RegExp(`>${group}</h3>`));
   }
-  for (const technology of ["Flutter", "Bloc", "Swift", "Kotlin", "Next\\.js", "React", "Nuxt", "Vue", "Tailwind CSS", "NestJS", "Go", "PostgreSQL", "Firebase", "Claude", "Codex", "Git", "GitHub", "Fastlane", "Netlify"]) {
-    assert.match(homePage, new RegExp(`<li><span[^>]*>${technology}</span></li>`));
+  for (const technology of ["Flutter", "Bloc", "Swift", "Kotlin", "Next\\.js", "React", "Nuxt", "Vue", "Tailwind CSS", "NestJS", "Go", "PostgreSQL", "Firebase", "Docker", "GitHub Actions", "Claude", "Codex", "Git", "GitHub", "Fastlane", "Netlify"]) {
+    assert.match(homePage, new RegExp(`<li><span[^>]*>(?:<svg[^>]*><path[^>]*></path></svg>)?${technology}</span></li>`));
   }
+
+  // Official logos where Simple Icons has one; Bloc and Codex stay text-only.
+  assert.match(homePage, /<svg[^>]*aria-hidden="true"[^>]*><path d="[^"]+"><\/path><\/svg>Flutter</);
+  assert.match(homePage, /<span[^>]*>Bloc<\/span>/);
 
   assert.doesNotMatch(homePage, />Skills</);
 });
 
-test("features three projects and lists the rest as more projects", () => {
-  assert.match(homePage, />Aonic Agriculture</);
-  assert.match(homePage, />LQ Studio</);
-  assert.match(homePage, />Wedding RSVP</);
-
-  assert.match(homePage, />More projects</);
-  for (const slug of ["numeru", "vortex-academia", "iseba", "muzika-kata"]) {
+test("features four projects in a grid and sends the rest to the catalogue", () => {
+  for (const slug of ["aonic-agriculture", "lq-studio", "e-wedding", "numeru"]) {
     assert.match(homePage, new RegExp(`href="/projects/${slug}"`));
   }
+  for (const slug of ["vortex-academia", "iseba", "muzika-kata"]) {
+    assert.doesNotMatch(homePage, new RegExp(`href="/projects/${slug}"`));
+  }
+
+  assert.doesNotMatch(homePage, />More projects</);
+  assert.match(homePage, /href="\/projects"[^>]*>Explore projects/);
 });
 
 test("describes each featured project in one short line with its technologies", () => {
@@ -155,16 +199,23 @@ test("describes each featured project in one short line with its technologies", 
   assert.match(homePage, />Firebase</);
 });
 
-test("uses product imagery without exposing an unfinished case-study action", () => {
-  assert.match(homePage, /alt="Aonic Agriculture screen 1 of 5"/);
-  assert.match(homePage, /alt="LQ Studio screen 1 of 6"/);
-  assert.match(homePage, /alt="Wedding RSVP screen 1 of 5"/);
+test("uses real screens as decorative covers without an unfinished case-study action", () => {
+  assert.match(homePage, /src="[^"]*aonic-agriculture[^"]*"/);
+  assert.match(homePage, /src="[^"]*lqstudio[^"]*"/);
   assert.doesNotMatch(homePage, /View case study/i);
 });
 
-test("lets visitors switch between web project screens", () => {
-  assert.match(homePage, /aria-label="Show screen 2 of 6"/);
-  assert.match(homePage, /aria-pressed="true"/);
+test("keeps the interactive screen gallery on project pages only", () => {
+  assert.match(projectPage, /alt="Numeru screen 1 of \d+"/);
+  assert.match(projectPage, /aria-label="View Numeru screen 1 of \d+ full size"/);
+  assert.doesNotMatch(homePage, /full size"|aria-label="Show screen/);
+});
+
+test("offers a skip link to the main content", () => {
+  for (const page of [homePage, projectPage]) {
+    assert.match(page, /href="#main-content"[^>]*>Skip to content</);
+    assert.match(page, /<main id="main-content"/);
+  }
 });
 
 test("keeps the theme switcher accessible without rendering a tooltip", () => {
@@ -256,9 +307,11 @@ test("lists the canonical homepage and every published project in the sitemap", 
 
 test("offers section navigation in page order with a single contact action", () => {
   assert.match(homePage, /aria-label="Main navigation"/);
-  const workLink = homePage.indexOf('href="/#work"');
+  const aboutLink = homePage.indexOf('href="/#about"');
+  const workLink = homePage.indexOf('href="/#projects"');
+  assert.ok(aboutLink >= 0 && workLink > aboutLink, "expected About before Work");
   const experienceLink = homePage.indexOf('href="/#experience"');
-  const stackLink = homePage.indexOf('href="/#tech-stack"');
+  const stackLink = homePage.indexOf('href="/#skills"');
 
   assert.ok(workLink >= 0, "expected a Work nav link");
   assert.ok(experienceLink > workLink, "expected Experience after Work");
@@ -303,18 +356,16 @@ test("answers unknown pages with a 404 that offers a way back", async () => {
 });
 
 test("shows education after the tech stack and names the university in structured data", () => {
-  const techStackIndex = homePage.indexOf('id="tech-stack"');
+  const techStackIndex = homePage.indexOf('id="skills"');
   const educationIndex = homePage.indexOf('id="education"');
   assert.ok(educationIndex > techStackIndex, "expected education after the tech stack");
 
   assert.match(homePage, />Universiti Putra Malaysia \(UPM\)</);
   assert.match(homePage, />Bachelor of Computer Science \(Multimedia\) with Honours</);
   assert.match(homePage, />2020 – 2024</);
-  assert.match(homePage, />CGPA 3\.92</);
-  assert.match(homePage, /"alumniOf":\[\{"@type":"CollegeOrUniversity","name":"Universiti Putra Malaysia \(UPM\)"\}\]/);
+  assert.match(homePage, />CGPA 3\.92\/4\.00</);
+  assert.match(homePage, />Foundation in Physical Sciences</);
+  assert.match(homePage, />Universiti Malaya \(UM\)</);
+  assert.match(homePage, /"alumniOf":\[\{"@type":"CollegeOrUniversity","name":"Universiti Putra Malaysia \(UPM\)"\},\{"@type":"CollegeOrUniversity","name":"Universiti Malaya \(UM\)"\}\]/);
 });
 
-test("opens project screens full size from the gallery", () => {
-  assert.match(homePage, /aria-label="View Aonic Agriculture screen 1 of 5 full size"/);
-  assert.match(homePage, /aria-label="View LQ Studio screen 1 of 6 full size"/);
-});

@@ -12,7 +12,7 @@ interface PageSectionProps {
 export function PageSection({ id, title, children, className }: PageSectionProps) {
   const headingId = `${id}-heading`;
   return (
-    <section id={id} aria-labelledby={headingId} className={cn("w-full scroll-mt-28 pt-section", className)}>
+    <section id={id} aria-labelledby={headingId} data-reveal className={cn("w-full scroll-mt-28 pt-section", className)}>
       <h2 id={headingId} className="text-headline-lg">
         {title}
       </h2>

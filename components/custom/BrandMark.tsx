@@ -30,7 +30,7 @@ export function BrandMark() {
           <ol className="flex min-w-0 items-center gap-2 text-inverse-muted">
             <li className="flex shrink-0 items-center gap-2">
               <span aria-hidden="true">/</span>
-              <Link href="/#work" className={cn("hover:text-inverse-on-surface", linkClass)}>
+              <Link href="/#projects" className={cn("hover:text-inverse-on-surface", linkClass)}>
                 work
               </Link>
             </li>

@@ -67,16 +67,16 @@ export function FloatingNav() {
   // Always visible: the bar stays pinned to the top while the page scrolls.
   return (
     <header className="page-container sticky top-0 z-(--z-navigation) pt-4">
-      <div className="mx-auto flex w-full items-center justify-between gap-4 rounded-full bg-inverse-surface p-2 pl-4 text-inverse-on-surface shadow-floating md:w-fit">
+      <div className="mx-auto flex w-full items-center justify-between gap-4 rounded-full bg-inverse-surface p-2 pl-4 text-inverse-on-surface shadow-floating lg:w-fit">
         <BrandMark />
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-2 md:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-2 lg:flex">
           <NavLinks items={items} />
           <ContactButton variant="accent" className="rounded-full focus-visible:outline-inverse-on-surface" />
           <ThemeSwitcher triggerVariant="ghost-inverse" triggerClassName="rounded-full" />
         </nav>
 
-        <div className="flex items-center gap-1 md:hidden">
+        <div className="flex items-center gap-1 lg:hidden">
           <ThemeSwitcher triggerVariant="ghost-inverse" triggerClassName="rounded-full" />
           <MobileMenu open={menuOpen} onOpenChange={setMenuOpen} items={items} />
         </div>

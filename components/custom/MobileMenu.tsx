@@ -28,7 +28,7 @@ export function MobileMenu({ open, onOpenChange, items }: MobileMenuProps) {
       <Dialog.Portal>
         <Dialog.Content
           aria-describedby={undefined}
-          className="page-container fixed inset-0 z-(--z-dialog) flex flex-col bg-background duration-normal data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 md:hidden"
+          className="page-container fixed inset-0 z-(--z-dialog) flex flex-col bg-background duration-normal data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 lg:hidden"
         >
           <div className="flex shrink-0 items-center justify-between pt-6">
             <Dialog.Title className="text-eyebrow uppercase text-muted-foreground">Menu</Dialog.Title>

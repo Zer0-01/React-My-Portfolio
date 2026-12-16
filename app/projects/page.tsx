@@ -34,7 +34,7 @@ export default async function ProjectsPage({ searchParams }: Props) {
   const shown = selected === "all" ? projects : projects.filter((project) => project.projectType === selected);
 
   return (
-    <main className="page-container pt-10 pb-section lg:pt-16">
+    <main id="main-content" className="page-container pt-10 pb-section lg:pt-16">
       <header className="max-w-reading">
         <h1 className="text-headline-display">Projects</h1>
         <p className="mt-6 text-body-lg text-on-surface-muted">
@@ -65,7 +65,7 @@ export default async function ProjectsPage({ searchParams }: Props) {
       <ul className="mt-8 grid gap-grid md:grid-cols-2">
         {shown.map((project) => (
           <li key={project.slug}>
-            <ProjectCard project={project} variant="compact" headingAs="h2" />
+            <ProjectCard project={project} headingAs="h2" />
           </li>
         ))}
       </ul>
