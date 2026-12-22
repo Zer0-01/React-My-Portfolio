@@ -17,7 +17,9 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
-  IMAGE: ghcr.io/zer0-01/react-my-portfolio
+  # Keep this package private: the image contains fonts that may not be redistributed.
+  # GitHub cannot make a public package private again.
+  IMAGE: ghcr.io/zer0-01/portfolio-production
   SITE_URL: https://anaszulkifli.dev
 
 jobs:

@@ -6,7 +6,7 @@ name: portfolio-production
 
 services:
   website:
-    image: ghcr.io/zer0-01/react-my-portfolio:${IMAGE_TAG:?set IMAGE_TAG in release.env}
+    image: ghcr.io/zer0-01/portfolio-production:${IMAGE_TAG:?set IMAGE_TAG in release.env}
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/"]

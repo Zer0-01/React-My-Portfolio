@@ -9,7 +9,11 @@ Production only: pushes to `main` deploy to https://anaszulkifli.dev
 
 1. **Checks**: `npm test`, type check and a production build.
 2. **Image** (`main` only): builds the Dockerfile and pushes it to
-   `ghcr.io/zer0-01/react-my-portfolio:<commit sha>` (and `:production`).
+   `ghcr.io/zer0-01/portfolio-production:<commit sha>` (and `:production`).
+   Keep this package **private**: the image contains Clash Display and General
+   Sans, whose license forbids redistribution, and GitHub cannot make a public
+   package private again. Versions before the December 2026 redesign are in the
+   old public package, `react-my-portfolio`.
 3. **Deploy**: SSHes to the server with a key that can only run `deploy.sh`,
    sending a short-lived GHCR token and `deploy/compose.yaml`. `deploy.sh`
    pulls the image, starts it and waits until it is healthy. If it doesn't
