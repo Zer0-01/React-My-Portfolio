@@ -4,8 +4,10 @@ export interface EducationEntry {
   /** Years only; months are not shown for education. */
   startYear: number;
   endYear: number;
-  /** Optional short facts, shown as written, e.g. "CGPA 3.92/4.00". */
-  notes?: string[];
+  /** Shown as written, e.g. "CGPA 3.92/4.00". */
+  grade?: string;
+  /** One short fact, e.g. the final year project. */
+  note?: string;
 }
 
 /** Most recent first. */
@@ -15,17 +17,15 @@ export const education: EducationEntry[] = [
     qualification: "Bachelor of Computer Science (Multimedia) with Honours",
     startYear: 2020,
     endYear: 2024,
-    notes: [
-      "CGPA 3.92/4.00",
-      "Final year project: a parent-teacher communication app in Flutter and Firebase",
-    ],
+    grade: "CGPA 3.92/4.00",
+    note: "Final year project: a parent-teacher communication app in Flutter and Firebase",
   },
   {
     institution: "Universiti Malaya (UM)",
     qualification: "Foundation in Physical Sciences",
     startYear: 2019,
     endYear: 2020,
-    notes: ["CGPA 3.72/4.00"],
+    grade: "CGPA 3.72/4.00",
   },
 ];
 
