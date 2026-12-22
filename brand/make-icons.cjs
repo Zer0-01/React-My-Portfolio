@@ -9,11 +9,11 @@ const sharp = require(path.join(root, "node_modules/sharp"));
 const A = "M4 90L38 8H56L72.2 47H54.2L47 29.7L22 90ZM76 78H85L90 90H74Z";
 const Z = "M39.8 47H98L66 78H76L74 90H32L64 59H34.9Z";
 
-const petrol = "#153F4A";
-const petrolDeep = "#0C2027";
-const white = "#F7FAFA";
-const amber = "#E5AA45";
-const ink = "#071A20";
+const petrol = "#134E5E";
+const petrolDeep = "#0C222D";
+const white = "#FFFFFF";
+const amber = "#F5A623";
+const ink = "#202A30";
 
 /** A square icon: background, optional corner radius, glyph scaled about the centre. */
 function icon({ bg, a, z, radius = 24, scale = 0.76, seam = false }) {

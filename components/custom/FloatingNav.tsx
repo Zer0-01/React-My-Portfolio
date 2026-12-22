@@ -6,78 +6,65 @@ import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 
 import { BrandMark } from "@/components/custom/BrandMark";
-import { ContactButton } from "@/components/custom/ContactButton";
 import { MobileMenu } from "@/components/custom/MobileMenu";
 import { ThemeSwitcher } from "@/components/custom/ThemeSwitcher";
-import { catalogLink, navSectionIds, navSections, type NavItem } from "@/data/navigation";
-import { useActiveSection } from "@/lib/useActiveSection";
+import { navLinks, type NavItem } from "@/data/navigation";
 import { cn } from "@/lib/utils";
 
-/** DESIGN.md surface-enter easing and state-change duration. */
-const transition = { duration: 0.2, ease: [0.16, 1, 0.3, 1] } as const;
+/** DESIGN.md surface-enter timing. */
+const transition = { duration: 0.28, ease: [0.22, 1, 0.36, 1] } as const;
 
 function NavLinks({ items }: { items: NavItem[] }) {
   return (
     <ul className="flex items-center gap-1">
-      {items.map((item) => {
-        const isActive = item.current !== undefined;
-        return (
-          <li key={item.href}>
-            <Link
-              href={item.href}
-              aria-current={item.current}
-              className={cn(
-                "relative flex min-h-control items-center rounded-full px-4 text-label-md transition-colors duration-fast ease-standard",
-                "focus-visible:outline-inverse-on-surface",
-                isActive ? "text-on-action-accent" : "text-inverse-muted hover:bg-inverse-on-surface/10 hover:text-inverse-on-surface",
-              )}
-            >
-              {isActive && (
-                <motion.span
-                  layoutId="nav-active-pill"
-                  aria-hidden="true"
-                  className="absolute inset-0 rounded-full bg-action-accent"
-                  transition={transition}
-                />
-              )}
-              <span className="relative">{item.label}</span>
-            </Link>
-          </li>
-        );
-      })}
+      {items.map((item) => (
+        <li key={item.href}>
+          <Link
+            href={item.href}
+            aria-current={item.current}
+            className={cn(
+              "relative flex min-h-control items-center rounded-full px-4 text-label-md transition-colors duration-hover ease-state",
+              item.current ? "text-secondary-foreground" : "text-popover-foreground hover:bg-muted",
+            )}
+          >
+            {item.current && (
+              <motion.span
+                layoutId="nav-active-pill"
+                aria-hidden="true"
+                className="absolute inset-0 rounded-full bg-secondary"
+                transition={transition}
+              />
+            )}
+            <span className="relative">{item.label}</span>
+          </Link>
+        </li>
+      ))}
     </ul>
   );
 }
 
-/** DESIGN.md FloatingNav: a centred inverse petrol pill; amber marks the active section. */
+/** DESIGN.md floating navigation: a 64px glass capsule, opaque where backdrop blur is unsupported. */
 export function FloatingNav() {
   const pathname = usePathname();
-  const activeId = useActiveSection(navSectionIds, pathname === "/");
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const items: NavItem[] = [
-    ...navSections.map((section) => ({
-      href: `/#${section.id}`,
-      label: section.label,
-      current: activeId === section.id ? ("location" as const) : undefined,
-    })),
-    { ...catalogLink, current: pathname === catalogLink.href ? "page" : undefined },
-  ];
+  const items: NavItem[] = navLinks.map((link) => ({
+    ...link,
+    current: pathname === link.href ? "page" : pathname.startsWith(`${link.href}/`) ? "true" : undefined,
+  }));
 
-  // Always visible: the bar stays pinned to the top while the page scrolls.
   return (
-    <header className="page-container sticky top-0 z-(--z-navigation) pt-4">
-      <div className="mx-auto flex w-full items-center justify-between gap-4 rounded-full bg-inverse-surface p-2 pl-4 text-inverse-on-surface shadow-floating lg:w-fit">
+    <header className="site-header page-container sticky top-0 z-(--z-header) pt-4">
+      <div className="mx-auto flex h-header w-full items-center justify-between gap-4 rounded-full border bg-popover p-2 pl-4 text-popover-foreground shadow-floating supports-backdrop-filter:bg-popover/92 supports-backdrop-filter:backdrop-blur-glass lg:w-fit lg:gap-8">
         <BrandMark />
 
-        <nav aria-label="Main navigation" className="hidden items-center gap-2 lg:flex">
+        <nav aria-label="Main navigation" className="hidden items-center gap-1 lg:flex">
           <NavLinks items={items} />
-          <ContactButton variant="accent" className="rounded-full focus-visible:outline-inverse-on-surface" />
-          <ThemeSwitcher triggerVariant="ghost-inverse" triggerClassName="rounded-full" />
+          <ThemeSwitcher />
         </nav>
 
         <div className="flex items-center gap-1 lg:hidden">
-          <ThemeSwitcher triggerVariant="ghost-inverse" triggerClassName="rounded-full" />
+          <ThemeSwitcher />
           <MobileMenu open={menuOpen} onOpenChange={setMenuOpen} items={items} />
         </div>
       </div>

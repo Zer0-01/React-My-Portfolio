@@ -42,3 +42,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# licensed fonts, fetched by scripts/fetch-fonts.mjs (the license forbids redistribution)
+/assets/fonts/

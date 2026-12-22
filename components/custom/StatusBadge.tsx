@@ -3,10 +3,10 @@ import { cn } from "@/lib/utils";
 type Status = "success" | "warning" | "error" | "info";
 
 const tones: Record<Status, { badge: string; dot: string }> = {
-  success: { badge: "bg-success-container text-success", dot: "bg-success" },
-  warning: { badge: "bg-warning-container text-warning", dot: "bg-warning" },
-  error: { badge: "bg-error-container text-error", dot: "bg-error" },
-  info: { badge: "bg-info-container text-info", dot: "bg-info" },
+  success: { badge: "bg-success-surface text-success", dot: "bg-success" },
+  warning: { badge: "bg-warning-surface text-warning", dot: "bg-warning" },
+  error: { badge: "bg-error-surface text-error", dot: "bg-error" },
+  info: { badge: "bg-info-surface text-info", dot: "bg-info" },
 };
 
 interface StatusBadgeProps {
@@ -16,7 +16,7 @@ interface StatusBadgeProps {
   className?: string;
 }
 
-/** DESIGN.md StatusBadge: short label with a decorative dot on a semantic feedback container. */
+/** DESIGN.md StatusBadge: short label with a decorative dot on a semantic feedback surface. */
 export function StatusBadge({ status, children, className }: StatusBadgeProps) {
   return (
     <span

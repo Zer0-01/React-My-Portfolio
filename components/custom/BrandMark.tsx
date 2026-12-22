@@ -12,31 +12,31 @@ function getProjectSlug(pathname: string): string | null {
 }
 
 const linkClass =
-  "flex min-h-control items-center rounded-sm underline-offset-4 hover:underline focus-visible:outline-inverse-on-surface";
+  "flex min-h-control items-center rounded-sm underline-offset-4 hover:underline";
 
-/** Logo, name and project breadcrumb, on the inverse petrol navigation pill. */
+/** Logo, name and project breadcrumb, on the navigation pill. */
 export function BrandMark() {
   const projectSlug = getProjectSlug(usePathname());
 
   return (
-    <div className="flex min-w-0 items-center gap-2 font-mono text-technical">
-      <Link href="/" className={cn("group shrink-0 gap-2 text-inverse-on-surface", linkClass)}>
+    <div className="flex min-w-0 items-center gap-2 font-mono text-mono">
+      <Link href="/" className={cn("group shrink-0 gap-2 text-popover-foreground", linkClass)}>
         <BrandIcon />
         <span className={cn(projectSlug && "sr-only sm:not-sr-only")}>Anas Zulkifli</span>
       </Link>
 
       {projectSlug && (
         <nav aria-label="Breadcrumb" className="min-w-0">
-          <ol className="flex min-w-0 items-center gap-2 text-inverse-muted">
+          <ol className="flex min-w-0 items-center gap-2 text-muted-foreground">
             <li className="flex shrink-0 items-center gap-2">
               <span aria-hidden="true">/</span>
-              <Link href="/#projects" className={cn("hover:text-inverse-on-surface", linkClass)}>
-                work
+              <Link href="/projects" className={cn("hover:text-popover-foreground", linkClass)}>
+                projects
               </Link>
             </li>
             <li className="flex min-w-0 items-center gap-2">
               <span aria-hidden="true">/</span>
-              <span aria-current="page" className="truncate text-inverse-on-surface">
+              <span aria-current="page" className="truncate text-popover-foreground">
                 {projectSlug}
               </span>
             </li>

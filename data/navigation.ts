@@ -1,25 +1,21 @@
-export interface NavSection {
-  id: string;
+export const catalogLink = { href: "/projects", label: "Projects" } as const;
+
+export interface NavLink {
+  href: string;
   label: string;
 }
 
-/** Home page sections, in the order they appear on the page. */
-export const navSections = [
-  { id: "about", label: "About" },
-  { id: "projects", label: "Work" },
-  { id: "experience", label: "Experience" },
-  { id: "skills", label: "Stack" },
-] as const satisfies readonly NavSection[];
-
-export const navSectionIds = navSections.map(({ id }) => id);
-
-/** The full project catalogue, linked from the navigation alongside the home sections. */
-export const catalogLink = { href: "/projects", label: "Projects" } as const;
+/** Every main route, used by the navigation, the mobile menu and the footer. The logo links home. */
+export const navLinks: NavLink[] = [
+  catalogLink,
+  { href: "/products", label: "Products" },
+  { href: "/about", label: "About" },
+  { href: "/experience", label: "Experience" },
+  { href: "/contact", label: "Contact" },
+];
 
 /** A rendered navigation link. */
-export interface NavItem {
-  href: string;
-  label: string;
-  /** "location" for the home section in view, "page" for the current route. */
-  current?: "location" | "page";
+export interface NavItem extends NavLink {
+  /** "page" for the current route, "true" while on a page below it. */
+  current?: "page" | "true";
 }

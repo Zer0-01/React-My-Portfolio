@@ -1,61 +1,70 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-
+import { ArrowLink } from "@/components/custom/ArrowLink";
 import { BentoCard } from "@/components/custom/BentoCard";
+import { SharedCover } from "@/components/custom/PageTransition";
 import { ProjectCover } from "@/components/custom/ProjectCover";
 import { TechTagList } from "@/components/custom/TechTag";
+import { Tilt } from "@/components/custom/Tilt";
 import { formatCredit, formatProjectType, type Project } from "@/data/projects";
+import { cn } from "@/lib/utils";
 
 interface ProjectCardProps {
   project: Project;
-  /** Match the page outline: h3 under a home section heading, h2 directly under a page h1. */
+  /** Match the page outline: h3 under a section heading, h2 directly under a page h1. */
   headingAs?: "h2" | "h3";
+  /**
+   * "card": cover above text, for grids. "showcase": a full-width panel with a petrol cover beside
+   * the text, for the strongest work.
+   */
+  layout?: "card" | "showcase";
+  /** Showcase only: put the cover on the right on large screens. */
+  reversed?: boolean;
 }
 
 /**
- * DESIGN.md ProjectCard: a 16:9 cover from real screens, type and year, title, credit, summary,
- * technologies and one project link. The link covers the whole card, which has no other controls;
- * hovering it steps the card one tonal level (neutral L1 → L2) and lifts it 2px. No shadow.
+ * DESIGN.md project card. One link covers the whole card, which has no other controls; on hover the
+ * card lifts and its cover tilts slightly.
  */
-export function ProjectCard({ project, headingAs: Heading = "h3" }: ProjectCardProps) {
+export function ProjectCard({ project, headingAs: Heading = "h3", layout = "card", reversed = false }: ProjectCardProps) {
   const titleId = `${project.slug}-title`;
+  const isShowcase = layout === "showcase";
 
   return (
     <BentoCard
       as="article"
       aria-labelledby={titleId}
-      className="group/card relative flex h-full flex-col transition-[background-color,translate] duration-normal ease-standard has-[a:hover]:bg-surface-neutral-2 motion-safe:has-[a:hover]:-translate-y-0.5"
+      className={cn(
+        "relative flex h-full flex-col gap-6 transition-[box-shadow,translate] duration-hover ease-expressive has-[a:hover]:shadow-lift motion-safe:has-[a:hover]:-translate-y-0.5",
+        isShowcase && "rounded-xl lg:grid lg:grid-cols-12 lg:items-center lg:gap-grid",
+      )}
     >
-      <ProjectCover
-        format={project.format}
-        screens={project.screens}
-        className="transition-colors duration-normal ease-standard group-has-[a:hover]/card:bg-surface-neutral-3"
-      />
+      {project.screens.length > 0 && (
+        <Tilt className={cn(isShowcase && "lg:col-span-7", isShowcase && reversed && "lg:order-last")}>
+          <div data-reveal-image>
+            <SharedCover slug={project.slug}>
+              <ProjectCover format={project.format} screens={project.screens} tone={isShowcase ? "cinematic" : "muted"} />
+            </SharedCover>
+          </div>
+        </Tilt>
+      )}
 
-      <p className="mt-6 text-label-sm text-on-surface-muted">
-        {formatProjectType(project)} · {project.year}
-      </p>
-      <div className="mt-2 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-1">
-        <Heading id={titleId} className="text-headline-sm">
+      <div className={cn("flex flex-1 flex-col items-start", isShowcase && "lg:col-span-5")}>
+        <p className="font-mono text-mono text-muted-foreground">
+          {formatProjectType(project)} · {project.year}
+        </p>
+        <Heading id={titleId} className={cn("mt-2", isShowcase ? "text-headline-lg" : "text-headline-sm")}>
           {project.title}
         </Heading>
-        <p className="text-label-md text-on-surface-muted">{formatCredit(project)}</p>
-      </div>
-      <p className="mt-4 max-w-reading text-body-md">{project.summary}</p>
+        <p className="mt-1 text-label-md text-muted-foreground">{formatCredit(project)}</p>
+        <p className={cn("mt-4 mb-6 max-w-reading", isShowcase ? "text-body-lg" : "text-body-md")}>{project.summary}</p>
 
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-4 lg:mt-auto lg:pt-6">
-        <TechTagList technologies={project.technologies} label={`${project.title} technologies`} />
-        <Link
+        <TechTagList technologies={project.technologies} label={`${project.title} technologies`} className="mt-auto" />
+        <ArrowLink
           href={`/projects/${project.slug}`}
-          className="group inline-flex min-h-control items-center gap-2 rounded-sm text-label-lg text-link underline-offset-4 after:absolute after:inset-0 after:rounded-lg hover:underline"
+          className={cn("mt-4 after:absolute after:inset-0", isShowcase ? "after:rounded-xl" : "after:rounded-lg")}
         >
           View project
           <span className="sr-only">: {project.title}</span>
-          <ArrowRight
-            aria-hidden="true"
-            className="size-4 transition-transform duration-fast ease-standard group-hover:translate-x-0.5"
-          />
-        </Link>
+        </ArrowLink>
       </div>
     </BentoCard>
   );

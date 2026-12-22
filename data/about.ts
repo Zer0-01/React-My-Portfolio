@@ -16,14 +16,8 @@ export interface CurrentWork {
   link?: { href: string; label: string };
 }
 
+/** The first item is shown largest. */
 export const currentWork: CurrentWork[] = [
-  {
-    title: "Mobile Developer at Aonic",
-    context: "Day job",
-    since: "2026-01",
-    description:
-      "Shipping loan features on the Flutter app and the Nuxt web app, and building loyalty APIs with NestJS, Go and PostgreSQL.",
-  },
   {
     title: "HSEntra",
     context: "Own product",
@@ -31,6 +25,13 @@ export const currentWork: CurrentWork[] = [
     description:
       "An HSE management web app for individual HSE users: incidents, findings, training, PPE, scheduled waste and expenses. Next.js and NestJS, running on a VPS with Docker.",
     link: { href: "https://app.hsentra.keyplee.com", label: "Visit HSEntra" },
+  },
+  {
+    title: "Mobile Developer at Aonic",
+    context: "Day job",
+    since: "2026-01",
+    description:
+      "Shipping loan features on the Flutter app and the Nuxt web app, and building loyalty APIs with NestJS, Go and PostgreSQL.",
   },
   {
     title: "LQ Studio booking system",

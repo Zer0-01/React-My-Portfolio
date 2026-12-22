@@ -8,32 +8,31 @@ export const ogImageSize = { width: 1200, height: 630 };
 export const ogImageContentType = "image/png";
 
 /**
- * DESIGN.md inverse petrol panel values (`--inverse-*`, `--action-accent`, dark `--link` and
- * dark `--border-primary-1` in app/globals.css). Image generation runs outside the browser,
- * so CSS variables are not available and the values are mirrored here.
+ * DESIGN.md cinematic palette (`.cinematic` in app/globals.css). Image generation runs outside the
+ * browser, so CSS variables are not available and the values are mirrored here.
  */
 const colors = {
-  background: "#153f4a",
-  foreground: "#f7fafa",
-  muted: "#c8dde2",
-  link: "#a9d8e0",
-  accent: "#e5aa45",
-  border: "#365d68",
+  background: "#0c222d",
+  foreground: "#f5f5f0",
+  muted: "#c9dbdf",
+  link: "#a5dbe5",
+  accent: "#f5a623",
+  border: "#40636d",
 };
 
-/** Static font files; the image renderer cannot read variable or woff2 fonts. */
+/** Static WOFF files from scripts/fetch-fonts.mjs; the image renderer cannot read WOFF2. */
 async function loadFonts() {
   const font = (file: string) => readFile(join(process.cwd(), "assets/fonts", file));
   const [heading, body, label] = await Promise.all([
-    font("space-grotesk-latin-700-normal.woff"),
-    font("inter-latin-400-normal.woff"),
-    font("inter-latin-500-normal.woff"),
+    font("clash-display-600.woff"),
+    font("general-sans-400.woff"),
+    font("general-sans-500.woff"),
   ]);
 
   return [
-    { name: "Space Grotesk", data: heading, weight: 700 as const, style: "normal" as const },
-    { name: "Inter", data: body, weight: 400 as const, style: "normal" as const },
-    { name: "Inter", data: label, weight: 500 as const, style: "normal" as const },
+    { name: "Clash Display", data: heading, weight: 600 as const, style: "normal" as const },
+    { name: "General Sans", data: body, weight: 400 as const, style: "normal" as const },
+    { name: "General Sans", data: label, weight: 500 as const, style: "normal" as const },
   ];
 }
 
@@ -59,7 +58,7 @@ export async function renderOgCard({ eyebrow, title, description, footer }: OgCa
           justifyContent: "space-between",
           padding: 80,
           backgroundColor: colors.background,
-          fontFamily: "Inter",
+          fontFamily: "General Sans",
         }}
       >
         <div style={{ display: "flex", fontSize: 28, fontWeight: 500, color: colors.muted }}>{eyebrow}</div>
@@ -68,9 +67,9 @@ export async function renderOgCard({ eyebrow, title, description, footer }: OgCa
           <div style={{ display: "flex", alignItems: "flex-end" }}>
             <div
               style={{
-                fontFamily: "Space Grotesk",
+                fontFamily: "Clash Display",
                 fontSize: 96,
-                fontWeight: 700,
+                fontWeight: 600,
                 lineHeight: 1.1,
                 letterSpacing: "-0.03em",
                 color: colors.foreground,
@@ -78,7 +77,7 @@ export async function renderOgCard({ eyebrow, title, description, footer }: OgCa
             >
               {title}
             </div>
-            {/* The gold rule that ends the hero heading on the site. */}
+            {/* Amber accent after the title. */}
             <div style={{ width: 48, height: 9, marginLeft: 8, marginBottom: 20, backgroundColor: colors.accent }} />
           </div>
           <div style={{ marginTop: 24, maxWidth: 960, fontSize: 36, lineHeight: 1.4, color: colors.muted }}>

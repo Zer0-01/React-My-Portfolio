@@ -1,20 +1,18 @@
 import type { ComponentProps } from "react";
 
 import { ExternalLink } from "@/components/custom/ExternalLink";
+import { Magnetic } from "@/components/custom/Magnetic";
 import { PortfolioButton } from "@/components/custom/PortfolioButton";
 import { contactHref } from "@/data/profile";
 
-interface ContactButtonProps {
-  variant?: ComponentProps<typeof PortfolioButton>["variant"];
-  className?: string;
-}
+type ContactButtonProps = Pick<ComponentProps<typeof PortfolioButton>, "variant" | "size" | "className">;
 
-/** The site navigation's single contact action. */
-export function ContactButton({ variant = "outline", className }: ContactButtonProps) {
+/** The direct contact action: opens a WhatsApp conversation. */
+export function ContactButton(props: ContactButtonProps) {
   return (
-    <PortfolioButton asChild variant={variant} className={className}>
+    <PortfolioButton asChild {...props}>
       <ExternalLink href={contactHref} newTabHint="opens WhatsApp in a new tab">
-        Let&apos;s talk
+        <Magnetic>Message me on WhatsApp</Magnetic>
       </ExternalLink>
     </PortfolioButton>
   );

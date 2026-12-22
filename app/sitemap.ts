@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { navLinks } from "@/data/navigation";
 import { projects } from "@/data/projects";
 import { siteUrl } from "@/lib/seo";
 
@@ -16,11 +17,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
-    {
-      url: `${siteUrl}/projects`,
-      changeFrequency: "monthly",
+    ...navLinks.map((link) => ({
+      url: `${siteUrl}${link.href}`,
+      changeFrequency: "monthly" as const,
       priority: 0.9,
-    },
+    })),
     ...projectPages,
   ];
 }

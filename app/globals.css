@@ -1,4 +1,4 @@
-/* Design tokens: runtime implementation of DESIGN.md (Petrol Blue & Amber).
+/* Design tokens: runtime implementation of DESIGN.md (Premium Expressive Portfolio).
    DESIGN.md is the source of truth; change both files together. */
 @import "tailwindcss";
 @import "tw-animate-css";
@@ -6,315 +6,453 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  /* ---------- Color: surfaces (4 contextual levels × 3 families) ---------- */
-  --color-surface-neutral-0: var(--surface-neutral-0);
-  --color-surface-neutral-1: var(--surface-neutral-1);
-  --color-surface-neutral-2: var(--surface-neutral-2);
-  --color-surface-neutral-3: var(--surface-neutral-3);
-  --color-surface-primary-0: var(--surface-primary-0);
-  --color-surface-primary-1: var(--surface-primary-1);
-  --color-surface-primary-2: var(--surface-primary-2);
-  --color-surface-primary-3: var(--surface-primary-3);
-  --color-surface-secondary-0: var(--surface-secondary-0);
-  --color-surface-secondary-1: var(--surface-secondary-1);
-  --color-surface-secondary-2: var(--surface-secondary-2);
-  --color-surface-secondary-3: var(--surface-secondary-3);
-
-  /* ---------- Color: foregrounds per family ---------- */
-  --color-on-surface: var(--on-surface);
-  --color-on-surface-muted: var(--on-surface-muted);
-  --color-on-surface-primary: var(--on-surface-primary);
-  --color-on-surface-secondary: var(--on-surface-secondary);
-
-  /* ---------- Color: borders (strength = component level) and control outlines ---------- */
-  --color-border-neutral-1: var(--border-neutral-1);
-  --color-border-neutral-2: var(--border-neutral-2);
-  --color-border-neutral-3: var(--border-neutral-3);
-  --color-border-primary-1: var(--border-primary-1);
-  --color-border-primary-2: var(--border-primary-2);
-  --color-border-primary-3: var(--border-primary-3);
-  --color-border-secondary-1: var(--border-secondary-1);
-  --color-border-secondary-2: var(--border-secondary-2);
-  --color-border-secondary-3: var(--border-secondary-3);
-  --color-control-outline-neutral: var(--control-outline-neutral);
-  --color-control-outline-primary: var(--control-outline-primary);
-  --color-control-outline-secondary: var(--control-outline-secondary);
-  --color-outline: var(--outline);
-  --color-divider: var(--divider);
-
-  /* ---------- Color: actions ---------- */
+  /* ---------- Color: one role per DESIGN.md key; values come from the active theme or scope ----------
+     `accent` is amber and `secondary` is tonal petrol, as in DESIGN.md's shadcn mapping. */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
   --color-primary: var(--primary);
-  --color-primary-foreground: var(--on-primary);
+  --color-primary-foreground: var(--primary-foreground);
   --color-primary-hover: var(--primary-hover);
   --color-primary-pressed: var(--primary-pressed);
-  /* Amber. Kept apart from shadcn's --secondary, which is a supporting tonal role */
-  --color-action-accent: var(--action-accent);
-  --color-on-action-accent: var(--on-action-accent);
-  --color-action-accent-hover: var(--action-accent-hover);
-  --color-action-accent-pressed: var(--action-accent-pressed);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-pressed: var(--accent-pressed);
   --color-link: var(--link);
-  --color-focus: var(--focus);
-  --color-disabled-surface: var(--disabled-surface);
-  --color-disabled-text: var(--disabled-text);
-
-  /* ---------- Color: inverse panels (navigation pill, contact panel, tooltip) ---------- */
-  --color-inverse-surface: var(--inverse-surface);
-  --color-inverse-on-surface: var(--inverse-on-surface);
-  --color-inverse-muted: var(--inverse-muted);
-
-  /* ---------- Color: semantic feedback ---------- */
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
   --color-success: var(--success);
-  --color-success-container: var(--success-container);
+  --color-success-surface: var(--success-surface);
   --color-warning: var(--warning);
-  --color-warning-container: var(--warning-container);
-  --color-error: var(--error);
-  --color-error-container: var(--error-container);
+  --color-warning-surface: var(--warning-surface);
   --color-info: var(--info);
-  --color-info-container: var(--info-container);
-  --color-scrim: var(--scrim);
-
-  /* ---------- Color: shadcn/ui roles ---------- */
-  --color-background: var(--surface-neutral-0);
-  --color-foreground: var(--on-surface);
-  --color-card: var(--surface-neutral-1);
-  --color-card-foreground: var(--on-surface);
-  --color-popover: var(--surface-neutral-2);
-  --color-popover-foreground: var(--on-surface);
-  --color-secondary: var(--surface-primary-2);
-  --color-secondary-foreground: var(--on-surface-primary);
-  --color-muted: var(--surface-neutral-2);
-  --color-muted-foreground: var(--on-surface-muted);
-  --color-accent: var(--surface-neutral-2);
-  --color-accent-foreground: var(--on-surface);
-  --color-border: var(--border-neutral-1);
-  --color-input: var(--control-outline-neutral);
-  --color-ring: var(--focus);
-  --color-destructive: var(--error);
-  --color-destructive-foreground: var(--error-container);
+  --color-info-surface: var(--info-surface);
+  --color-error: var(--error);
+  --color-error-surface: var(--error-surface);
+  --color-selection: var(--selection);
+  --color-selection-foreground: var(--selection-foreground);
+  --color-overlay: var(--overlay);
+  --color-disabled: var(--disabled);
+  --color-disabled-foreground: var(--disabled-foreground);
+  --color-petrol: var(--brand-petrol); /* brand reference, same in both themes */
 
   /* ---------- Typography: families ---------- */
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-sans: var(--font-general-sans), Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-clash-display), Arial, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* ---------- Typography: headlines (Space Grotesk) ----------
-     Fluid sizes interpolate DESIGN.md's mobile / tablet / desktop anchors between 360px and 1280px.
-     Line height and tracking use the tablet anchor. */
-  --text-headline-display: clamp(2.25rem, 1.55rem + 3.05vw, 4rem); /* 36 → 48 → 64px */
-  --text-headline-display--line-height: 1.08;
-  --text-headline-display--font-weight: 600;
-  --text-headline-display--letter-spacing: -0.035em;
-  --text-headline-lg: clamp(1.875rem, 1.44rem + 1.96vw, 3rem); /* 30 → 38 → 48px */
-  --text-headline-lg--line-height: 1.15;
+  /* ---------- Typography: roles ----------
+     Display and large headline roles step through DESIGN.md's anchors (see --type-* below). */
+  --text-display-xl: var(--type-display-xl);
+  --text-display-xl--line-height: var(--type-display-xl-leading);
+  --text-display-xl--font-weight: 600;
+  --text-display-xl--letter-spacing: var(--type-display-xl-tracking);
+  --text-display-lg: var(--type-display-lg);
+  --text-display-lg--line-height: var(--type-display-lg-leading);
+  --text-display-lg--font-weight: 600;
+  --text-display-lg--letter-spacing: var(--type-display-lg-tracking);
+  --text-headline-xl: var(--type-headline-xl);
+  --text-headline-xl--line-height: var(--type-headline-xl-leading);
+  --text-headline-xl--font-weight: 600;
+  --text-headline-xl--letter-spacing: var(--type-headline-xl-tracking);
+  --text-headline-lg: var(--type-headline-lg);
+  --text-headline-lg--line-height: var(--type-headline-lg-leading);
   --text-headline-lg--font-weight: 600;
-  --text-headline-lg--letter-spacing: -0.03em;
-  --text-headline-md: clamp(1.5rem, 1.3rem + 0.87vw, 2rem); /* 24 → 28 → 32px */
-  --text-headline-md--line-height: 1.2;
+  --text-headline-lg--letter-spacing: var(--type-headline-lg-tracking);
+  --text-headline-md: var(--type-headline-md);
+  --text-headline-md--line-height: var(--type-headline-md-leading);
   --text-headline-md--font-weight: 600;
-  --text-headline-md--letter-spacing: -0.02em;
-  --text-headline-sm: 1.5rem; /* 24px */
-  --text-headline-sm--line-height: 1.3;
+  --text-headline-md--letter-spacing: var(--type-headline-md-tracking);
+  --text-headline-sm: 1.5rem;
+  --text-headline-sm--line-height: 1.25;
   --text-headline-sm--font-weight: 600;
-  --text-headline-sm--letter-spacing: -0.02em;
-  --text-title-lg: 1.25rem; /* 20px */
-  --text-title-lg--line-height: 1.35;
-  --text-title-lg--font-weight: 600;
-  --text-title-lg--letter-spacing: -0.015em;
-
-  /* ---------- Typography: body (Inter) ---------- */
-  --text-body-lg: 1.125rem; /* 18px */
+  --text-headline-sm--letter-spacing: -0.01em;
+  --text-body-xl: 1.375rem;
+  --text-body-xl--line-height: 1.55;
+  --text-body-xl--font-weight: 400;
+  --text-body-xl--letter-spacing: 0em;
+  --text-body-lg: 1.125rem;
   --text-body-lg--line-height: 1.65;
   --text-body-lg--font-weight: 400;
   --text-body-lg--letter-spacing: 0em;
-  --text-body-md: 1rem; /* 16px */
+  --text-body-md: 1rem;
   --text-body-md--line-height: 1.65;
   --text-body-md--font-weight: 400;
   --text-body-md--letter-spacing: 0em;
-  --text-body-sm: 0.875rem; /* 14px */
+  --text-body-sm: 0.875rem;
   --text-body-sm--line-height: 1.55;
   --text-body-sm--font-weight: 400;
   --text-body-sm--letter-spacing: 0em;
-
-  /* ---------- Typography: labels and metadata (Inter) ---------- */
-  --text-label-lg: 1rem; /* 16px */
-  --text-label-lg--line-height: 1.4;
+  --text-label-lg: 1rem;
+  --text-label-lg--line-height: 1.35;
   --text-label-lg--font-weight: 600;
   --text-label-lg--letter-spacing: 0em;
-  --text-label-md: 0.875rem; /* 14px */
+  --text-label-md: 0.875rem;
   --text-label-md--line-height: 1.4;
-  --text-label-md--font-weight: 500;
+  --text-label-md--font-weight: 600;
   --text-label-md--letter-spacing: 0em;
-  --text-label-sm: 0.75rem; /* 12px */
-  --text-label-sm--line-height: 1.5;
+  --text-label-sm: 0.75rem;
+  --text-label-sm--line-height: 1.45;
   --text-label-sm--font-weight: 500;
-  --text-label-sm--letter-spacing: 0em;
-  --text-caption: 0.75rem; /* 12px */
+  --text-label-sm--letter-spacing: 0.025em;
+  --text-caption: 0.8125rem;
   --text-caption--line-height: 1.5;
   --text-caption--font-weight: 400;
   --text-caption--letter-spacing: 0em;
-  --text-eyebrow: 0.75rem; /* 12px, uppercase short labels only */
-  --text-eyebrow--line-height: 1.5;
-  --text-eyebrow--font-weight: 600;
-  --text-eyebrow--letter-spacing: 0.08em;
-
-  /* ---------- Typography: technical (JetBrains Mono, pair with font-mono) ---------- */
-  --text-technical: 0.8125rem; /* 13px */
-  --text-technical--line-height: 1.6;
-  --text-technical--font-weight: 400;
-  --text-technical--letter-spacing: 0em;
-  --text-code: 0.875rem; /* 14px */
+  --text-mono: 0.8125rem;
+  --text-mono--line-height: 1.6;
+  --text-mono--font-weight: 400;
+  --text-mono--letter-spacing: 0em;
+  --text-code: 0.875rem;
   --text-code--line-height: 1.65;
   --text-code--font-weight: 400;
   --text-code--letter-spacing: 0em;
 
-  /* ---------- Shape: contextual radius scale ---------- */
+  /* ---------- Shape ---------- */
   --radius-none: 0px;
-  --radius-xs: 4px; /* technical tags, code blocks */
-  --radius-sm: 8px; /* ordinary controls */
-  --radius-md: 12px; /* compact containers, popovers */
-  --radius-lg: 16px; /* Bento and project cards, dialogs */
-  --radius-xl: 24px; /* large feature panels */
-  /* rounded-full (9999px) is built in: navigation pills, avatars, status badges */
+  --radius-xs: 4px; /* technical tags, code details */
+  --radius-sm: 6px; /* small frames, tooltips */
+  --radius-md: 10px; /* inputs, menus, compact surfaces */
+  --radius-lg: 16px; /* cards, image frames */
+  --radius-xl: 24px; /* featured panels, dialogs */
+  --radius-2xl: 32px; /* large hero frames */
+  /* rounded-full is built in: navigation, buttons, chips, badges */
 
   /* ---------- Spacing ----------
-     Tailwind's default 4px step (--spacing: 0.25rem) is DESIGN.md's 4px rhythm; stay on
-     4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96, 120px (1, 2, 3, 4, 6, 8, 10, 12, 16, 20, 24, 30).
-     T-shirt keys are avoided: they would override max-w-sm/md/lg container sizes. */
-  --spacing-page: var(--layout-margin); /* responsive page gutter → px-page */
-  --spacing-grid: var(--layout-gap); /* responsive grid gap → gap-grid */
-  --spacing-section: var(--layout-section-gap); /* responsive section gap → py-section, gap-section */
-  --spacing-control: 2.75rem; /* 44px minimum target → min-h-control, size-control */
+     Tailwind's 4px step is DESIGN.md's base rhythm. T-shirt keys are avoided: they would
+     override max-w-sm/md/lg container sizes. */
+  --spacing-page: var(--layout-margin);
+  --spacing-grid: var(--layout-gutter);
+  --spacing-section: var(--layout-section);
+  --spacing-card: var(--layout-card-padding);
+  --spacing-control: 2.75rem; /* 44px minimum target */
+  --spacing-header: 4rem; /* 64px */
 
   /* ---------- Layout ---------- */
-  --container-content: 90rem; /* 1440px → max-w-content */
-  --container-reading: 45rem; /* 720px prose cap → max-w-reading */
+  --aspect-phone: 591 / 1280; /* every phone capture in public/projects */
+  --aspect-portrait: 4 / 5;
+  --container-content: 90rem; /* 1440px content track */
+  --container-reading: 45rem; /* 720px prose cap */
 
-  /* ---------- Elevation: flat by default, shadows only for floating UI ---------- */
+  /* ---------- Elevation: flat by default ---------- */
   --shadow-*: initial;
   --inset-shadow-*: initial;
   --drop-shadow-*: initial;
   --text-shadow-*: initial;
   --blur-*: initial;
-  --shadow-floating: var(--elevation-floating); /* floating nav, back to top */
-  --shadow-popover: var(--elevation-popover); /* menus, popovers, tooltips, sheets */
-  --shadow-dialog: var(--elevation-dialog); /* modal, lightbox */
+  --shadow-lift: var(--elevation-lift); /* level 2: interactive or elevated card */
+  --shadow-floating: var(--elevation-floating); /* level 3: nav, menu, popover */
+  --shadow-modal: var(--elevation-modal); /* level 4: dialog, overlay */
+  --blur-glass: 14px; /* floating navigation only */
 
   /* ---------- Motion ---------- */
-  --duration-press: 100ms;
-  --duration-fast: 150ms; /* state change, surface exit */
-  --duration-normal: 200ms; /* card hover, surface enter, theme change */
-  --duration-page: 250ms;
-  --duration-section: 350ms;
-  --duration-hero: 500ms;
-  --ease-standard: ease-out; /* state change, press, hover, section reveal */
-  --ease-emphasized: cubic-bezier(0.16, 1, 0.3, 1); /* surface and hero entrance */
-  --ease-exit: ease-in;
-  --ease-theme: ease-in-out;
-  --duration-stagger: 60ms; /* hero entrance, between items */
+  --transition-duration-press: var(--motion-press);
+  --transition-duration-state: var(--motion-state);
+  --transition-duration-hover: var(--motion-hover);
+  --transition-duration-enter: var(--motion-surface-enter);
+  --transition-delay-hover: var(--motion-hover);
+  --animation-duration-enter: var(--motion-surface-enter);
+  --animation-duration-exit: var(--motion-surface-exit);
+  --ease-state: ease-out;
+  --ease-expressive: var(--motion-ease-expressive);
+  --ease-exit: var(--motion-ease-exit);
 
-  /* Hero entrance and section reveal: fade in while rising up to 12px */
-  --animate-enter: enter var(--duration-hero) var(--ease-emphasized) both;
-  @keyframes enter {
+  --animate-rise: rise var(--motion-text-reveal) var(--motion-ease-expressive) both;
+  --animate-unmask: unmask var(--motion-text-reveal) var(--motion-ease-expressive) both;
+  --animate-image-reveal: unmask var(--motion-image-reveal) var(--motion-ease-expressive) both;
+  --animate-float: float var(--motion-ambient-float) ease-in-out infinite alternate;
+  --animate-orbit: orbit var(--motion-ambient-rotate) linear infinite;
+
+  @keyframes rise {
     from {
       opacity: 0;
-      translate: 0 12px;
+      translate: 0 20px;
+    }
+  }
+  /* The end inset is negative so descenders and focus outlines are not clipped. */
+  @keyframes unmask {
+    from {
+      clip-path: inset(0 0 100% 0);
+      translate: 0 20px;
+    }
+    to {
+      clip-path: inset(-10%);
+    }
+  }
+  @keyframes float {
+    from {
+      translate: 0 -5px;
+    }
+    to {
+      translate: 0 5px;
+    }
+  }
+  @keyframes orbit {
+    to {
+      rotate: 360deg;
     }
   }
 }
 
-/* Centered page content: 1440px cap after the responsive page gutter → page-container */
+/* Centered page content: the 1440px track after the responsive page inset */
 @utility page-container {
   width: 100%;
-  max-width: --theme(--container-content);
+  max-width: calc(--theme(--container-content) + 2 * var(--layout-margin));
   margin-inline: auto;
   padding-inline: var(--layout-margin);
 }
 
-/* DESIGN.md hero entrance: each direct child enters 60ms after the previous one. CSS only, so the
-   hero is visible without JavaScript; reduced motion removes the animation and delays below. */
-@utility hero-enter {
+/* A full-bleed opening that runs behind the sticky header */
+@utility under-header {
+  margin-top: calc(-1 * var(--layout-header));
+  padding-top: var(--layout-header);
+}
+
+/* Hero entrance: direct children rise 60ms apart, capped at 240ms. CSS only, so the hero is visible
+   without JavaScript. */
+@utility stagger-rise {
   & > * {
-    animation: var(--animate-enter);
+    animation: var(--animate-rise);
   }
   & > :nth-child(2) {
-    animation-delay: var(--duration-stagger);
+    animation-delay: var(--motion-stagger);
   }
   & > :nth-child(3) {
-    animation-delay: calc(var(--duration-stagger) * 2);
+    animation-delay: calc(var(--motion-stagger) * 2);
   }
   & > :nth-child(4) {
-    animation-delay: calc(var(--duration-stagger) * 3);
+    animation-delay: calc(var(--motion-stagger) * 3);
   }
   & > :nth-child(n + 5) {
-    animation-delay: calc(var(--duration-stagger) * 4);
+    animation-delay: calc(var(--motion-stagger) * 4);
   }
 }
 
-/* DESIGN.md section reveal, once per section. SectionReveal sets "hidden" only on sections below the
-   fold and only when motion is allowed, so content stays visible without JavaScript. */
+/* Scroll reveals, once per element. SectionReveal sets "hidden" only below the fold and only when
+   motion is allowed, so content stays visible without JavaScript. */
 [data-reveal="hidden"] {
   opacity: 0;
-  translate: 0 12px;
+  translate: 0 20px;
 }
 
 [data-reveal="shown"] {
   transition:
-    opacity var(--duration-section) var(--ease-standard),
-    translate var(--duration-section) var(--ease-standard);
+    opacity var(--motion-scroll-reveal) var(--motion-ease-expressive),
+    translate var(--motion-scroll-reveal) var(--motion-ease-expressive);
 }
 
-/* ---------- Mode-independent layout and layering ---------- */
+[data-reveal="hidden"] [data-reveal-image] {
+  clip-path: inset(0 0 100% 0);
+}
+
+/* Items in a list follow each other by 60ms, capped at 240ms. */
+[data-reveal="hidden"] [data-reveal-stagger] > * {
+  opacity: 0;
+  translate: 0 20px;
+}
+
+[data-reveal="shown"] [data-reveal-stagger] > * {
+  transition:
+    opacity var(--motion-scroll-reveal) var(--motion-ease-expressive),
+    translate var(--motion-scroll-reveal) var(--motion-ease-expressive);
+}
+
+[data-reveal="shown"] [data-reveal-stagger] > :nth-child(2) {
+  transition-delay: var(--motion-stagger);
+}
+
+[data-reveal="shown"] [data-reveal-stagger] > :nth-child(3) {
+  transition-delay: calc(var(--motion-stagger) * 2);
+}
+
+[data-reveal="shown"] [data-reveal-stagger] > :nth-child(4) {
+  transition-delay: calc(var(--motion-stagger) * 3);
+}
+
+[data-reveal="shown"] [data-reveal-stagger] > :nth-child(n + 5) {
+  transition-delay: calc(var(--motion-stagger) * 4);
+}
+
+[data-reveal="shown"] [data-reveal-image] {
+  clip-path: inset(0);
+  transition: clip-path var(--motion-image-reveal) var(--motion-ease-expressive);
+}
+
+/* Ambient artwork pauses from its button, offscreen and in hidden tabs. */
+[data-ambient="paused"] * {
+  animation-play-state: paused !important;
+}
+
+/* Route changes: the old page leaves, the next one enters, a project cover travels between them.
+   The header keeps its own layer so it stays above both. */
+.site-header {
+  view-transition-name: site-header;
+}
+
+::view-transition-group(site-header) {
+  z-index: var(--z-header);
+}
+
+::view-transition-old(.page-exit) {
+  animation: page-exit var(--motion-page-exit) var(--motion-ease-exit) both;
+}
+
+::view-transition-new(.page-enter) {
+  animation: page-enter var(--motion-page-enter) var(--motion-ease-expressive) both;
+}
+
+::view-transition-group(.shared-cover) {
+  animation-duration: var(--motion-shared-element);
+  animation-timing-function: var(--motion-ease-shared);
+}
+
+@keyframes page-exit {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}
+
+/* ---------- Mode-independent layout, type anchors, layering and motion ---------- */
 :root {
-  /* Responsive grid (DESIGN.md "Spacing and responsive grid"); breakpoints match Tailwind's */
   --layout-margin: 1rem;
-  --layout-gap: 1rem;
-  --layout-section-gap: 4rem;
+  --layout-gutter: 1rem;
+  --layout-section: 4rem;
+  --layout-card-padding: 1rem;
 
-  /* z-index scale: use as z-(--z-navigation) */
-  --z-base: 0;
-  --z-sticky: 20;
-  --z-navigation: 30;
-  --z-popover: 40;
-  --z-overlay: 50;
-  --z-dialog: 60;
-  --z-toast: 70;
+  /* Type anchors: below 768px */
+  --type-display-xl: 3rem;
+  --type-display-xl-leading: 1.07;
+  --type-display-xl-tracking: -0.03em;
+  --type-display-lg: 2.5rem;
+  --type-display-lg-leading: 1.1;
+  --type-display-lg-tracking: -0.025em;
+  --type-headline-xl: 2.25rem;
+  --type-headline-xl-leading: 1.15;
+  --type-headline-xl-tracking: -0.02em;
+  --type-headline-lg: 2rem;
+  --type-headline-lg-leading: 1.18;
+  --type-headline-lg-tracking: -0.015em;
+  --type-headline-md: 1.5rem;
+  --type-headline-md-leading: 1.25;
+  --type-headline-md-tracking: -0.01em;
 
-  /* shadcn radius base */
-  --radius: 8px;
+  /* z-index scale: use as z-(--z-header) */
+  --z-sticky: 10;
+  --z-header: 20;
+  --z-popover: 30;
+  --z-modal: 40;
+  --z-toast: 50;
+
+  --layout-header: 5rem; /* sticky header: 16px offset + 64px bar */
+
+  --brand-petrol: #134e5e;
+
+  /* shadcn radius base: rounded.md */
+  --radius: 10px;
+
+  --motion-press: 100ms;
+  --motion-state: 120ms;
+  --motion-hover: 180ms;
+  --motion-surface-enter: 280ms;
+  --motion-surface-exit: 180ms;
+  --motion-theme: 180ms;
+  --motion-scroll-reveal: 550ms;
+  --motion-text-reveal: 650ms;
+  --motion-image-reveal: 800ms;
+  --motion-stagger: 60ms;
+  --motion-page-enter: 450ms;
+  --motion-page-exit: 220ms;
+  --motion-shared-element: 480ms;
+  --motion-ambient-float: 6000ms;
+  --motion-ambient-rotate: 24000ms;
+  --motion-ease-expressive: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --motion-ease-shared: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-@media (width >= 40rem) {
+@media (width >= 22.5rem) {
   :root {
-    --layout-margin: 1.5rem;
+    --layout-margin: 1.25rem;
   }
 }
 
 @media (width >= 48rem) {
   :root {
     --layout-margin: 2rem;
-    --layout-gap: 1.25rem;
-    --layout-section-gap: 5rem;
+    --layout-gutter: 1.5rem;
+    --layout-section: 5rem;
+    --layout-card-padding: 1.5rem;
+
+    --type-display-xl: 4.25rem;
+    --type-display-xl-leading: 1.06;
+    --type-display-xl-tracking: -0.03em;
+    --type-display-lg: 3.5rem;
+    --type-display-lg-leading: 1.08;
+    --type-display-lg-tracking: -0.025em;
+    --type-headline-xl: 2.75rem;
+    --type-headline-xl-leading: 1.12;
+    --type-headline-xl-tracking: -0.02em;
   }
 }
 
 @media (width >= 64rem) {
   :root {
     --layout-margin: 3rem;
-    --layout-gap: 1.5rem;
-    --layout-section-gap: 6rem;
+    --layout-section: 6rem;
+
+    --type-display-xl: 5.25rem;
+    --type-display-xl-leading: 1.03;
+    --type-display-xl-tracking: -0.035em;
+    --type-display-lg: 4rem;
+    --type-display-lg-leading: 1.07;
+    --type-display-lg-tracking: -0.03em;
+    --type-headline-xl: 3rem;
+    --type-headline-xl-leading: 1.1;
+    --type-headline-xl-tracking: -0.025em;
+    --type-headline-lg: 2.75rem;
+    --type-headline-lg-leading: 1.12;
+    --type-headline-lg-tracking: -0.02em;
+    --type-headline-md: 2rem;
+    --type-headline-md-leading: 1.18;
+    --type-headline-md-tracking: -0.015em;
   }
 }
 
 @media (width >= 80rem) {
   :root {
     --layout-margin: 4rem;
-    --layout-section-gap: 7.5rem;
-  }
-}
+    --layout-gutter: 2rem;
+    --layout-section: 8rem;
+    --layout-card-padding: 2rem;
 
-@media (width >= 96rem) {
-  :root {
-    --layout-margin: 6rem;
+    --type-display-xl: 6rem;
+    --type-display-xl-leading: 1.02;
+    --type-display-xl-tracking: -0.035em;
+    --type-display-lg: 4.5rem;
+    --type-display-lg-leading: 1.06;
+    --type-display-lg-tracking: -0.03em;
+    --type-headline-xl: 3.5rem;
+    --type-headline-xl-leading: 1.08;
+    --type-headline-xl-tracking: -0.025em;
   }
 }
 
@@ -322,143 +460,116 @@
 :root {
   color-scheme: light;
 
-  --surface-neutral-0: #f7fafa;
-  --surface-neutral-1: #eff3f3;
-  --surface-neutral-2: #e4ebec;
-  --surface-neutral-3: #d8e3e5;
-  --surface-primary-0: #edf4f5;
-  --surface-primary-1: #dce9ec;
-  --surface-primary-2: #c8dde2;
-  --surface-primary-3: #aecbd2;
-  --surface-secondary-0: #fffaf0;
-  --surface-secondary-1: #f9edd6;
-  --surface-secondary-2: #f0deb8;
-  --surface-secondary-3: #e8cc92;
+  --background: #f5f5f0;
+  --foreground: #202a30;
+  --card: #ffffff;
+  --card-foreground: #202a30;
+  --muted: #e9efee;
+  --muted-foreground: #4d626a;
+  --popover: #ffffff;
+  --popover-foreground: #202a30;
+  --border: #d2dddb;
+  --input: #758b8d;
+  --ring: #134e5e;
+  --primary: #134e5e;
+  --primary-foreground: #ffffff;
+  --primary-hover: #103e4b;
+  --primary-pressed: #0d323c;
+  --secondary: #e5efee;
+  --secondary-foreground: #134e5e;
+  --secondary-hover: #d4e4e2;
+  --accent: #f5a623;
+  --accent-foreground: #202a30;
+  --accent-hover: #e69617;
+  --accent-pressed: #d48b15;
+  --link: #134e5e;
+  --destructive: #a62734;
+  --destructive-foreground: #ffffff;
+  --success: #236647;
+  --success-surface: #e5f3ea;
+  --warning: #805000;
+  --warning-surface: #fff0d0;
+  --info: #195570;
+  --info-surface: #e5f0f5;
+  --error: #a62734;
+  --error-surface: #fdebeb;
+  --selection: #bcdcd9;
+  --selection-foreground: #202a30;
+  --overlay: #0c222db3;
+  --disabled: #e1e7e5;
+  --disabled-foreground: #52646a;
 
-  --on-surface: #153f4a;
-  --on-surface-muted: #47646c;
-  --on-surface-primary: #153f4a;
-  --on-surface-secondary: #624616;
-
-  --border-neutral-1: #c9d4d6;
-  --border-neutral-2: #afbfc2;
-  --border-neutral-3: #94aaae;
-  --border-primary-1: #aec9d0;
-  --border-primary-2: #8aafb9;
-  --border-primary-3: #6c929e;
-  --border-secondary-1: #ddc28d;
-  --border-secondary-2: #caa464;
-  --border-secondary-3: #ae8849;
-  --control-outline-neutral: #526b73;
-  --control-outline-primary: #426873;
-  --control-outline-secondary: #79561d;
-  --outline: #647f86;
-  --divider: #d8e3e5;
-
-  --primary: #153f4a;
-  --on-primary: #ffffff;
-  --primary-hover: #235966;
-  --primary-pressed: #102f38;
-  --action-accent: #e5aa45;
-  --on-action-accent: #153f4a;
-  --action-accent-hover: #d99a32;
-  --action-accent-pressed: #da9c36;
-  --link: #153f4a;
-  --focus: #153f4a;
-  --disabled-surface: #d8e3e5;
-  --disabled-text: #496169;
-
-  --inverse-surface: #153f4a;
-  --inverse-on-surface: #f7fafa;
-  --inverse-muted: #c8dde2;
-
-  --success: #226b45;
-  --success-container: #e2f1e7;
-  --warning: #785514;
-  --warning-container: #f9edd6;
-  --error: #a12d38;
-  --error-container: #f8e6e8;
-  --info: #205d83;
-  --info-container: #e2eff7;
-  --scrim: rgb(7 26 32 / 0.55); /* #071A20 at 55% */
-
-  --elevation-floating: 0 4px 16px rgb(15 47 56 / 0.1);
-  --elevation-popover: 0 8px 24px rgb(15 47 56 / 0.14);
-  --elevation-dialog: 0 16px 48px rgb(15 47 56 / 0.18);
+  --elevation-lift: 0 8px 24px rgb(19 78 94 / 0.1);
+  --elevation-floating: 0 12px 36px rgb(19 78 94 / 0.14);
+  --elevation-modal: 0 24px 64px rgb(19 78 94 / 0.2);
 }
 
-/* ---------- Dark theme (applied via the .dark class from next-themes) ---------- */
-.dark {
+/* ---------- Dark theme (.dark from next-themes) and the base for cinematic scopes ---------- */
+.dark,
+.cinematic {
   color-scheme: dark;
 
-  --surface-neutral-0: #0c2027;
-  --surface-neutral-1: #142b33;
-  --surface-neutral-2: #203740;
-  --surface-neutral-3: #2d444d;
-  --surface-primary-0: #102a33;
-  --surface-primary-1: #153943;
-  --surface-primary-2: #204853;
-  --surface-primary-3: #2c5662;
-  --surface-secondary-0: #241e15;
-  --surface-secondary-1: #352a1a;
-  --surface-secondary-2: #49391f;
-  --surface-secondary-3: #5a4628;
+  --background: #101b21;
+  --foreground: #ecf2f1;
+  --card: #182933;
+  --card-foreground: #ecf2f1;
+  --muted: #243640;
+  --muted-foreground: #b4c5c9;
+  --popover: #20343e;
+  --popover-foreground: #ecf2f1;
+  --border: #36505a;
+  --input: #77939b;
+  --ring: #83c4d0;
+  --primary: #83c4d0;
+  --primary-foreground: #102a34;
+  --primary-hover: #9ad3de;
+  --primary-pressed: #70b3c0;
+  --secondary: #263f49;
+  --secondary-foreground: #d7ebee;
+  --secondary-hover: #304d58;
+  --accent: #f5a623;
+  --accent-foreground: #202a30;
+  --accent-hover: #ffb63e;
+  --accent-pressed: #e69617;
+  --link: #a5dbe5;
+  --destructive: #fca5ac;
+  --destructive-foreground: #38171c;
+  --success: #8ad6aa;
+  --success-surface: #183c2d;
+  --warning: #ffd58a;
+  --warning-surface: #412f14;
+  --info: #a2d7f0;
+  --info-surface: #193849;
+  --error: #ffb4ba;
+  --error-surface: #49282f;
+  --selection: #345d68;
+  --selection-foreground: #ffffff;
+  --overlay: #050d13cc;
+  --disabled: #283a43;
+  --disabled-foreground: #a9b9be;
 
-  --on-surface: #e9f0f1;
-  --on-surface-muted: #b5c9ce;
-  --on-surface-primary: #e0f0f3;
-  --on-surface-secondary: #f9e5b8;
+  --elevation-lift: 0 10px 28px rgb(0 0 0 / 0.22);
+  --elevation-floating: 0 14px 40px rgb(0 0 0 / 0.36);
+  --elevation-modal: 0 24px 64px rgb(0 0 0 / 0.5);
+}
 
-  --border-neutral-1: #354c54;
-  --border-neutral-2: #49616a;
-  --border-neutral-3: #607a83;
-  --border-primary-1: #365d68;
-  --border-primary-2: #4a7784;
-  --border-primary-3: #6593a0;
-  --border-secondary-1: #685332;
-  --border-secondary-2: #8b6c38;
-  --border-secondary-3: #ae8b50;
-  --control-outline-neutral: #8ba8b0;
-  --control-outline-primary: #a1c6cf;
-  --control-outline-secondary: #d2ab65;
-  --outline: #78969e;
-  --divider: #30474f;
-
-  --primary: #9dcdd6;
-  --on-primary: #102f38;
-  --primary-hover: #b7dfe5;
-  --primary-pressed: #85b8c3;
-  --action-accent: #e5aa45;
-  --on-action-accent: #153f4a;
-  --action-accent-hover: #f0bd64;
-  --action-accent-pressed: #d99a32;
-  --link: #a9d8e0;
-  --focus: #a9d8e0;
-  --disabled-surface: #273c44;
-  --disabled-text: #9db0b6;
-
-  --inverse-surface: #153f4a;
-  --inverse-on-surface: #f7fafa;
-  --inverse-muted: #c8dde2;
-
-  --success: #9fe3b5;
-  --success-container: #1a382b;
-  --warning: #f3d18b;
-  --warning-container: #3d301c;
-  --error: #ffb4bc;
-  --error-container: #47252d;
-  --info: #a8d9f3;
-  --info-container: #203849;
-  --scrim: rgb(5 14 18 / 0.65); /* #050E12 at 65% */
-
-  --elevation-floating: 0 4px 16px rgb(0 0 0 / 0.28);
-  --elevation-popover: 0 8px 24px rgb(0 0 0 / 0.38);
-  --elevation-dialog: 0 16px 48px rgb(0 0 0 / 0.5);
+/* ---------- Cinematic scope: same in both themes; every descendant resolves these roles ---------- */
+.cinematic {
+  --background: #0c222d;
+  --foreground: #f5f5f0;
+  --card: #134e5e;
+  --card-foreground: #ffffff;
+  --muted-foreground: #c9dbdf;
+  --accent: #f5a623;
+  --accent-foreground: #202a30;
+  --border: #40636d;
+  --ring: #f5a623;
 }
 
 @layer base {
   * {
     @apply border-border;
+    scrollbar-color: var(--border) var(--background);
   }
 
   /* No overflow on <html>: it must stay `visible` so <body>'s overflow propagates to the viewport.
@@ -466,14 +577,19 @@
      container and the sticky FloatingNav jumps to the top of the document. */
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
   }
 
   body {
     @apply bg-background font-sans text-body-md text-foreground;
     overflow-x: clip;
     transition:
-      background-color var(--duration-normal) var(--ease-theme),
-      color var(--duration-normal) var(--ease-theme);
+      background-color var(--motion-theme) ease-in-out,
+      color var(--motion-theme) ease-in-out;
+  }
+
+  .cinematic {
+    @apply bg-background text-foreground;
   }
 
   h1,
@@ -492,22 +608,17 @@
     text-wrap: pretty;
   }
 
-  input::placeholder,
-  textarea::placeholder {
-    @apply text-muted-foreground;
+  time {
+    font-variant-numeric: tabular-nums;
   }
 
   :focus-visible {
-    outline: 2px solid var(--focus);
+    outline: 2px solid var(--ring);
     outline-offset: 2px;
   }
 
   ::selection {
-    @apply bg-primary text-primary-foreground;
-  }
-
-  * {
-    scrollbar-color: var(--border-neutral-2) var(--surface-neutral-0);
+    @apply bg-selection text-selection-foreground;
   }
 
   a,
@@ -517,7 +628,6 @@
 
   button:disabled,
   [aria-disabled="true"] {
-    opacity: 0.5;
     cursor: not-allowed;
   }
 }
@@ -535,5 +645,19 @@
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  [data-reveal="hidden"],
+  [data-reveal="hidden"] [data-reveal-image],
+  [data-reveal="hidden"] [data-reveal-stagger] > * {
+    opacity: 1;
+    translate: none;
+    clip-path: none;
   }
 }

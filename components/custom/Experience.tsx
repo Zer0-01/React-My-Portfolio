@@ -1,65 +1,51 @@
 import { PageSection } from "@/components/custom/PageSection";
-import { experience, formatPeriod, type ExperienceRole } from "@/data/experience";
-import { cn } from "@/lib/utils";
+import { StatusBadge } from "@/components/custom/StatusBadge";
+import { Surface } from "@/components/custom/Surface";
+import { experience, formatPeriod } from "@/data/experience";
 
-function PeriodText({ period, className }: { period: ExperienceRole["period"]; className?: string }) {
-  return <span className={cn("text-label-md text-on-surface-muted", className)}>{formatPeriod(period)}</span>;
-}
-
-/** Roles at one company joined by a decorative connector; the current role has a filled marker. */
-function RoleProgression({ roles }: { roles: ExperienceRole[] }) {
-  return (
-    <ol aria-label="Roles, most recent first" className="mt-4">
-      {roles.map((role, index) => {
-        const isCurrent = index === 0;
-        const isLast = index === roles.length - 1;
-        return (
-          <li key={role.title} className="flex gap-4">
-            <span aria-hidden="true" className="flex flex-col items-center pt-1.5">
-              <span
-                className={cn(
-                  "size-3 shrink-0 rounded-full border-2",
-                  isCurrent ? "border-primary bg-primary" : "border-outline bg-background",
-                )}
-              />
-              {!isLast && <span className="mt-1 w-px flex-1 bg-divider" />}
-            </span>
-            <div className={cn("flex min-w-0 flex-1 flex-wrap items-baseline justify-between gap-x-6 gap-y-1", !isLast && "pb-6")}>
-              <span className="text-label-lg text-on-surface">{role.title}</span>
-              <PeriodText period={role.period} />
-            </div>
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
-
-/** DESIGN.md ExperienceTimeline: reverse-chronological, dates visible, no nested cards. */
+/** DESIGN.md ExperienceTimeline: one panel per employer, newest first, with every role and its dates.
+    The current employer takes the petrol tint. */
 export function Experience() {
   return (
-    <PageSection id="experience" title="Experience">
-      <ol className="border-t border-divider">
-        {experience.map((entry) => (
-          <li key={entry.company} className="grid gap-2 border-b border-divider py-10 md:grid-cols-12 md:gap-grid lg:py-12">
-            <PeriodText period={entry.period} className="md:col-span-3 md:pt-1.5" />
+    <PageSection id="experience" title="Work history">
+      <ol data-reveal-stagger className="grid gap-grid">
+        {experience.map((entry) => {
+          const isCurrent = entry.period.end === null;
+          return (
+            <Surface
+              as="li"
+              key={entry.company}
+              tone={isCurrent ? "secondary" : "muted"}
+              className="grid gap-x-grid gap-y-8 rounded-xl p-6 md:grid-cols-12 md:p-10 lg:p-12"
+            >
+              <div className="flex flex-col items-start md:col-span-4">
+                <h3 className="text-headline-xl">{entry.company}</h3>
+                <p className="mt-2 font-mono text-mono">{formatPeriod(entry.period)}</p>
+                {isCurrent && (
+                  <StatusBadge status="success" className="mt-4">
+                    Current role
+                  </StatusBadge>
+                )}
+              </div>
 
-            <div className="min-w-0 md:col-span-9">
-              <h3 className="text-headline-sm">{entry.company}</h3>
-              {entry.roles.length > 1 ? (
-                <RoleProgression roles={entry.roles} />
-              ) : (
-                <p className="mt-2 text-label-lg text-on-surface">{entry.roles[0].title}</p>
-              )}
-
-              <ul className="mt-6 max-w-reading list-disc space-y-2 pl-5 text-body-md text-on-surface-muted marker:text-outline">
-                {entry.contributions.map((contribution) => (
-                  <li key={contribution}>{contribution}</li>
-                ))}
-              </ul>
-            </div>
-          </li>
-        ))}
+              <div className="min-w-0 md:col-span-8">
+                <ol aria-label="Roles, most recent first" className="space-y-4">
+                  {entry.roles.map((role, index) => (
+                    <li key={role.title} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+                      <span className={index === 0 ? "text-headline-sm" : "text-label-lg"}>{role.title}</span>
+                      {entry.roles.length > 1 && <span className="font-mono text-mono">{formatPeriod(role.period)}</span>}
+                    </li>
+                  ))}
+                </ol>
+                <ul className="mt-8 max-w-reading list-disc space-y-3 pl-5 text-body-lg marker:text-primary">
+                  {entry.contributions.map((contribution) => (
+                    <li key={contribution}>{contribution}</li>
+                  ))}
+                </ul>
+              </div>
+            </Surface>
+          );
+        })}
       </ol>
     </PageSection>
   );

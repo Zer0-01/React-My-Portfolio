@@ -1,6 +1,6 @@
 "use client";
 
-import type { KeyboardEvent } from "react";
+import { type KeyboardEvent, useRef } from "react";
 import Image from "next/image";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
@@ -17,10 +17,12 @@ interface ScreenLightboxProps {
 }
 
 /**
- * DESIGN.md lightbox: full-size screens in a dialog over the scrim, with previous/next buttons,
- * arrow keys and a caption. Radix Dialog traps focus, closes on Escape and restores focus.
+ * DESIGN.md lightbox: full-size screens in a dialog over the overlay, with previous/next buttons,
+ * arrow keys and a caption. Radix Dialog traps focus and closes on Escape. It only restores focus to a
+ * `Dialog.Trigger`, and this dialog is opened by several buttons, so it remembers the opener itself.
  */
 export function ScreenLightbox({ title, screens, index, onIndexChange, onClose }: ScreenLightboxProps) {
+  const openerRef = useRef<HTMLElement | null>(null);
   const isOpen = index !== null;
   const current = index ?? 0;
   const hasPrevious = current > 0;
@@ -34,14 +36,21 @@ export function ScreenLightbox({ title, screens, index, onIndexChange, onClose }
   return (
     <Dialog.Root open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <Dialog.Portal>
-        <Dialog.Overlay className="fixed inset-0 z-(--z-overlay) bg-scrim duration-normal data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
+        <Dialog.Overlay className="fixed inset-0 z-(--z-modal) bg-overlay animation-duration-enter ease-expressive data-[state=closed]:animation-duration-exit data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0" />
         <Dialog.Content
           aria-describedby={undefined}
           onKeyDown={handleKeyDown}
-          className="fixed inset-2 z-(--z-dialog) flex flex-col rounded-lg bg-popover p-3 text-popover-foreground shadow-dialog duration-normal data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 sm:inset-6 sm:p-4 lg:inset-10"
+          onOpenAutoFocus={() => {
+            openerRef.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+          }}
+          onCloseAutoFocus={(event) => {
+            event.preventDefault();
+            openerRef.current?.focus();
+          }}
+          className="fixed inset-2 z-(--z-modal) flex flex-col rounded-xl bg-popover p-3 text-popover-foreground shadow-modal animation-duration-enter ease-expressive data-[state=closed]:animation-duration-exit data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 sm:inset-6 sm:p-4 lg:inset-10"
         >
           <div className="flex items-center justify-between gap-4 pl-2">
-            <Dialog.Title className="truncate text-title-lg">{title}</Dialog.Title>
+            <Dialog.Title className="truncate text-headline-sm">{title}</Dialog.Title>
             <Dialog.Close asChild>
               <PortfolioButton type="button" variant="ghost" size="icon" aria-label="Close">
                 <X aria-hidden="true" className="size-5" />

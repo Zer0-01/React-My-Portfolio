@@ -9,6 +9,10 @@ let homePage = "";
 let projectPage = "";
 let robots = "";
 let sitemap = "";
+let aboutPage = "";
+let experiencePage = "";
+let productsPage = "";
+let contactPage = "";
 
 before(async () => {
   devServer = spawn(
@@ -38,6 +42,13 @@ before(async () => {
           robotsResponse.text(),
           sitemapResponse.text(),
         ]);
+        [aboutPage, experiencePage, productsPage, contactPage] = await Promise.all(
+          ["about", "experience", "products", "contact"].map(async (route) => {
+            const routeResponse = await fetch(`${baseUrl}/${route}`);
+            assert.equal(routeResponse.status, 200);
+            return routeResponse.text();
+          }),
+        );
         return;
       }
     } catch {
@@ -55,12 +66,12 @@ after(() => {
 });
 
 test("introduces Anas as an end-to-end product builder", () => {
-  assert.match(homePage, /I build digital products from idea to <span[^>]*>launch<\/span>/);
+  assert.match(homePage, /<h1[^>]*>I build digital products from idea to launch<\/h1>/);
   assert.match(homePage, /I design, build and ship web and mobile apps\./);
 });
 
 test("leads with a project action and a résumé download", () => {
-  assert.match(homePage, /href="\/projects"[^>]*>Explore projects/);
+  assert.match(homePage, /href="\/projects"[^>]*>(?:<span[^>]*>)?Explore projects/);
   assert.match(homePage, /href="\/resume\.pdf" download="Anas-Zulkifli-Resume\.pdf"[^>]*>[\s\S]*?Download résumé/);
   assert.match(homePage, /\(PDF, 9 KB\)/);
   assert.doesNotMatch(homePage, /docs\.google\.com|View CV/);
@@ -88,19 +99,20 @@ test("serves the résumé PDF", async () => {
   assert.match(response.headers.get("content-type") ?? "", /application\/pdf/);
 });
 
-test("ends the home page with a contact section and keeps the footer flat", () => {
-  const educationIndex = homePage.indexOf('id="education"');
+test("ends the home page with a contact section", () => {
+  const aboutIndex = homePage.indexOf('id="about"');
   const contactIndex = homePage.indexOf('id="contact"');
-  assert.ok(contactIndex > educationIndex, "expected contact after education");
+  assert.ok(contactIndex > aboutIndex, "expected contact after about");
+  assert.match(homePage, /href="\/contact"/);
   assert.match(homePage, />Have a product in mind\?</);
   assert.match(homePage, /href="https:\/\/wa\.me\/601154066082"/);
-  assert.match(homePage, />Let(?:&#x27;|')s work together</);
+  assert.match(homePage, />Message me on WhatsApp</);
 
   assert.doesNotMatch(projectPage, />Have a product in mind\?</);
 });
 
 test("follows the DESIGN.md home page order", () => {
-  const order = ["hero-heading", "about", "now", "projects", "experience", "skills", "principles", "education", "contact"];
+  const order = ["hero-heading", "projects", "skills", "experience", "now", "about", "contact"];
   const positions = order.map((id) => homePage.indexOf(`id="${id}"`));
   positions.forEach((position, index) => assert.ok(position >= 0, `expected #${order[index]}`));
   for (let index = 1; index < positions.length; index += 1) {
@@ -108,15 +120,17 @@ test("follows the DESIGN.md home page order", () => {
   }
 });
 
-test("shows about, current work and principles drawn from real work", () => {
+test("introduces about and current work on the home page, with the story and principles on /about", () => {
   assert.match(homePage, /<h2[^>]*>About<\/h2>/);
-  assert.match(homePage, /shipped it to Google Play and the App Store/);
-  assert.match(homePage, /<h2[^>]*>Currently working on<\/h2>/);
+  assert.match(homePage, /<h2[^>]*>Currently building<\/h2>/);
   assert.match(homePage, />HSEntra</);
   assert.match(homePage, /href="https:\/\/app\.hsentra\.keyplee\.com"/);
-  assert.match(homePage, /<h2[^>]*>Engineering principles<\/h2>/);
+
+  assert.match(aboutPage, /<h1[^>]*>About<\/h1>/);
+  assert.match(aboutPage, /shipped it to Google Play and the App Store/);
+  assert.match(aboutPage, /<h2[^>]*>Engineering principles<\/h2>/);
   for (const title of ["Ship it, then own it", "Automate the path to release", "Structure for change", "Solve the real workflow"]) {
-    assert.match(homePage, new RegExp(`>${title}</h3>`));
+    assert.match(aboutPage, new RegExp(`>${title}</h3>`));
   }
 });
 
@@ -131,6 +145,20 @@ test("closes every page with a footer that has email and navigation", () => {
     assert.match(page, /aria-label="Footer navigation"/);
     assert.match(page, /href="#top"/);
     assert.doesNotMatch(page, /id="top"/, "an element with id=\"top\" would stop Back to top reaching the page top");
+  }
+});
+
+test("ends the footer with a decorative skyline for each theme, after a résumé link", async () => {
+  const footer = projectPage.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? "";
+  assert.match(footer, /href="\/resume\.pdf" download="Anas-Zulkifli-Resume\.pdf"/);
+  assert.match(footer, />Kuala Lumpur, Malaysia</);
+
+  const images = footer.match(/<img[^>]*>/g) ?? [];
+  assert.equal(images.length, 2);
+  for (const image of images) assert.match(image, /alt=""/);
+  for (const theme of ["light", "dark"]) {
+    assert.match(footer, new RegExp(`skyline-${theme}\\.webp`));
+    assert.equal((await fetch(`${baseUrl}/footer/skyline-${theme}.webp`)).status, 200);
   }
 });
 
@@ -150,26 +178,25 @@ test("places selected work directly after the hero, before experience", () => {
   assert.ok(experienceIndex > workIndex, "expected experience after work");
 });
 
-test("shows role progression and concrete contributions without product names", () => {
+test("summarises experience on the home page and shows full progression on /experience", () => {
   assert.match(homePage, />Mobile Developer</);
-  assert.match(homePage, />Junior Mobile Developer</);
   assert.match(homePage, />Software Engineer Intern</);
-  assert.match(homePage, />Jan 2026 – Now</);
-  assert.match(homePage, />Sep 2024 – Dec 2025</);
-  assert.match(homePage, />Mar – Aug 2024</);
-  assert.match(homePage, /commerce and field app for farmers/);
-  assert.match(homePage, /preparing and running automated drone missions/);
-  assert.match(homePage, /fuel-retail point-of-sale app/);
-  assert.match(homePage, /legacy native stock-management app to Flutter/);
-  assert.doesNotMatch(homePage, /MIST FA|Ronpos/);
-});
+  assert.match(homePage, />Sep 2024 – Present</);
+  assert.match(homePage, /href="\/experience"/);
 
-test("places the tech stack after experience", () => {
-  const experienceIndex = homePage.indexOf('id="experience"');
-  const techStackIndex = homePage.indexOf('id="skills"');
-
-  assert.ok(experienceIndex >= 0, "expected experience to be rendered");
-  assert.ok(techStackIndex > experienceIndex, "expected tech stack after experience");
+  assert.match(experiencePage, /<h1[^>]*>Experience<\/h1>/);
+  assert.match(experiencePage, />Mobile Developer</);
+  assert.match(experiencePage, />Junior Mobile Developer</);
+  assert.match(experiencePage, />Software Engineer Intern</);
+  assert.match(experiencePage, />Jan 2026 – Present</);
+  assert.match(experiencePage, />Sep 2024 – Dec 2025</);
+  assert.match(experiencePage, />Mar – Aug 2024</);
+  assert.match(experiencePage, /commerce and field app for farmers/);
+  assert.match(experiencePage, /preparing and running automated drone missions/);
+  assert.match(experiencePage, /fuel-retail point-of-sale app/);
+  assert.match(experiencePage, /legacy native stock-management app to Flutter/);
+  assert.match(experiencePage, /href="\/resume\.pdf" download=/);
+  for (const page of [homePage, experiencePage]) assert.doesNotMatch(page, /MIST FA|Ronpos/);
 });
 
 test("groups the tech stack into short labelled rows without a skills tab", () => {
@@ -188,7 +215,7 @@ test("groups the tech stack into short labelled rows without a skills tab", () =
   assert.doesNotMatch(homePage, />Skills</);
 });
 
-test("features four projects in a grid and sends the rest to the catalogue", () => {
+test("features four projects and sends the rest to the catalogue", () => {
   for (const slug of ["aonic-agriculture", "lq-studio", "e-wedding", "numeru"]) {
     assert.match(homePage, new RegExp(`href="/projects/${slug}"`));
   }
@@ -197,7 +224,7 @@ test("features four projects in a grid and sends the rest to the catalogue", () 
   }
 
   assert.doesNotMatch(homePage, />More projects</);
-  assert.match(homePage, /href="\/projects"[^>]*>Explore projects/);
+  assert.match(homePage, /href="\/projects"[^>]*>(?:<span[^>]*>)?Explore projects/);
 });
 
 test("describes each featured project in one short line with its technologies", () => {
@@ -320,23 +347,22 @@ test("lists the canonical homepage and every published project in the sitemap", 
   }
 });
 
-test("offers section navigation in page order with a single contact action", () => {
-  assert.match(homePage, /aria-label="Main navigation"/);
-  const aboutLink = homePage.indexOf('href="/#about"');
-  const workLink = homePage.indexOf('href="/#projects"');
-  assert.ok(aboutLink >= 0 && workLink > aboutLink, "expected About before Work");
-  const experienceLink = homePage.indexOf('href="/#experience"');
-  const stackLink = homePage.indexOf('href="/#skills"');
+test("offers every route in the main navigation and marks the current one", () => {
+  const mainNavigation = (page: string) => page.match(/aria-label="Main navigation"[\s\S]*?<\/nav>/)?.[0] ?? "";
+  const routes = ["/projects", "/products", "/about", "/experience", "/contact"];
 
-  assert.ok(workLink >= 0, "expected a Work nav link");
-  assert.ok(experienceLink > workLink, "expected Experience after Work");
-  assert.ok(stackLink > experienceLink, "expected Stack after Experience");
-  assert.match(homePage, />Let(?:&#x27;|')s talk/);
+  const hrefs = [...mainNavigation(homePage).matchAll(/href="([^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(hrefs, routes);
+
+  assert.doesNotMatch(mainNavigation(homePage), /aria-current/);
+  const currentLink = (page: string) => mainNavigation(page).match(/<a [^>]*aria-current="[^"]+"[^>]*>/g)?.join() ?? "";
+  assert.match(currentLink(aboutPage), /^(?=.*aria-current="page")(?=.*href="\/about")/);
+  assert.match(currentLink(projectPage), /^(?=.*aria-current="true")(?=.*href="\/projects")/);
   assert.match(homePage, /aria-label="Open menu"/);
 });
 
-test("shows a breadcrumb back to selected work on project pages", () => {
-  assert.match(projectPage, /aria-label="Breadcrumb"/);
+test("shows a breadcrumb back to the catalogue on project pages", () => {
+  assert.match(projectPage, /aria-label="Breadcrumb"[\s\S]*?href="\/projects"/);
   assert.match(projectPage, /aria-current="page"[^>]*>numeru</);
   assert.doesNotMatch(homePage, /aria-label="Breadcrumb"/);
 });
@@ -350,15 +376,18 @@ test("lists every project in the catalogue and filters by type through the URL",
   const mobilePage = await (await fetch(`${baseUrl}/projects?type=mobile`)).text();
   assert.match(mobilePage, />Aonic Agriculture</);
   assert.doesNotMatch(mobilePage, />LQ Studio</);
+  assert.match(mobilePage, />Clear filters</);
+  assert.doesNotMatch(allPage, />Clear filters</);
   assert.match(mobilePage, /aria-current="true"[^>]*>(?:<svg[\s\S]*?<\/svg>)?Mobile</);
 
   const unknownFilter = await (await fetch(`${baseUrl}/projects?type=desktop`)).text();
   assert.match(unknownFilter, /Showing <!-- -->7<!-- --> of/);
 });
 
-test("links the catalogue from the navigation and lists it in the sitemap", () => {
-  assert.match(homePage, /href="\/projects"/);
-  assert.match(sitemap, /\/projects<\/loc>/);
+test("lists every top-level route in the sitemap", () => {
+  for (const route of ["projects", "products", "about", "experience", "contact"]) {
+    assert.match(sitemap, new RegExp(`<loc>https://anaszulkifli.dev/${route}</loc>`));
+  }
 });
 
 test("answers unknown pages with a 404 that offers a way back", async () => {
@@ -366,21 +395,45 @@ test("answers unknown pages with a 404 that offers a way back", async () => {
   assert.equal(response.status, 404);
   const page = await response.text();
   assert.match(page, /<h1[^>]*>Page not found<\/h1>/);
-  assert.match(page, />Go to home page</);
+  assert.match(page, />Back to home</);
   assert.match(page, />Browse projects</);
 });
 
-test("shows education after the tech stack and names the university in structured data", () => {
-  const techStackIndex = homePage.indexOf('id="skills"');
-  const educationIndex = homePage.indexOf('id="education"');
-  assert.ok(educationIndex > techStackIndex, "expected education after the tech stack");
+test("shows own products with their status and a link", () => {
+  assert.match(productsPage, /<h1[^>]*>Products<\/h1>/);
+  assert.match(productsPage, /<h2[^>]*>HSEntra<\/h2>/);
+  assert.match(productsPage, />In active development</);
+  assert.match(productsPage, /href="https:\/\/app\.hsentra\.keyplee\.com"/);
+});
 
-  assert.match(homePage, />Universiti Putra Malaysia \(UPM\)</);
-  assert.match(homePage, />Bachelor of Computer Science \(Multimedia\) with Honours</);
-  assert.match(homePage, />2020 – 2024</);
-  assert.match(homePage, />CGPA 3\.92\/4\.00</);
-  assert.match(homePage, />Foundation in Physical Sciences</);
-  assert.match(homePage, />Universiti Malaya \(UM\)</);
+test("offers direct contact channels without a form that cannot send", () => {
+  assert.match(contactPage, /<h1[^>]*>Contact<\/h1>/);
+  assert.match(contactPage, /href="https:\/\/wa\.me\/601154066082"/);
+  assert.match(contactPage, /Copy email address<\/button>/);
+  assert.doesNotMatch(contactPage, /<form/);
+});
+
+test("gives each top-level route its own canonical, link preview and single h1", () => {
+  const pages = { about: aboutPage, experience: experiencePage, products: productsPage, contact: contactPage };
+  for (const [route, page] of Object.entries(pages)) {
+    assert.match(page, new RegExp(`<link rel="canonical" href="https://anaszulkifli.dev/${route}"`));
+    assert.match(page, new RegExp(`<meta property="og:url" content="https://anaszulkifli.dev/${route}"`));
+    assert.match(page, /<meta property="og:image" content="[^"]*\/opengraph-image"/);
+    assert.equal(page.match(/<h1/g)?.length, 1, `expected one h1 on /${route}`);
+  }
+});
+
+test("lets visitors pause the hero animation", () => {
+  assert.match(homePage, /aria-label="Pause background animation"/);
+});
+
+test("shows education on /experience and names the universities in structured data", () => {
+  assert.match(experiencePage, />Universiti Putra Malaysia \(UPM\)</);
+  assert.match(experiencePage, />Bachelor of Computer Science \(Multimedia\) with Honours</);
+  assert.match(experiencePage, />2020 – 2024</);
+  assert.match(experiencePage, />CGPA 3\.92\/4\.00</);
+  assert.match(experiencePage, />Foundation in Physical Sciences</);
+  assert.match(experiencePage, />Universiti Malaya \(UM\)</);
   assert.match(homePage, /"alumniOf":\[\{"@type":"CollegeOrUniversity","name":"Universiti Putra Malaysia \(UPM\)"\},\{"@type":"CollegeOrUniversity","name":"Universiti Malaya \(UM\)"\}\]/);
 });
 
