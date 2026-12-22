@@ -148,6 +148,20 @@ test("closes every page with a footer that has email and navigation", () => {
   }
 });
 
+test("ends the footer with a decorative skyline for each theme, after a résumé link", async () => {
+  const footer = projectPage.match(/<footer[\s\S]*?<\/footer>/)?.[0] ?? "";
+  assert.match(footer, /href="\/resume\.pdf" download="Anas-Zulkifli-Resume\.pdf"/);
+  assert.match(footer, />Kuala Lumpur, Malaysia</);
+
+  const images = footer.match(/<img[^>]*>/g) ?? [];
+  assert.equal(images.length, 2);
+  for (const image of images) assert.match(image, /alt=""/);
+  for (const theme of ["light", "dark"]) {
+    assert.match(footer, new RegExp(`skyline-${theme}\\.webp`));
+    assert.equal((await fetch(`${baseUrl}/footer/skyline-${theme}.webp`)).status, 200);
+  }
+});
+
 test("omits the standalone portfolio statistics section", () => {
   assert.doesNotMatch(homePage, /Years Experience/);
   assert.doesNotMatch(homePage, /Completed Projects/);

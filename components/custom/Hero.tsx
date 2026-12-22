@@ -10,7 +10,7 @@ import { PortfolioButton } from "@/components/custom/PortfolioButton";
 import { ResumeButton } from "@/components/custom/ResumeButton";
 import { StatusBadge } from "@/components/custom/StatusBadge";
 import { catalogLink } from "@/data/navigation";
-import { githubHref, linkedinHref } from "@/data/profile";
+import { githubHref, linkedinHref, location } from "@/data/profile";
 
 const profileLinks = [
   { label: "LinkedIn", href: linkedinHref, Icon: Linkedin },
@@ -58,7 +58,7 @@ export function Hero() {
           <div className="mt-10 flex flex-wrap items-center gap-x-4 gap-y-2 text-body-sm text-muted-foreground">
             <StatusBadge status="success">Open to opportunities</StatusBadge>
             <p>
-              Kuala Lumpur, Malaysia · <LocalTime />
+              {location} · <LocalTime />
             </p>
           </div>
         </div>

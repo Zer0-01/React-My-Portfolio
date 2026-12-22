@@ -13,4 +13,6 @@ export const githubHref = "https://github.com/Zer0-01";
 
 export const email = "anas.zulkifli2001@gmail.com";
 
+export const location = "Kuala Lumpur, Malaysia";
+
 export const timeZone = "Asia/Kuala_Lumpur";
