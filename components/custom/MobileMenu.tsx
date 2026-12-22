@@ -15,12 +15,12 @@ interface MobileMenuProps {
   items: NavItem[];
 }
 
-/** Full-screen sheet for small viewports. The trigger sits on the petrol navigation pill. */
+/** Full-screen route list for small viewports. */
 export function MobileMenu({ open, onOpenChange, items }: MobileMenuProps) {
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Trigger asChild>
-        <PortfolioButton type="button" variant="ghost-inverse" size="icon" className="rounded-full" aria-label="Open menu">
+        <PortfolioButton type="button" variant="ghost" size="icon" aria-label="Open menu">
           <Menu aria-hidden="true" className="size-5" />
         </PortfolioButton>
       </Dialog.Trigger>
@@ -28,10 +28,10 @@ export function MobileMenu({ open, onOpenChange, items }: MobileMenuProps) {
       <Dialog.Portal>
         <Dialog.Content
           aria-describedby={undefined}
-          className="page-container fixed inset-0 z-(--z-dialog) flex flex-col bg-background duration-normal data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 lg:hidden"
+          className="page-container fixed inset-0 z-(--z-modal) flex flex-col overflow-y-auto bg-background animation-duration-enter ease-expressive data-[state=closed]:animation-duration-exit data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:animate-in data-[state=open]:fade-in-0 lg:hidden"
         >
           <div className="flex shrink-0 items-center justify-between pt-6">
-            <Dialog.Title className="text-eyebrow uppercase text-muted-foreground">Menu</Dialog.Title>
+            <Dialog.Title className="font-sans text-label-lg text-muted-foreground">Menu</Dialog.Title>
             <Dialog.Close asChild>
               <PortfolioButton type="button" variant="ghost" size="icon" aria-label="Close menu">
                 <X aria-hidden="true" className="size-5" />
@@ -39,37 +39,31 @@ export function MobileMenu({ open, onOpenChange, items }: MobileMenuProps) {
             </Dialog.Close>
           </div>
 
-          <nav aria-label="Mobile navigation" className="mt-8">
+          <nav aria-label="Mobile navigation" className="my-8">
             <ul className="flex flex-col gap-2">
-              {items.map((item) => {
-                const isActive = item.current !== undefined;
-                return (
-                  <li key={item.href}>
-                    <Dialog.Close asChild>
-                      <Link
-                        href={item.href}
-                        aria-current={item.current}
-                        className={cn(
-                          "flex min-h-14 items-center gap-3 rounded-sm text-headline-md transition-colors duration-fast ease-standard hover:text-foreground",
-                          isActive ? "text-foreground" : "text-muted-foreground",
-                        )}
-                      >
-                        {/* Shape marks the current section too, so colour is never the only cue. */}
-                        <span
-                          aria-hidden="true"
-                          className={cn("size-2 shrink-0 rounded-full", isActive ? "bg-action-accent" : "bg-transparent")}
-                        />
-                        {item.label}
-                      </Link>
-                    </Dialog.Close>
-                  </li>
-                );
-              })}
+              {items.map((item) => (
+                <li key={item.href}>
+                  <Dialog.Close asChild>
+                    <Link
+                      href={item.href}
+                      aria-current={item.current}
+                      className={cn(
+                        "flex min-h-14 items-center gap-3 rounded-full px-4 font-heading text-headline-md transition-colors duration-hover ease-state",
+                        item.current ? "bg-secondary text-secondary-foreground" : "text-foreground hover:bg-muted",
+                      )}
+                    >
+                      {item.label}
+                      {/* A shape marks the current page too, so colour is never the only cue. */}
+                      {item.current && <span aria-hidden="true" className="size-2 shrink-0 rounded-full bg-current" />}
+                    </Link>
+                  </Dialog.Close>
+                </li>
+              ))}
             </ul>
           </nav>
 
-          <div className="mt-auto border-t border-divider py-8">
-            <ContactButton variant="accent" className="w-full" />
+          <div className="mt-auto border-t py-8">
+            <ContactButton className="w-full" />
           </div>
         </Dialog.Content>
       </Dialog.Portal>

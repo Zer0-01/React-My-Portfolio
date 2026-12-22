@@ -2,7 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "standalone",
- /* config options here */
+  // Animates route changes through React's <ViewTransition>; browsers without support just navigate.
+  experimental: { viewTransition: true },
   images: {
     remotePatterns: [
       {

@@ -16,7 +16,12 @@ export function BackToTop() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const update = () => setVisible(window.scrollY > window.innerHeight * showAfterViewports);
+    const update = () => {
+      const footer = document.querySelector("body > footer")?.getBoundingClientRect();
+      // The footer has its own "Back to top" link, so the button steps aside there.
+      const footerVisible = footer !== undefined && footer.top < window.innerHeight;
+      setVisible(!footerVisible && window.scrollY > window.innerHeight * showAfterViewports);
+    };
     update();
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
@@ -39,11 +44,11 @@ export function BackToTop() {
   return (
     <PortfolioButton
       type="button"
-      variant="primary"
+      variant="secondary"
       size="icon"
       aria-label="Back to top"
       onClick={scrollToTop}
-      className="fixed right-4 bottom-4 z-(--z-sticky) rounded-full shadow-floating animate-in fade-in-0 duration-normal md:right-6 md:bottom-6"
+      className="fixed right-4 bottom-4 z-(--z-header) border shadow-floating animate-in fade-in-0 animation-duration-enter md:bottom-6"
     >
       <ArrowUp aria-hidden="true" className="size-5" />
     </PortfolioButton>

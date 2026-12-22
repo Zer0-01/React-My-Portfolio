@@ -1,1109 +1,1340 @@
 ---
 version: alpha
-name: Anas Zulkifli — Personal Portfolio
-description: Modern premium engineering portfolio with a contextual Bento layout, Petrol Blue and Amber, adaptive light/dark themes and accessible tonal surfaces.
+name: Anas Zulkifli — Premium Expressive Portfolio
+description: A context-aware personal brand design system combining engineering rigor, editorial clarity,
+  premium visual storytelling and progressively enhanced motion.
 colors:
-  primary: "#153F4A"
-  secondary: "#E5AA45"
-  muted: "#829DA3"
-  surface: "#E9F0F1"
-  background: "#F7FAFA"
+  primary: "#134E5E"
+  secondary: "#F5A623"
+  neutral: "#F5F5F0"
+  ink: "#202A30"
+  on-primary: "#FFFFFF"
+  on-secondary: "#202A30"
   light:
-    surface: "#F7FAFA"
-    on-surface: "#153F4A"
-    on-surface-muted: "#47646C"
-    primary: "#153F4A"
-    on-primary: "#FFFFFF"
-    primary-hover: "#235966"
-    primary-pressed: "#102F38"
-    secondary: "#E5AA45"
-    on-secondary: "#153F4A"
-    secondary-hover: "#D99A32"
-    secondary-pressed: "#DA9C36"
-    on-primary-container: "#153F4A"
-    on-secondary-container: "#624616"
-    focus: "#153F4A"
-    link: "#153F4A"
-    inverse-surface: "#153F4A"
-    inverse-on-surface: "#F7FAFA"
-    inverse-muted: "#C8DDE2"
-    outline: "#647F86"
-    divider: "#D8E3E5"
-    disabled-surface: "#D8E3E5"
-    disabled-text: "#496169"
-    scrim: "#071A20"
-    success: "#226B45"
-    success-container: "#E2F1E7"
-    warning: "#785514"
-    warning-container: "#F9EDD6"
-    error: "#A12D38"
-    error-container: "#F8E6E8"
-    info: "#205D83"
-    info-container: "#E2EFF7"
-    neutral-background: "#F7FAFA"
-    neutral-surface-container-lowest: "#EFF3F3"
-    neutral-surface-container: "#E4EBEC"
-    neutral-surface-container-highest: "#D8E3E5"
-    primary-background: "#EDF4F5"
-    primary-surface-container-lowest: "#DCE9EC"
-    primary-surface-container: "#C8DDE2"
-    primary-surface-container-highest: "#AECBD2"
-    secondary-background: "#FFFAF0"
-    secondary-surface-container-lowest: "#F9EDD6"
-    secondary-surface-container: "#F0DEB8"
-    secondary-surface-container-highest: "#E8CC92"
-    neutral-border-1: "#C9D4D6"
-    neutral-border-2: "#AFBFC2"
-    neutral-border-3: "#94AAAE"
-    primary-border-1: "#AEC9D0"
-    primary-border-2: "#8AAFB9"
-    primary-border-3: "#6C929E"
-    secondary-border-1: "#DDC28D"
-    secondary-border-2: "#CAA464"
-    secondary-border-3: "#AE8849"
-    neutral-control-outline: "#526B73"
-    primary-control-outline: "#426873"
-    secondary-control-outline: "#79561D"
+    background: "#F5F5F0"
+    foreground: "#202A30"
+    card: "#FFFFFF"
+    card-foreground: "#202A30"
+    muted: "#E9EFEE"
+    muted-foreground: "#4D626A"
+    popover: "#FFFFFF"
+    popover-foreground: "#202A30"
+    border: "#D2DDDB"
+    input: "#758B8D"
+    ring: "#134E5E"
+    primary: "#134E5E"
+    primary-foreground: "#FFFFFF"
+    primary-hover: "#103E4B"
+    primary-pressed: "#0D323C"
+    secondary: "#E5EFEE"
+    secondary-foreground: "#134E5E"
+    secondary-hover: "#D4E4E2"
+    accent: "#F5A623"
+    accent-foreground: "#202A30"
+    accent-hover: "#E69617"
+    accent-pressed: "#D48B15"
+    link: "#134E5E"
+    destructive: "#A62734"
+    destructive-foreground: "#FFFFFF"
+    success: "#236647"
+    success-surface: "#E5F3EA"
+    warning: "#805000"
+    warning-surface: "#FFF0D0"
+    info: "#195570"
+    info-surface: "#E5F0F5"
+    error: "#A62734"
+    error-surface: "#FDEBEB"
+    selection: "#BCDCD9"
+    selection-foreground: "#202A30"
+    overlay: "#0C222DB3"
+    disabled: "#E1E7E5"
+    disabled-foreground: "#52646A"
   dark:
-    surface: "#0C2027"
-    on-surface: "#E9F0F1"
-    on-surface-muted: "#B5C9CE"
-    primary: "#9DCDD6"
-    on-primary: "#102F38"
-    primary-hover: "#B7DFE5"
-    primary-pressed: "#85B8C3"
-    secondary: "#E5AA45"
-    on-secondary: "#153F4A"
-    secondary-hover: "#F0BD64"
-    secondary-pressed: "#D99A32"
-    on-primary-container: "#E0F0F3"
-    on-secondary-container: "#F9E5B8"
-    focus: "#A9D8E0"
-    link: "#A9D8E0"
-    inverse-surface: "#153F4A"
-    inverse-on-surface: "#F7FAFA"
-    inverse-muted: "#C8DDE2"
-    outline: "#78969E"
-    divider: "#30474F"
-    disabled-surface: "#273C44"
-    disabled-text: "#9DB0B6"
-    scrim: "#050E12"
-    success: "#9FE3B5"
-    success-container: "#1A382B"
-    warning: "#F3D18B"
-    warning-container: "#3D301C"
-    error: "#FFB4BC"
-    error-container: "#47252D"
-    info: "#A8D9F3"
-    info-container: "#203849"
-    neutral-background: "#0C2027"
-    neutral-surface-container-lowest: "#142B33"
-    neutral-surface-container: "#203740"
-    neutral-surface-container-highest: "#2D444D"
-    primary-background: "#102A33"
-    primary-surface-container-lowest: "#153943"
-    primary-surface-container: "#204853"
-    primary-surface-container-highest: "#2C5662"
-    secondary-background: "#241E15"
-    secondary-surface-container-lowest: "#352A1A"
-    secondary-surface-container: "#49391F"
-    secondary-surface-container-highest: "#5A4628"
-    neutral-border-1: "#354C54"
-    neutral-border-2: "#49616A"
-    neutral-border-3: "#607A83"
-    primary-border-1: "#365D68"
-    primary-border-2: "#4A7784"
-    primary-border-3: "#6593A0"
-    secondary-border-1: "#685332"
-    secondary-border-2: "#8B6C38"
-    secondary-border-3: "#AE8B50"
-    neutral-control-outline: "#8BA8B0"
-    primary-control-outline: "#A1C6CF"
-    secondary-control-outline: "#D2AB65"
+    background: "#101B21"
+    foreground: "#ECF2F1"
+    card: "#182933"
+    card-foreground: "#ECF2F1"
+    muted: "#243640"
+    muted-foreground: "#B4C5C9"
+    popover: "#20343E"
+    popover-foreground: "#ECF2F1"
+    border: "#36505A"
+    input: "#77939B"
+    ring: "#83C4D0"
+    primary: "#83C4D0"
+    primary-foreground: "#102A34"
+    primary-hover: "#9AD3DE"
+    primary-pressed: "#70B3C0"
+    secondary: "#263F49"
+    secondary-foreground: "#D7EBEE"
+    secondary-hover: "#304D58"
+    accent: "#F5A623"
+    accent-foreground: "#202A30"
+    accent-hover: "#FFB63E"
+    accent-pressed: "#E69617"
+    link: "#A5DBE5"
+    destructive: "#FCA5AC"
+    destructive-foreground: "#38171C"
+    success: "#8AD6AA"
+    success-surface: "#183C2D"
+    warning: "#FFD58A"
+    warning-surface: "#412F14"
+    info: "#A2D7F0"
+    info-surface: "#193849"
+    error: "#FFB4BA"
+    error-surface: "#49282F"
+    selection: "#345D68"
+    selection-foreground: "#FFFFFF"
+    overlay: "#050D13CC"
+    disabled: "#283A43"
+    disabled-foreground: "#A9B9BE"
+  cinematic:
+    background: "#0C222D"
+    foreground: "#F5F5F0"
+    surface: "#134E5E"
+    surface-foreground: "#FFFFFF"
+    muted-foreground: "#C9DBDF"
+    accent: "#F5A623"
+    accent-foreground: "#202A30"
+    border: "#40636D"
+    ring: "#F5A623"
 typography:
-  headline-display:
-    fontFamily: Space Grotesk
-    fontSize: 64px
+  display-xl:
+    fontFamily: Clash Display
+    fontSize: 6rem
     fontWeight: 600
-    lineHeight: 1.05
-    letterSpacing: -0.04em
+    lineHeight: 1.02
+    letterSpacing: -0.035em
+  display-lg:
+    fontFamily: Clash Display
+    fontSize: 4.5rem
+    fontWeight: 600
+    lineHeight: 1.06
+    letterSpacing: -0.03em
+  headline-xl:
+    fontFamily: Clash Display
+    fontSize: 3.5rem
+    fontWeight: 600
+    lineHeight: 1.08
+    letterSpacing: -0.025em
   headline-lg:
-    fontFamily: Space Grotesk
-    fontSize: 48px
+    fontFamily: Clash Display
+    fontSize: 2.75rem
     fontWeight: 600
     lineHeight: 1.12
-    letterSpacing: -0.035em
-  headline-md:
-    fontFamily: Space Grotesk
-    fontSize: 32px
-    fontWeight: 600
-    lineHeight: 1.2
-    letterSpacing: -0.025em
-  headline-sm:
-    fontFamily: Space Grotesk
-    fontSize: 24px
-    fontWeight: 600
-    lineHeight: 1.3
     letterSpacing: -0.02em
-  title-lg:
-    fontFamily: Space Grotesk
-    fontSize: 20px
+  headline-md:
+    fontFamily: Clash Display
+    fontSize: 2rem
     fontWeight: 600
-    lineHeight: 1.35
+    lineHeight: 1.18
     letterSpacing: -0.015em
+  headline-sm:
+    fontFamily: Clash Display
+    fontSize: 1.5rem
+    fontWeight: 600
+    lineHeight: 1.25
+    letterSpacing: -0.01em
+  body-xl:
+    fontFamily: General Sans
+    fontSize: 1.375rem
+    fontWeight: 400
+    lineHeight: 1.55
+    letterSpacing: 0em
   body-lg:
-    fontFamily: Inter
-    fontSize: 18px
+    fontFamily: General Sans
+    fontSize: 1.125rem
     fontWeight: 400
     lineHeight: 1.65
     letterSpacing: 0em
   body-md:
-    fontFamily: Inter
-    fontSize: 16px
+    fontFamily: General Sans
+    fontSize: 1rem
     fontWeight: 400
     lineHeight: 1.65
     letterSpacing: 0em
   body-sm:
-    fontFamily: Inter
-    fontSize: 14px
+    fontFamily: General Sans
+    fontSize: 0.875rem
     fontWeight: 400
     lineHeight: 1.55
     letterSpacing: 0em
   label-lg:
-    fontFamily: Inter
-    fontSize: 16px
+    fontFamily: General Sans
+    fontSize: 1rem
     fontWeight: 600
-    lineHeight: 1.4
+    lineHeight: 1.35
     letterSpacing: 0em
   label-md:
-    fontFamily: Inter
-    fontSize: 14px
-    fontWeight: 500
+    fontFamily: General Sans
+    fontSize: 0.875rem
+    fontWeight: 600
     lineHeight: 1.4
     letterSpacing: 0em
   label-sm:
-    fontFamily: Inter
-    fontSize: 12px
+    fontFamily: General Sans
+    fontSize: 0.75rem
     fontWeight: 500
-    lineHeight: 1.5
-    letterSpacing: 0em
+    lineHeight: 1.45
+    letterSpacing: 0.025em
   caption:
-    fontFamily: Inter
-    fontSize: 12px
+    fontFamily: General Sans
+    fontSize: 0.8125rem
     fontWeight: 400
     lineHeight: 1.5
     letterSpacing: 0em
-  eyebrow:
-    fontFamily: Inter
-    fontSize: 12px
-    fontWeight: 600
-    lineHeight: 1.5
-    letterSpacing: 0.08em
-  technical:
-    fontFamily: JetBrains Mono
-    fontSize: 13px
+  mono:
+    fontFamily: Geist Mono
+    fontSize: 0.8125rem
     fontWeight: 400
     lineHeight: 1.6
     letterSpacing: 0em
   code:
-    fontFamily: JetBrains Mono
-    fontSize: 14px
+    fontFamily: Geist Mono
+    fontSize: 0.875rem
     fontWeight: 400
     lineHeight: 1.65
     letterSpacing: 0em
   sm:
-    headline-display:
-      fontFamily: Space Grotesk
-      fontSize: 36px
+    display-xl:
+      fontFamily: Clash Display
+      fontSize: 3rem
       fontWeight: 600
-      lineHeight: 1.12
-      letterSpacing: -0.035em
-    headline-lg:
-      fontFamily: Space Grotesk
-      fontSize: 30px
+      lineHeight: 1.07
+      letterSpacing: -0.03em
+    display-lg:
+      fontFamily: Clash Display
+      fontSize: 2.5rem
       fontWeight: 600
-      lineHeight: 1.2
+      lineHeight: 1.1
       letterSpacing: -0.025em
-    headline-md:
-      fontFamily: Space Grotesk
-      fontSize: 24px
-      fontWeight: 600
-      lineHeight: 1.25
-      letterSpacing: -0.02em
-  md:
-    headline-display:
-      fontFamily: Space Grotesk
-      fontSize: 48px
-      fontWeight: 600
-      lineHeight: 1.08
-      letterSpacing: -0.035em
-    headline-lg:
-      fontFamily: Space Grotesk
-      fontSize: 38px
+    headline-xl:
+      fontFamily: Clash Display
+      fontSize: 2.25rem
       fontWeight: 600
       lineHeight: 1.15
-      letterSpacing: -0.03em
-    headline-md:
-      fontFamily: Space Grotesk
-      fontSize: 28px
-      fontWeight: 600
-      lineHeight: 1.2
       letterSpacing: -0.02em
+    headline-lg:
+      fontFamily: Clash Display
+      fontSize: 2rem
+      fontWeight: 600
+      lineHeight: 1.18
+      letterSpacing: -0.015em
+    headline-md:
+      fontFamily: Clash Display
+      fontSize: 1.5rem
+      fontWeight: 600
+      lineHeight: 1.25
+      letterSpacing: -0.01em
+  md:
+    display-xl:
+      fontFamily: Clash Display
+      fontSize: 4.25rem
+      fontWeight: 600
+      lineHeight: 1.06
+      letterSpacing: -0.03em
+    display-lg:
+      fontFamily: Clash Display
+      fontSize: 3.5rem
+      fontWeight: 600
+      lineHeight: 1.08
+      letterSpacing: -0.025em
+    headline-xl:
+      fontFamily: Clash Display
+      fontSize: 2.75rem
+      fontWeight: 600
+      lineHeight: 1.12
+      letterSpacing: -0.02em
+  lg:
+    display-xl:
+      fontFamily: Clash Display
+      fontSize: 5.25rem
+      fontWeight: 600
+      lineHeight: 1.03
+      letterSpacing: -0.035em
+    display-lg:
+      fontFamily: Clash Display
+      fontSize: 4rem
+      fontWeight: 600
+      lineHeight: 1.07
+      letterSpacing: -0.03em
+    headline-xl:
+      fontFamily: Clash Display
+      fontSize: 3rem
+      fontWeight: 600
+      lineHeight: 1.1
+      letterSpacing: -0.025em
 rounded:
   none: 0px
   xs: 4px
-  sm: 8px
-  md: 12px
+  sm: 6px
+  md: 10px
   lg: 16px
   xl: 24px
+  2xl: 32px
   full: 9999px
 spacing:
-  none: 0px
-  xxs: 4px
-  xs: 8px
-  sm: 12px
-  md: 16px
-  lg: 24px
-  xl: 32px
-  2xl: 40px
-  3xl: 48px
-  4xl: 64px
-  5xl: 80px
-  6xl: 96px
-  7xl: 120px
-  content-max: 1440px
-  reading-max: 720px
-  control-min: 44px
-  icon-sm: 16px
-  icon-md: 20px
-  icon-lg: 24px
-  icon-xl: 32px
-  icon-feature: 48px
-  bp-sm:
-    margin: 16px
+  scale:
+    none: 0px
+    2xs: 2px
+    xs: 4px
+    sm: 8px
+    md: 12px
+    lg: 16px
+    xl: 24px
+    2xl: 32px
+    3xl: 48px
+    4xl: 64px
+    5xl: 80px
+    6xl: 96px
+    7xl: 128px
+    8xl: 160px
+  sm:
+    margin: 20px
     gutter: 16px
     columns: 4
-    section-gap: 64px
-    card-padding: 24px
-  bp-large-mobile:
-    margin: 24px
-    gutter: 16px
-    columns: 4
-    section-gap: 64px
-    card-padding: 24px
-  bp-md:
+    section: 64px
+    card-padding: 16px
+  md:
     margin: 32px
-    gutter: 20px
+    gutter: 24px
     columns: 8
-    section-gap: 80px
+    section: 80px
     card-padding: 24px
-  bp-lg:
+  lg:
     margin: 48px
     gutter: 24px
     columns: 12
-    section-gap: 96px
-    card-padding: 32px
-  bp-xl:
+    section: 96px
+    card-padding: 24px
+  xl:
     margin: 64px
-    gutter: 24px
+    gutter: 32px
     columns: 12
-    section-gap: 120px
+    section: 128px
     card-padding: 32px
-  bp-wide:
-    margin: 96px
-    gutter: 24px
-    columns: 12
-    section-gap: 120px
-    card-padding: 32px
+  content-max: 1440px
+  reading-max: 720px
+  form-max: 640px
+  touch-target: 44px
+  header-height: 64px
 motion:
   state-change:
-    duration: 150ms
+    duration: 120ms
     delay: 0ms
     timingFunction: ease-out
   press:
     duration: 100ms
     delay: 0ms
     timingFunction: ease-out
-  card-hover:
-    duration: 200ms
+  hover:
+    duration: 180ms
+    delay: 0ms
+    timingFunction: cubic-bezier(0.22, 1, 0.36, 1)
+  focus:
+    duration: 100ms
     delay: 0ms
     timingFunction: ease-out
   surface-enter:
-    duration: 200ms
+    duration: 280ms
     delay: 0ms
-    timingFunction: cubic-bezier(0.16, 1, 0.3, 1)
+    timingFunction: cubic-bezier(0.22, 1, 0.36, 1)
   surface-exit:
-    duration: 150ms
+    duration: 180ms
     delay: 0ms
-    timingFunction: ease-in
-  hero-enter:
-    duration: 500ms
-    delay: 0ms
-    timingFunction: cubic-bezier(0.16, 1, 0.3, 1)
-  section-enter:
-    duration: 350ms
-    delay: 0ms
-    timingFunction: ease-out
+    timingFunction: cubic-bezier(0.4, 0, 1, 1)
   theme-change:
-    duration: 200ms
+    duration: 180ms
     delay: 0ms
     timingFunction: ease-in-out
-  page-transition:
-    duration: 250ms
+  scroll-reveal:
+    duration: 550ms
     delay: 0ms
-    timingFunction: ease-out
-  hero-stagger:
+    timingFunction: cubic-bezier(0.22, 1, 0.36, 1)
+  text-reveal:
+    duration: 650ms
+    delay: 0ms
+    timingFunction: cubic-bezier(0.22, 1, 0.36, 1)
+  image-reveal:
+    duration: 800ms
+    delay: 0ms
+    timingFunction: cubic-bezier(0.22, 1, 0.36, 1)
+  stagger-step:
     duration: 60ms
     delay: 0ms
     timingFunction: linear
+  page-enter:
+    duration: 450ms
+    delay: 0ms
+    timingFunction: cubic-bezier(0.22, 1, 0.36, 1)
+  page-exit:
+    duration: 220ms
+    delay: 0ms
+    timingFunction: cubic-bezier(0.4, 0, 1, 1)
+  shared-element:
+    duration: 480ms
+    delay: 0ms
+    timingFunction: cubic-bezier(0.65, 0, 0.35, 1)
+  counter:
+    duration: 900ms
+    delay: 0ms
+    timingFunction: cubic-bezier(0.22, 1, 0.36, 1)
+  ambient-float:
+    duration: 6000ms
+    delay: 0ms
+    timingFunction: ease-in-out
+  ambient-rotate:
+    duration: 24000ms
+    delay: 0ms
+    timingFunction: linear
+  ambient-gradient:
+    duration: 18000ms
+    delay: 0ms
+    timingFunction: ease-in-out
+  marquee:
+    duration: 32000ms
+    delay: 0ms
+    timingFunction: linear
+  reduced-motion:
+    duration: 0ms
+    delay: 0ms
+    timingFunction: linear
 components:
-  button-primary:
+  button-primary-light:
     backgroundColor: "{colors.light.primary}"
-    textColor: "{colors.light.on-primary}"
+    textColor: "{colors.light.primary-foreground}"
     typography: "{typography.label-md}"
-    rounded: "{rounded.sm}"
-    padding: "{spacing.sm}"
+    rounded: "{rounded.full}"
+    padding: "{spacing.scale.lg}"
     height: 44px
-  button-primary-hover:
+  button-secondary-light:
+    backgroundColor: "{colors.light.secondary}"
+    textColor: "{colors.light.secondary-foreground}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.full}"
+    padding: "{spacing.scale.lg}"
+    height: 44px
+  button-accent-light:
+    backgroundColor: "{colors.light.accent}"
+    textColor: "{colors.light.accent-foreground}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.full}"
+    padding: "{spacing.scale.lg}"
+    height: 44px
+  button-destructive-light:
+    backgroundColor: "{colors.light.destructive}"
+    textColor: "{colors.light.destructive-foreground}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.full}"
+    padding: "{spacing.scale.lg}"
+    height: 44px
+  button-disabled-light:
+    backgroundColor: "{colors.light.disabled}"
+    textColor: "{colors.light.disabled-foreground}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.full}"
+    padding: "{spacing.scale.lg}"
+    height: 44px
+  button-primary-hover-light:
     backgroundColor: "{colors.light.primary-hover}"
-    textColor: "{colors.light.on-primary}"
-    typography: "{typography.label-md}"
-    rounded: "{rounded.sm}"
-    padding: "{spacing.sm}"
-    height: 44px
-  button-primary-pressed:
+    textColor: "{colors.light.primary-foreground}"
+  button-primary-pressed-light:
     backgroundColor: "{colors.light.primary-pressed}"
-    textColor: "{colors.light.on-primary}"
-    typography: "{typography.label-md}"
-    rounded: "{rounded.sm}"
-    padding: "{spacing.sm}"
-    height: 44px
-  button-accent:
-    backgroundColor: "{colors.light.secondary}"
-    textColor: "{colors.light.on-secondary}"
-    typography: "{typography.label-md}"
-    rounded: "{rounded.sm}"
-    padding: "{spacing.sm}"
-    height: 44px
-  button-accent-hover:
+    textColor: "{colors.light.primary-foreground}"
+  button-secondary-hover-light:
     backgroundColor: "{colors.light.secondary-hover}"
-    textColor: "{colors.light.on-secondary}"
-    typography: "{typography.label-md}"
-    rounded: "{rounded.sm}"
-    padding: "{spacing.sm}"
-    height: 44px
-  button-accent-pressed:
-    backgroundColor: "{colors.light.secondary-pressed}"
-    textColor: "{colors.light.on-secondary}"
-    typography: "{typography.label-md}"
-    rounded: "{rounded.sm}"
-    padding: "{spacing.sm}"
-    height: 44px
-  button-tonal:
-    backgroundColor: "{colors.light.primary-surface-container}"
-    textColor: "{colors.light.on-primary-container}"
-    typography: "{typography.label-md}"
-    rounded: "{rounded.sm}"
-    padding: "{spacing.sm}"
-    height: 44px
-  button-outline:
-    backgroundColor: "{colors.light.surface}"
-    textColor: "{colors.light.on-surface}"
-    typography: "{typography.label-md}"
-    rounded: "{rounded.sm}"
-    padding: "{spacing.sm}"
-    height: 44px
-  button-ghost:
-    backgroundColor: "{colors.light.surface}"
-    textColor: "{colors.light.on-surface}"
-    typography: "{typography.label-md}"
-    rounded: "{rounded.sm}"
-    padding: "{spacing.sm}"
-    height: 44px
-  button-disabled:
-    backgroundColor: "{colors.light.disabled-surface}"
-    textColor: "{colors.light.disabled-text}"
-    typography: "{typography.label-md}"
-    rounded: "{rounded.sm}"
-    padding: "{spacing.sm}"
-    height: 44px
-  icon-button:
-    backgroundColor: "{colors.light.neutral-surface-container-lowest}"
-    textColor: "{colors.light.on-surface}"
-    typography: "{typography.label-md}"
-    rounded: "{rounded.sm}"
-    padding: "{spacing.xs}"
-    height: 44px
-  bento-neutral:
-    backgroundColor: "{colors.light.neutral-surface-container-lowest}"
-    textColor: "{colors.light.on-surface}"
-    typography: "{typography.body-md}"
-    rounded: "{rounded.lg}"
-    padding: "{spacing.lg}"
-  bento-primary:
-    backgroundColor: "{colors.light.primary-surface-container-lowest}"
-    textColor: "{colors.light.on-primary-container}"
-    typography: "{typography.body-md}"
-    rounded: "{rounded.lg}"
-    padding: "{spacing.lg}"
-  bento-secondary:
-    backgroundColor: "{colors.light.secondary-surface-container-lowest}"
-    textColor: "{colors.light.on-secondary-container}"
-    typography: "{typography.body-md}"
-    rounded: "{rounded.lg}"
-    padding: "{spacing.lg}"
-  project-card:
-    backgroundColor: "{colors.light.neutral-surface-container-lowest}"
-    textColor: "{colors.light.on-surface}"
-    typography: "{typography.body-md}"
-    rounded: "{rounded.lg}"
-    padding: "{spacing.lg}"
-  project-card-hover:
-    backgroundColor: "{colors.light.neutral-surface-container}"
-    textColor: "{colors.light.on-surface}"
-    typography: "{typography.body-md}"
-    rounded: "{rounded.lg}"
-    padding: "{spacing.lg}"
-  navigation-pill:
-    backgroundColor: "{colors.light.inverse-surface}"
-    textColor: "{colors.light.inverse-on-surface}"
+    textColor: "{colors.light.secondary-foreground}"
+  button-accent-hover-light:
+    backgroundColor: "{colors.light.accent-hover}"
+    textColor: "{colors.light.accent-foreground}"
+  button-accent-pressed-light:
+    backgroundColor: "{colors.light.accent-pressed}"
+    textColor: "{colors.light.accent-foreground}"
+  button-ghost-light:
+    backgroundColor: "{colors.light.background}"
+    textColor: "{colors.light.foreground}"
     typography: "{typography.label-md}"
     rounded: "{rounded.full}"
-    padding: "{spacing.sm}"
-  navigation-active:
+    padding: "{spacing.scale.lg}"
+    height: 44px
+  button-icon-light:
+    backgroundColor: "{colors.light.card}"
+    textColor: "{colors.light.card-foreground}"
+    rounded: "{rounded.full}"
+    padding: "{spacing.scale.sm}"
+    height: 44px
+    width: 44px
+    size: 20px
+  link-light:
+    backgroundColor: "{colors.light.background}"
+    textColor: "{colors.light.link}"
+    typography: "{typography.body-md}"
+  navigation-light:
+    backgroundColor: "{colors.light.popover}"
+    textColor: "{colors.light.popover-foreground}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.full}"
+    padding: "{spacing.scale.sm}"
+    height: 64px
+  nav-active-light:
     backgroundColor: "{colors.light.secondary}"
-    textColor: "{colors.light.on-secondary}"
+    textColor: "{colors.light.secondary-foreground}"
     typography: "{typography.label-md}"
     rounded: "{rounded.full}"
-    padding: "{spacing.xs}"
-  filter-chip:
-    backgroundColor: "{colors.light.neutral-surface-container-lowest}"
-    textColor: "{colors.light.on-surface}"
-    typography: "{typography.label-md}"
-    rounded: "{rounded.full}"
-    padding: "{spacing.xs}"
-  filter-chip-selected:
-    backgroundColor: "{colors.light.primary}"
-    textColor: "{colors.light.on-primary}"
-    typography: "{typography.label-md}"
-    rounded: "{rounded.full}"
-    padding: "{spacing.xs}"
-  technical-tag:
-    backgroundColor: "{colors.light.neutral-surface-container}"
-    textColor: "{colors.light.on-surface}"
-    typography: "{typography.technical}"
-    rounded: "{rounded.xs}"
-    padding: "{spacing.xxs}"
-  input-default:
-    backgroundColor: "{colors.light.neutral-surface-container-lowest}"
-    textColor: "{colors.light.on-surface}"
+    padding: "{spacing.scale.md}"
+  card-light:
+    backgroundColor: "{colors.light.card}"
+    textColor: "{colors.light.card-foreground}"
     typography: "{typography.body-md}"
-    rounded: "{rounded.sm}"
-    padding: "{spacing.sm}"
-    height: 44px
-  input-error:
-    backgroundColor: "{colors.light.error-container}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.scale.xl}"
+  card-muted-light:
+    backgroundColor: "{colors.light.muted}"
+    textColor: "{colors.light.muted-foreground}"
+    typography: "{typography.body-sm}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.scale.xl}"
+  featured-project-light:
+    backgroundColor: "{colors.light.card}"
+    textColor: "{colors.light.card-foreground}"
+    typography: "{typography.headline-md}"
+    rounded: "{rounded.xl}"
+    padding: "{spacing.scale.2xl}"
+  article-card-light:
+    backgroundColor: "{colors.light.card}"
+    textColor: "{colors.light.card-foreground}"
+    typography: "{typography.headline-sm}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.scale.xl}"
+  input-light:
+    backgroundColor: "{colors.light.card}"
+    textColor: "{colors.light.card-foreground}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.scale.md}"
+    height: 48px
+  input-error-light:
+    backgroundColor: "{colors.light.error-surface}"
     textColor: "{colors.light.error}"
     typography: "{typography.body-md}"
-    rounded: "{rounded.sm}"
-    padding: "{spacing.sm}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.scale.md}"
+    height: 48px
+  input-disabled-light:
+    backgroundColor: "{colors.light.disabled}"
+    textColor: "{colors.light.disabled-foreground}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.scale.md}"
+    height: 48px
+  textarea-light:
+    backgroundColor: "{colors.light.card}"
+    textColor: "{colors.light.card-foreground}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.scale.md}"
+    height: 144px
+  checkbox-light:
+    backgroundColor: "{colors.light.card}"
+    textColor: "{colors.light.card-foreground}"
+    rounded: "{rounded.xs}"
+    height: 20px
+    width: 20px
+  checkbox-checked-light:
+    backgroundColor: "{colors.light.primary}"
+    textColor: "{colors.light.primary-foreground}"
+    rounded: "{rounded.xs}"
+    height: 20px
+    width: 20px
+  radio-light:
+    backgroundColor: "{colors.light.card}"
+    textColor: "{colors.light.card-foreground}"
+    rounded: "{rounded.full}"
+    height: 20px
+    width: 20px
+  radio-checked-light:
+    backgroundColor: "{colors.light.primary}"
+    textColor: "{colors.light.primary-foreground}"
+    rounded: "{rounded.full}"
+    height: 20px
+    width: 20px
+  tab-light:
+    backgroundColor: "{colors.light.background}"
+    textColor: "{colors.light.foreground}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.scale.md}"
     height: 44px
-  textarea:
-    backgroundColor: "{colors.light.neutral-surface-container-lowest}"
-    textColor: "{colors.light.on-surface}"
+  tab-active-light:
+    backgroundColor: "{colors.light.secondary}"
+    textColor: "{colors.light.secondary-foreground}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.scale.md}"
+    height: 44px
+  chip-light:
+    backgroundColor: "{colors.light.muted}"
+    textColor: "{colors.light.muted-foreground}"
+    typography: "{typography.label-sm}"
+    rounded: "{rounded.full}"
+    padding: "{spacing.scale.sm}"
+  chip-selected-light:
+    backgroundColor: "{colors.light.primary}"
+    textColor: "{colors.light.primary-foreground}"
+    typography: "{typography.label-sm}"
+    rounded: "{rounded.full}"
+    padding: "{spacing.scale.sm}"
+  modal-light:
+    backgroundColor: "{colors.light.popover}"
+    textColor: "{colors.light.popover-foreground}"
     typography: "{typography.body-md}"
+    rounded: "{rounded.xl}"
+    padding: "{spacing.scale.xl}"
+  tooltip-light:
+    backgroundColor: "{colors.light.foreground}"
+    textColor: "{colors.light.background}"
+    typography: "{typography.caption}"
     rounded: "{rounded.sm}"
-    padding: "{spacing.sm}"
-  dialog:
-    backgroundColor: "{colors.light.neutral-surface-container}"
-    textColor: "{colors.light.on-surface}"
-    typography: "{typography.body-md}"
-    rounded: "{rounded.lg}"
-    padding: "{spacing.lg}"
-  popover:
-    backgroundColor: "{colors.light.neutral-surface-container}"
-    textColor: "{colors.light.on-surface}"
+    padding: "{spacing.scale.sm}"
+  toast-light:
+    backgroundColor: "{colors.light.popover}"
+    textColor: "{colors.light.popover-foreground}"
     typography: "{typography.body-sm}"
     rounded: "{rounded.md}"
-    padding: "{spacing.sm}"
-  tooltip:
-    backgroundColor: "{colors.light.inverse-surface}"
-    textColor: "{colors.light.inverse-on-surface}"
-    typography: "{typography.label-sm}"
+    padding: "{spacing.scale.lg}"
+  code-block-light:
+    backgroundColor: "{colors.light.muted}"
+    textColor: "{colors.light.foreground}"
+    typography: "{typography.code}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.scale.lg}"
+  metadata-light:
+    backgroundColor: "{colors.light.background}"
+    textColor: "{colors.light.muted-foreground}"
+    typography: "{typography.mono}"
+  skeleton-light:
+    backgroundColor: "{colors.light.muted}"
     rounded: "{rounded.sm}"
-    padding: "{spacing.xs}"
-  contact-panel:
-    backgroundColor: "{colors.light.inverse-surface}"
-    textColor: "{colors.light.inverse-on-surface}"
-    typography: "{typography.body-lg}"
-    rounded: "{rounded.xl}"
-    padding: "{spacing.xl}"
-  status-success:
-    backgroundColor: "{colors.light.success-container}"
+  footer-light:
+    backgroundColor: "{colors.light.background}"
+    textColor: "{colors.light.foreground}"
+    typography: "{typography.body-sm}"
+    padding: "{spacing.scale.xl}"
+  status-success-light:
+    backgroundColor: "{colors.light.success-surface}"
     textColor: "{colors.light.success}"
     typography: "{typography.label-sm}"
     rounded: "{rounded.full}"
-    padding: "{spacing.xs}"
-  status-warning:
-    backgroundColor: "{colors.light.warning-container}"
+    padding: "{spacing.scale.sm}"
+  status-warning-light:
+    backgroundColor: "{colors.light.warning-surface}"
     textColor: "{colors.light.warning}"
     typography: "{typography.label-sm}"
     rounded: "{rounded.full}"
-    padding: "{spacing.xs}"
-  status-error:
-    backgroundColor: "{colors.light.error-container}"
-    textColor: "{colors.light.error}"
-    typography: "{typography.label-sm}"
-    rounded: "{rounded.md}"
-    padding: "{spacing.xs}"
-  status-info:
-    backgroundColor: "{colors.light.info-container}"
+    padding: "{spacing.scale.sm}"
+  status-info-light:
+    backgroundColor: "{colors.light.info-surface}"
     textColor: "{colors.light.info}"
     typography: "{typography.label-sm}"
-    rounded: "{rounded.md}"
-    padding: "{spacing.xs}"
-  code-block:
-    backgroundColor: "{colors.light.neutral-surface-container}"
-    textColor: "{colors.light.on-surface}"
-    typography: "{typography.code}"
-    rounded: "{rounded.xs}"
-    padding: "{spacing.md}"
-  skeleton:
-    backgroundColor: "{colors.light.neutral-surface-container}"
-    textColor: "{colors.light.on-surface}"
+    rounded: "{rounded.full}"
+    padding: "{spacing.scale.sm}"
+  status-error-light:
+    backgroundColor: "{colors.light.error-surface}"
+    textColor: "{colors.light.error}"
+    typography: "{typography.label-sm}"
+    rounded: "{rounded.full}"
+    padding: "{spacing.scale.sm}"
+  section-light:
+    backgroundColor: "{colors.light.background}"
+    textColor: "{colors.light.foreground}"
     typography: "{typography.body-md}"
-    rounded: "{rounded.md}"
-    padding: "{spacing.md}"
+  selection-light:
+    backgroundColor: "{colors.light.selection}"
+    textColor: "{colors.light.selection-foreground}"
   button-primary-dark:
     backgroundColor: "{colors.dark.primary}"
-    textColor: "{colors.dark.on-primary}"
+    textColor: "{colors.dark.primary-foreground}"
     typography: "{typography.label-md}"
-    rounded: "{rounded.sm}"
-    padding: "{spacing.sm}"
+    rounded: "{rounded.full}"
+    padding: "{spacing.scale.lg}"
+    height: 44px
+  button-secondary-dark:
+    backgroundColor: "{colors.dark.secondary}"
+    textColor: "{colors.dark.secondary-foreground}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.full}"
+    padding: "{spacing.scale.lg}"
+    height: 44px
+  button-accent-dark:
+    backgroundColor: "{colors.dark.accent}"
+    textColor: "{colors.dark.accent-foreground}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.full}"
+    padding: "{spacing.scale.lg}"
+    height: 44px
+  button-destructive-dark:
+    backgroundColor: "{colors.dark.destructive}"
+    textColor: "{colors.dark.destructive-foreground}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.full}"
+    padding: "{spacing.scale.lg}"
+    height: 44px
+  button-disabled-dark:
+    backgroundColor: "{colors.dark.disabled}"
+    textColor: "{colors.dark.disabled-foreground}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.full}"
+    padding: "{spacing.scale.lg}"
     height: 44px
   button-primary-hover-dark:
     backgroundColor: "{colors.dark.primary-hover}"
-    textColor: "{colors.dark.on-primary}"
-    typography: "{typography.label-md}"
-    rounded: "{rounded.sm}"
-    padding: "{spacing.sm}"
-    height: 44px
+    textColor: "{colors.dark.primary-foreground}"
   button-primary-pressed-dark:
     backgroundColor: "{colors.dark.primary-pressed}"
-    textColor: "{colors.dark.on-primary}"
-    typography: "{typography.label-md}"
-    rounded: "{rounded.sm}"
-    padding: "{spacing.sm}"
-    height: 44px
-  button-accent-dark:
-    backgroundColor: "{colors.dark.secondary}"
-    textColor: "{colors.dark.on-secondary}"
-    typography: "{typography.label-md}"
-    rounded: "{rounded.sm}"
-    padding: "{spacing.sm}"
-    height: 44px
-  button-accent-hover-dark:
+    textColor: "{colors.dark.primary-foreground}"
+  button-secondary-hover-dark:
     backgroundColor: "{colors.dark.secondary-hover}"
-    textColor: "{colors.dark.on-secondary}"
-    typography: "{typography.label-md}"
-    rounded: "{rounded.sm}"
-    padding: "{spacing.sm}"
-    height: 44px
+    textColor: "{colors.dark.secondary-foreground}"
+  button-accent-hover-dark:
+    backgroundColor: "{colors.dark.accent-hover}"
+    textColor: "{colors.dark.accent-foreground}"
   button-accent-pressed-dark:
-    backgroundColor: "{colors.dark.secondary-pressed}"
-    textColor: "{colors.dark.on-secondary}"
-    typography: "{typography.label-md}"
-    rounded: "{rounded.sm}"
-    padding: "{spacing.sm}"
-    height: 44px
-  button-tonal-dark:
-    backgroundColor: "{colors.dark.primary-surface-container}"
-    textColor: "{colors.dark.on-primary-container}"
-    typography: "{typography.label-md}"
-    rounded: "{rounded.sm}"
-    padding: "{spacing.sm}"
-    height: 44px
-  button-outline-dark:
-    backgroundColor: "{colors.dark.surface}"
-    textColor: "{colors.dark.on-surface}"
-    typography: "{typography.label-md}"
-    rounded: "{rounded.sm}"
-    padding: "{spacing.sm}"
-    height: 44px
+    backgroundColor: "{colors.dark.accent-pressed}"
+    textColor: "{colors.dark.accent-foreground}"
   button-ghost-dark:
-    backgroundColor: "{colors.dark.surface}"
-    textColor: "{colors.dark.on-surface}"
-    typography: "{typography.label-md}"
-    rounded: "{rounded.sm}"
-    padding: "{spacing.sm}"
-    height: 44px
-  button-disabled-dark:
-    backgroundColor: "{colors.dark.disabled-surface}"
-    textColor: "{colors.dark.disabled-text}"
-    typography: "{typography.label-md}"
-    rounded: "{rounded.sm}"
-    padding: "{spacing.sm}"
-    height: 44px
-  icon-button-dark:
-    backgroundColor: "{colors.dark.neutral-surface-container-lowest}"
-    textColor: "{colors.dark.on-surface}"
-    typography: "{typography.label-md}"
-    rounded: "{rounded.sm}"
-    padding: "{spacing.xs}"
-    height: 44px
-  bento-neutral-dark:
-    backgroundColor: "{colors.dark.neutral-surface-container-lowest}"
-    textColor: "{colors.dark.on-surface}"
-    typography: "{typography.body-md}"
-    rounded: "{rounded.lg}"
-    padding: "{spacing.lg}"
-  bento-primary-dark:
-    backgroundColor: "{colors.dark.primary-surface-container-lowest}"
-    textColor: "{colors.dark.on-primary-container}"
-    typography: "{typography.body-md}"
-    rounded: "{rounded.lg}"
-    padding: "{spacing.lg}"
-  bento-secondary-dark:
-    backgroundColor: "{colors.dark.secondary-surface-container-lowest}"
-    textColor: "{colors.dark.on-secondary-container}"
-    typography: "{typography.body-md}"
-    rounded: "{rounded.lg}"
-    padding: "{spacing.lg}"
-  project-card-dark:
-    backgroundColor: "{colors.dark.neutral-surface-container-lowest}"
-    textColor: "{colors.dark.on-surface}"
-    typography: "{typography.body-md}"
-    rounded: "{rounded.lg}"
-    padding: "{spacing.lg}"
-  project-card-hover-dark:
-    backgroundColor: "{colors.dark.neutral-surface-container}"
-    textColor: "{colors.dark.on-surface}"
-    typography: "{typography.body-md}"
-    rounded: "{rounded.lg}"
-    padding: "{spacing.lg}"
-  navigation-pill-dark:
-    backgroundColor: "{colors.dark.inverse-surface}"
-    textColor: "{colors.dark.inverse-on-surface}"
+    backgroundColor: "{colors.dark.background}"
+    textColor: "{colors.dark.foreground}"
     typography: "{typography.label-md}"
     rounded: "{rounded.full}"
-    padding: "{spacing.sm}"
-  navigation-active-dark:
+    padding: "{spacing.scale.lg}"
+    height: 44px
+  button-icon-dark:
+    backgroundColor: "{colors.dark.card}"
+    textColor: "{colors.dark.card-foreground}"
+    rounded: "{rounded.full}"
+    padding: "{spacing.scale.sm}"
+    height: 44px
+    width: 44px
+    size: 20px
+  link-dark:
+    backgroundColor: "{colors.dark.background}"
+    textColor: "{colors.dark.link}"
+    typography: "{typography.body-md}"
+  navigation-dark:
+    backgroundColor: "{colors.dark.popover}"
+    textColor: "{colors.dark.popover-foreground}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.full}"
+    padding: "{spacing.scale.sm}"
+    height: 64px
+  nav-active-dark:
     backgroundColor: "{colors.dark.secondary}"
-    textColor: "{colors.dark.on-secondary}"
+    textColor: "{colors.dark.secondary-foreground}"
     typography: "{typography.label-md}"
     rounded: "{rounded.full}"
-    padding: "{spacing.xs}"
-  filter-chip-dark:
-    backgroundColor: "{colors.dark.neutral-surface-container-lowest}"
-    textColor: "{colors.dark.on-surface}"
-    typography: "{typography.label-md}"
-    rounded: "{rounded.full}"
-    padding: "{spacing.xs}"
-  filter-chip-selected-dark:
-    backgroundColor: "{colors.dark.primary}"
-    textColor: "{colors.dark.on-primary}"
-    typography: "{typography.label-md}"
-    rounded: "{rounded.full}"
-    padding: "{spacing.xs}"
-  technical-tag-dark:
-    backgroundColor: "{colors.dark.neutral-surface-container}"
-    textColor: "{colors.dark.on-surface}"
-    typography: "{typography.technical}"
-    rounded: "{rounded.xs}"
-    padding: "{spacing.xxs}"
-  input-default-dark:
-    backgroundColor: "{colors.dark.neutral-surface-container-lowest}"
-    textColor: "{colors.dark.on-surface}"
+    padding: "{spacing.scale.md}"
+  card-dark:
+    backgroundColor: "{colors.dark.card}"
+    textColor: "{colors.dark.card-foreground}"
     typography: "{typography.body-md}"
-    rounded: "{rounded.sm}"
-    padding: "{spacing.sm}"
-    height: 44px
+    rounded: "{rounded.lg}"
+    padding: "{spacing.scale.xl}"
+  card-muted-dark:
+    backgroundColor: "{colors.dark.muted}"
+    textColor: "{colors.dark.muted-foreground}"
+    typography: "{typography.body-sm}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.scale.xl}"
+  featured-project-dark:
+    backgroundColor: "{colors.dark.card}"
+    textColor: "{colors.dark.card-foreground}"
+    typography: "{typography.headline-md}"
+    rounded: "{rounded.xl}"
+    padding: "{spacing.scale.2xl}"
+  article-card-dark:
+    backgroundColor: "{colors.dark.card}"
+    textColor: "{colors.dark.card-foreground}"
+    typography: "{typography.headline-sm}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.scale.xl}"
+  input-dark:
+    backgroundColor: "{colors.dark.card}"
+    textColor: "{colors.dark.card-foreground}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.scale.md}"
+    height: 48px
   input-error-dark:
-    backgroundColor: "{colors.dark.error-container}"
+    backgroundColor: "{colors.dark.error-surface}"
     textColor: "{colors.dark.error}"
     typography: "{typography.body-md}"
-    rounded: "{rounded.sm}"
-    padding: "{spacing.sm}"
-    height: 44px
+    rounded: "{rounded.md}"
+    padding: "{spacing.scale.md}"
+    height: 48px
+  input-disabled-dark:
+    backgroundColor: "{colors.dark.disabled}"
+    textColor: "{colors.dark.disabled-foreground}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.scale.md}"
+    height: 48px
   textarea-dark:
-    backgroundColor: "{colors.dark.neutral-surface-container-lowest}"
-    textColor: "{colors.dark.on-surface}"
+    backgroundColor: "{colors.dark.card}"
+    textColor: "{colors.dark.card-foreground}"
     typography: "{typography.body-md}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.scale.md}"
+    height: 144px
+  checkbox-dark:
+    backgroundColor: "{colors.dark.card}"
+    textColor: "{colors.dark.card-foreground}"
+    rounded: "{rounded.xs}"
+    height: 20px
+    width: 20px
+  checkbox-checked-dark:
+    backgroundColor: "{colors.dark.primary}"
+    textColor: "{colors.dark.primary-foreground}"
+    rounded: "{rounded.xs}"
+    height: 20px
+    width: 20px
+  radio-dark:
+    backgroundColor: "{colors.dark.card}"
+    textColor: "{colors.dark.card-foreground}"
+    rounded: "{rounded.full}"
+    height: 20px
+    width: 20px
+  radio-checked-dark:
+    backgroundColor: "{colors.dark.primary}"
+    textColor: "{colors.dark.primary-foreground}"
+    rounded: "{rounded.full}"
+    height: 20px
+    width: 20px
+  tab-dark:
+    backgroundColor: "{colors.dark.background}"
+    textColor: "{colors.dark.foreground}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.scale.md}"
+    height: 44px
+  tab-active-dark:
+    backgroundColor: "{colors.dark.secondary}"
+    textColor: "{colors.dark.secondary-foreground}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.md}"
+    padding: "{spacing.scale.md}"
+    height: 44px
+  chip-dark:
+    backgroundColor: "{colors.dark.muted}"
+    textColor: "{colors.dark.muted-foreground}"
+    typography: "{typography.label-sm}"
+    rounded: "{rounded.full}"
+    padding: "{spacing.scale.sm}"
+  chip-selected-dark:
+    backgroundColor: "{colors.dark.primary}"
+    textColor: "{colors.dark.primary-foreground}"
+    typography: "{typography.label-sm}"
+    rounded: "{rounded.full}"
+    padding: "{spacing.scale.sm}"
+  modal-dark:
+    backgroundColor: "{colors.dark.popover}"
+    textColor: "{colors.dark.popover-foreground}"
+    typography: "{typography.body-md}"
+    rounded: "{rounded.xl}"
+    padding: "{spacing.scale.xl}"
+  tooltip-dark:
+    backgroundColor: "{colors.dark.foreground}"
+    textColor: "{colors.dark.background}"
+    typography: "{typography.caption}"
     rounded: "{rounded.sm}"
-    padding: "{spacing.sm}"
-  dialog-dark:
-    backgroundColor: "{colors.dark.neutral-surface-container}"
-    textColor: "{colors.dark.on-surface}"
-    typography: "{typography.body-md}"
-    rounded: "{rounded.lg}"
-    padding: "{spacing.lg}"
-  popover-dark:
-    backgroundColor: "{colors.dark.neutral-surface-container}"
-    textColor: "{colors.dark.on-surface}"
+    padding: "{spacing.scale.sm}"
+  toast-dark:
+    backgroundColor: "{colors.dark.popover}"
+    textColor: "{colors.dark.popover-foreground}"
     typography: "{typography.body-sm}"
     rounded: "{rounded.md}"
-    padding: "{spacing.sm}"
-  tooltip-dark:
-    backgroundColor: "{colors.dark.inverse-surface}"
-    textColor: "{colors.dark.inverse-on-surface}"
-    typography: "{typography.label-sm}"
+    padding: "{spacing.scale.lg}"
+  code-block-dark:
+    backgroundColor: "{colors.dark.muted}"
+    textColor: "{colors.dark.foreground}"
+    typography: "{typography.code}"
+    rounded: "{rounded.lg}"
+    padding: "{spacing.scale.lg}"
+  metadata-dark:
+    backgroundColor: "{colors.dark.background}"
+    textColor: "{colors.dark.muted-foreground}"
+    typography: "{typography.mono}"
+  skeleton-dark:
+    backgroundColor: "{colors.dark.muted}"
     rounded: "{rounded.sm}"
-    padding: "{spacing.xs}"
-  contact-panel-dark:
-    backgroundColor: "{colors.dark.inverse-surface}"
-    textColor: "{colors.dark.inverse-on-surface}"
-    typography: "{typography.body-lg}"
-    rounded: "{rounded.xl}"
-    padding: "{spacing.xl}"
+  footer-dark:
+    backgroundColor: "{colors.dark.background}"
+    textColor: "{colors.dark.foreground}"
+    typography: "{typography.body-sm}"
+    padding: "{spacing.scale.xl}"
   status-success-dark:
-    backgroundColor: "{colors.dark.success-container}"
+    backgroundColor: "{colors.dark.success-surface}"
     textColor: "{colors.dark.success}"
     typography: "{typography.label-sm}"
     rounded: "{rounded.full}"
-    padding: "{spacing.xs}"
+    padding: "{spacing.scale.sm}"
   status-warning-dark:
-    backgroundColor: "{colors.dark.warning-container}"
+    backgroundColor: "{colors.dark.warning-surface}"
     textColor: "{colors.dark.warning}"
     typography: "{typography.label-sm}"
     rounded: "{rounded.full}"
-    padding: "{spacing.xs}"
-  status-error-dark:
-    backgroundColor: "{colors.dark.error-container}"
-    textColor: "{colors.dark.error}"
-    typography: "{typography.label-sm}"
-    rounded: "{rounded.md}"
-    padding: "{spacing.xs}"
+    padding: "{spacing.scale.sm}"
   status-info-dark:
-    backgroundColor: "{colors.dark.info-container}"
+    backgroundColor: "{colors.dark.info-surface}"
     textColor: "{colors.dark.info}"
     typography: "{typography.label-sm}"
-    rounded: "{rounded.md}"
-    padding: "{spacing.xs}"
-  code-block-dark:
-    backgroundColor: "{colors.dark.neutral-surface-container}"
-    textColor: "{colors.dark.on-surface}"
-    typography: "{typography.code}"
-    rounded: "{rounded.xs}"
-    padding: "{spacing.md}"
-  skeleton-dark:
-    backgroundColor: "{colors.dark.neutral-surface-container}"
-    textColor: "{colors.dark.on-surface}"
+    rounded: "{rounded.full}"
+    padding: "{spacing.scale.sm}"
+  status-error-dark:
+    backgroundColor: "{colors.dark.error-surface}"
+    textColor: "{colors.dark.error}"
+    typography: "{typography.label-sm}"
+    rounded: "{rounded.full}"
+    padding: "{spacing.scale.sm}"
+  section-dark:
+    backgroundColor: "{colors.dark.background}"
+    textColor: "{colors.dark.foreground}"
     typography: "{typography.body-md}"
+  selection-dark:
+    backgroundColor: "{colors.dark.selection}"
+    textColor: "{colors.dark.selection-foreground}"
+  hero-cinematic:
+    backgroundColor: "{colors.cinematic.background}"
+    textColor: "{colors.cinematic.foreground}"
+    typography: "{typography.display-xl}"
+    rounded: "{rounded.none}"
+    padding: "{spacing.scale.2xl}"
+  showcase-cinematic:
+    backgroundColor: "{colors.cinematic.surface}"
+    textColor: "{colors.cinematic.surface-foreground}"
+    typography: "{typography.headline-lg}"
+    rounded: "{rounded.xl}"
+    padding: "{spacing.scale.2xl}"
+  button-cinematic:
+    backgroundColor: "{colors.cinematic.accent}"
+    textColor: "{colors.cinematic.accent-foreground}"
+    typography: "{typography.label-md}"
+    rounded: "{rounded.full}"
+    padding: "{spacing.scale.lg}"
+    height: 44px
+  cinematic-caption:
+    backgroundColor: "{colors.cinematic.background}"
+    textColor: "{colors.cinematic.muted-foreground}"
+    typography: "{typography.caption}"
+  brand-mark:
+    backgroundColor: "{colors.primary}"
+    textColor: "{colors.on-primary}"
     rounded: "{rounded.md}"
-    padding: "{spacing.md}"
+    height: 40px
+    width: 40px
+  brand-highlight:
+    backgroundColor: "{colors.secondary}"
+    textColor: "{colors.on-secondary}"
+    typography: "{typography.label-sm}"
+    rounded: "{rounded.full}"
+    padding: "{spacing.scale.sm}"
+  brand-canvas:
+    backgroundColor: "{colors.neutral}"
+    textColor: "{colors.ink}"
+    typography: "{typography.body-md}"
+  separator-light:
+    backgroundColor: "{colors.light.border}"
+    height: 1px
+  focus-indicator-light:
+    backgroundColor: "{colors.light.ring}"
+    size: 2px
+  control-outline-light:
+    backgroundColor: "{colors.light.input}"
+    size: 1px
+  dialog-backdrop-light:
+    backgroundColor: "{colors.light.overlay}"
+  separator-dark:
+    backgroundColor: "{colors.dark.border}"
+    height: 1px
+  focus-indicator-dark:
+    backgroundColor: "{colors.dark.ring}"
+    size: 2px
+  control-outline-dark:
+    backgroundColor: "{colors.dark.input}"
+    size: 1px
+  dialog-backdrop-dark:
+    backgroundColor: "{colors.dark.overlay}"
+  separator-cinematic:
+    backgroundColor: "{colors.cinematic.border}"
+    height: 1px
+  focus-indicator-cinematic:
+    backgroundColor: "{colors.cinematic.ring}"
+    size: 2px
 ---
 
-# Anas Zulkifli — Personal Portfolio Design System
+# Anas Zulkifli — Personal portfolio design system
 
 ## Overview
 
-A modern premium, architectural and engineering-oriented personal portfolio. Its purpose is to attract recruiters, engineering teams, collaborators and potential clients while communicating a credible multidisciplinary software engineering identity. The experience should be confident, intentional, warm and technically precise, not a generic developer dashboard or a decorative agency template.
+**Design concept: engineering meets creative expression.** Create a premium expressive personal brand platform that feels like a deliberate intersection of an independent software engineer's portfolio, an art-directed product studio, and a personal editorial publication. It is not a résumé template, a generic dashboard, or an animation demonstration.
 
-The visual signature is a balanced identity Bento hero, floating pill navigation, petrol-blue tonal surfaces, restrained amber accents, Space Grotesk headlines and authentic project evidence. Combine modular compositions with editorial storytelling and structured engineering case studies. Let content determine the layout, not the other way around.
+The personality is multidimensional: confident without arrogance, forward-thinking without gimmicks, precise without sterility, and approachable without sacrificing credibility. The site should communicate what Anas builds, how he thinks, what he has accomplished, and what he is exploring. The central experience is a comprehensive personal brand, encompassing professional engineering, creative expression, entrepreneurship, independent products, and personal identity.
 
-This file is the normative design source of truth. The YAML above contains exact token values; the following guidance establishes semantic use, contextual exceptions and implementation rules. The format follows the [Google Labs DESIGN.md specification](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md) (alpha). The document is intentionally self-contained. All example copy is illustrative; replace it with accurate portfolio content. Do not invent qualifications, employment dates, project outcomes, availability, architecture or clients.
+Recruiters and potential clients are the first-priority audiences: quickly establish identity, value, relevant experience, selected work, and contact options. Developers can explore architecture, decisions, implementation, articles and open-source work; product visitors can discover ventures and demonstrations; other visitors can explore the personal story and interests. Do not require any audience to endure an elaborate introduction before accessing essential information.
 
-### Design priorities
+**Design pillars**
 
-1. Communicate professional identity and the value of the work within the first screen.
-2. Make experience, technical skills, résumé and projects effortless to find.
-3. Provide progressive disclosure: concise summaries for recruiters, meaningful detail for technical reviewers.
-4. Maintain a flat, coherent, layered visual language in both light and dark appearances.
-5. Deliver accessible, responsive, fast experiences without unnecessary decoration.
+- **Craftsmanship:** a precise typographic hierarchy, intentional compositions and consistent components. Every interaction feels finished.
+- **Contextual expression:** use striking art direction and immersive motion at deliberate moments, and quieter reading-oriented compositions for detailed information.
+- **Authenticity:** real portfolio content, authentic photography with permission, accurate project imagery, and substantiated professional claims. Never fabricate achievements or testimonials.
+- **Progressive quality:** accessible, usable content and fast navigation are the baseline; advanced visuals enhance but never gate the experience.
+- **Coherence:** a recognizable Petrol Blue and Amber visual signature across themes, media and pages. Use shared tokens, not one-off styles.
+
+### Information architecture
+
+The portfolio is a hybrid personal ecosystem: a rich home page plus purposeful dedicated routes. Exact URLs below are proposed conventions, not assertions about existing code.
+
+| Destination | Purpose | Presentation |
+|---|---|---|
+| Home | Identity, selected work, capabilities, career highlights, ventures and contact | Immersive hero, expressive showcases, editorial narrative and modular summaries |
+| About | Personal journey, philosophy, interests and relevant personal identity | Authentic portrait photography, readable narrative and alternating media/text |
+| Experience | Work history, education, certifications, achievements and résumé | Structured timeline and focused professional information |
+| Projects | Explore and filter work | Art-directed featured works and organized catalogue |
+| Project detail | Understand one project in depth | Cinematic opening, then readable case-study narrative and technical evidence |
+| Products | Discover independent products and ventures | Product-centric media, concise value propositions and truthful availability |
+| Insights | Find technical articles, categories and search results | Editorial list or grid, with clear filtering and navigation |
+| Article detail | Read an article | Calm single-column article with optional contextual table of contents |
+| Contact | Reach Anas for opportunities and collaboration | Direct, approachable, minimal-friction contact form and verified links |
+
+Open-source contributions and currently building content may appear within Projects, Products, Insights, or the home page when appropriate. Avoid unnecessary separate pages or duplicated navigation destinations. The mobile navigation, content order and accessibility must offer equivalent access to all essential content.
+
+### Art direction and imagery
+
+Use authentic editorial portraits; avoid stock substitutes that appear to portray Anas. Complement photography with original abstract 3D sculptures, geometric art, custom brand motifs, animated visuals, realistic device mockups and real application screenshots. Use technical illustrations (architecture diagrams, grids and code-related visuals) when they explain the work. Do not copy another portfolio's visual identity or invent product interfaces as evidence of completed work. Label illustrative concepts and in-progress work accordingly. Preserve project-native branding inside media, while the outer portfolio shell uses this system. Do not recolor screenshots to force palette consistency.
+
+Maintain optional image crops of 16:10 or 3:2 for product preview media, 4:5 for portrait-oriented imagery and 16:9 for wide video. Fit important content without clipping. Product UI screenshots should usually be contained or presented in a clean frame rather than aggressively cropped. Supply alt text for meaningful images, captions where context is needed, and hidden semantics for decorative art. Move essential information out of background images and canvas.
 
 ## Colors
 
-### Brand palette and theme behavior
+### Palette and semantic roles
 
-| Role | Color | Use |
-| --- | --- | --- |
-| Petrol Blue | `#153F4A` | Core identity, primary action in light mode, signature inverse panels |
-| Amber | `#E5AA45` | Select highlights, priority conversion actions, active navigation |
-| Muted petrol | `#829DA3` | Decorative accents and nonessential graphics; not default small text |
-| Pale petrol | `#E9F0F1` | Brand reference surface, illustrations and imagery backdrops |
-| Off-white | `#F7FAFA` | Default light page background |
+The invariant primary brand color is **Petrol Blue #134E5E**: composed, architectural, technically sophisticated. The secondary signature is **Amber #F5A623**: warm, expressive and energetic. **Warm White #F5F5F0** and **Deep Slate #202A30** supply the neutral reference pair. The design uses both colors intentionally; neither should dominate every surface.
 
-The top-level colors represent the approved brand palette; `colors.light` and `colors.dark` define runtime roles. Resolve runtime component colors from the active mode, not raw top-level swatches. Default to the system color scheme, allow explicit Light/Dark/System choices, persist the manual preference, and follow system changes when System is selected. Set the theme before first paint to avoid flashes; synchronize browser `color-scheme`. In dark mode use the lighter petrol action token for ordinary primary controls, preserving deep petrol on intentional inverse brand panels. Never merely invert the light palette.
+- Use Petrol for identity, primary actions in light mode, art-directed brand sections, tonal shapes and navigation emphasis. Use its lighter tonal counterpart for interactive primary roles in dark mode.
+- Use Amber for selective emphasis, active visual motifs and high-priority accent moments. Do not turn every heading, link or control Amber. On Amber surfaces use the dark foreground defined in the tokens, never white text by default.
+- Main content reads against tokenized neutral surfaces. A section can be expressive without using saturated background colors.
+- Status colors have discrete success, warning, information and error foreground/surface pairs. Information must not depend on color alone; always provide text, icons or other redundant signals. Availability uses a success label only when confirmed.
+- In light mode, decorative borders are subtle; input/control boundaries use the stronger input color when the boundary conveys an actionable affordance.
+- Use the ring color for keyboard focus. Where focus overlaps brand-colored fills, add a contrasting offset or dual ring. Verify the rendered state, not just a color value in isolation.
+- Inline links have a persistent underline or another non-color affordance; retain clear visited/focus behavior.
 
-### Contextual tonal hierarchy
+### Theme model
 
-Use exactly four contextual surface levels. Neutral is the default family; primary (petrol blue) is for brand identity, technical features and selected project emphasis; secondary (amber) is for intentional highlights, selected achievements and conversion-oriented areas. Do not assign colors arbitrarily to cards or alternate families mechanically. Status colors are independent semantic roles, not decorative surface families.
+The global setting supports Light, Dark and System. Initialize from the stored selection (otherwise System), avoid a flash of the wrong theme and follow live OS updates in System mode. Expose labeled, accessible theme controls with the chosen state visible. Themes must share the same content, geometry and semantic hierarchy.
 
-| Level | Token suffix | Purpose |
-| --- | --- | --- |
-| 0 | `background` | Page or intentionally themed section root |
-| 1 | `surface-container-lowest` | Direct child of level 0: Bento card, content group |
-| 2 | `surface-container` | Nested group, embedded preview, inner component |
-| 3 | `surface-container-highest` | Nested control or final tonal emphasis |
+Global neutrals, controls, links, feedback and focus resolve from the `colors.light` or `colors.dark` group. Global brand reference colors remain stable. Cinematic sections can opt into the `colors.cinematic` palette, including both its background and foreground as a pair, regardless of the global mode. Such sections must have a scoped theme context for every descendant (including links, controls, dialogs and focus rings); do not merely set a dark background underneath light-mode text colors. Open floating menus/dialogs in a theme-aware portal or apply the active scope explicitly. In cinematic scope, inherit the dark group for roles not explicitly defined in the cinematic group (including form, menu, status and primary/secondary functional states); override background, foreground, card/surface, card-foreground, muted-foreground, accent, accent-foreground, border and ring with the cinematic counterparts, and check contrast for every combination. In cinematic scope ordinary inline links use the dark link role with an underline. A dark visual presentation must never imply the user changed the global preference.
 
-| Family | Light L0 | Light L1 | Light L2 | Light L3 |
-| --- | --- | --- | --- | --- |
-| Neutral | `#F7FAFA` | `#EFF3F3` | `#E4EBEC` | `#D8E3E5` |
-| Primary | `#EDF4F5` | `#DCE9EC` | `#C8DDE2` | `#AECBD2` |
-| Secondary | `#FFFAF0` | `#F9EDD6` | `#F0DEB8` | `#E8CC92` |
+Contextual background system:
 
-| Family | Dark L0 | Dark L1 | Dark L2 | Dark L3 |
-| --- | --- | --- | --- | --- |
-| Neutral | `#0C2027` | `#142B33` | `#203740` | `#2D444D` |
-| Primary | `#102A33` | `#153943` | `#204853` | `#2C5662` |
-| Secondary | `#241E15` | `#352A1A` | `#49391F` | `#5A4628` |
+| Treatment | Appropriate use | Constraint |
+|---|---|---|
+| Solid neutral | Articles, experience, forms and reading surfaces | Default foundation |
+| Subtle tonal gradient | Section framing, banners, quiet transitions | Keep text on an adequate contrast zone |
+| Technical dotted/grid field | Skills, engineering or technical artwork | Low opacity, not behind dense text |
+| Fine grain/noise | Hero or intentional editorial imagery | Decorative; never materially impair contrast or performance |
+| Custom geometric graphics | Brand motifs and sectional artwork | Keep shapes from obstructing copy or navigation |
+| Cinematic lighting/mesh | Hero, featured project and limited art-directed moments | Limit glow layers; provide solid fallback and avoid bloom around text |
+| Project-native colors | Screenshots and project artwork | Respect product identity; use portfolio tokens outside media |
 
-**Layer selection algorithm:** the page starts at neutral L0. A visually distinct container directly inside a surface at level N uses level N+1, capped at L3; siblings use the same structural level. A layout-only wrapper or transparent component does not increment the level. A family switch does not reset the level. A deliberately independent full-width section may establish a new L0 root; do not reset depth inside an ordinary card. At L3 use spacing, typography or dividers rather than creating more layers. A floating overlay establishes its own independent context. Solid primary/accent actions and inverse panels are semantic exceptions, not additional surface levels.
+Use gradients, grain and technical grids as decorative layers with static fallbacks. Verify text over the worst contrast point of any gradient or media. For photography use an intentional solid/inset text zone or scrim, not an arbitrary shadow applied to unreadable copy.
 
-Example: neutral L0 page → primary L1 featured-work section → primary L2 project preview → primary L3 tonal action. A secondary L2 achievement card inside a neutral L1 group uses the secondary L2 fill, not secondary L1. A decorative card does not need a border. Use `on-surface`, `on-primary-container` or `on-secondary-container` according to the actual family. Do not use neutral muted text on arbitrary colored surfaces without testing; use the family foreground for metadata if a muted role has not been validated. Inverse panels use their dedicated inverse foregrounds and amber accent with dark lettering.
+### Accessibility and contrast
 
-### Layer- and family-aware borders
-
-Borders convey affordance, selection, required boundaries or meaningful division. Use a 1px stroke by default where a border is required. The three strengths correspond to component levels L1, L2 and L3, not to arbitrary emphasis or the parent level. Choose the border family of the component's own surface. Flat decorative surfaces are borderless.
-
-| Family | Light L1 / L2 / L3 | Dark L1 / L2 / L3 |
-| --- | --- | --- |
-| Neutral | `#C9D4D6` / `#AFBFC2` / `#94AAAE` | `#354C54` / `#49616A` / `#607A83` |
-| Primary | `#AEC9D0` / `#8AAFB9` / `#6C929E` | `#365D68` / `#4A7784` / `#6593A0` |
-| Secondary | `#DDC28D` / `#CAA464` / `#AE8849` | `#685332` / `#8B6C38` / `#AE8B50` |
-
-These subtle border tokens are secondary cues only; they are not all 3:1 against adjacent surfaces. When a boundary is needed to identify a control (inputs, outlined buttons, checkboxes, selection), use the corresponding family `control-outline` token instead. For focus use a 2px visible ring with a 2px offset, using the family control outline or appropriate contrasting focus color. Use an inverse light ring against deep petrol and a dark ring against light amber. Ensure contrast against the actual adjacent background; add a contrasting offset if needed. Selected controls also use a check, active label, or `aria-pressed` state. A border is not mandatory on clearly identifiable solid actions. Dividers may be subtle when redundant with semantic grouping; they must not be the only cue for essential information.
-
-### Semantic feedback
-
-Use `success` / `success-container` for confirmed positive states, `warning` / `warning-container` for caution or work in progress, `error` / `error-container` for failure and validation, and `info` / `info-container` for neutral information. Pair each with a label and optionally a meaningful icon. Availability must reflect actual status, not an assumed positive state. Amber as a brand accent does not imply a warning. Do not use raw red or green decoration on project cards. Do not rely on color alone for status or filter selection.
-
-### Contrast and color validation
-
-Target WCAG 2.2 AA. Normal text needs 4.5:1, large text 3:1, essential non-text boundaries and state indicators 3:1. The generated palette was checked using sRGB relative luminance: 142 tested pairings (surface foregrounds, status pairs, action states, component foreground/backgrounds and essential control outlines). All passed their respective thresholds; the lowest tested text ratio is 4.68:1 and the lowest tested essential-boundary ratio is 3.55:1. The light amber pressed shade and disabled foreground were refined to maintain contrast. These tests do not prove site-wide conformance: test focus indicators, surrounding surfaces, actual compositing, imagery, overlays, hover states and the rendered website independently. Never use the muted brand swatch as small text on light backgrounds.
+Target WCAG 2.2 AA: 4.5:1 for ordinary text, 3:1 for qualifying large text and 3:1 for required non-text UI boundaries and indicators, measured against adjacent colors. Avoid placeholder-only labels, muted low-contrast text, color-only status and colored decorative text that competes with the content. The component pairs in YAML are concrete starting points; test actual composited backgrounds, hover/active states and scoped themes during implementation.
 
 ## Typography
 
-Space Grotesk is the heading and display family: architectural, technical and distinctive. Inter is the main reading and UI family: neutral, readable and professional. JetBrains Mono is reserved for technology tags, code, filenames and technical metadata. Use normal Inter for dates and ordinary labels unless technical context merits monospace. Prefer weights 400, 500 and 600; do not use extra-heavy typography for ordinary body copy.
+Clash Display (display and editorial headlines), General Sans (body and functional interface), and Geist Mono (technical metadata and code) are the approved font families. Obtain legitimate font assets and verify redistribution terms; use locally hosted optimized WOFF2 where available. Do not silently substitute another display family as a permanent brand decision. If loading fails, use a compatible system sans-serif fallback (e.g. Arial or a system UI stack), and a system monospace fallback for Geist Mono.
 
-| Role | Desktop size | Weight | Purpose |
-| --- | --- | --- | --- |
-| Display | 64px | 600 | Hero statement (one primary H1) |
-| Headline large | 48px | 600 | Major section and case study title |
-| Headline medium | 32px | 600 | Subsections |
-| Headline small | 24px | 600 | Card titles and subsections |
-| Title | 20px | 600 | Compact prominent headings |
-| Body large | 18px | 400 | Introductory copy |
-| Body medium | 16px | 400 | Standard reading text |
-| Body small | 14px | 400 | Supporting text |
-| Label medium | 14px | 500 | Buttons, navigation, form labels |
-| Label small / caption | 12px | 500 / 400 | Metadata, captions, badges |
-| Technical | 13px | 400 | Technical tags and metadata |
-| Code | 14px | 400 | Code and architecture labels |
-
-Use sentence case for headings and controls; reserve uppercase for short eyebrow labels, never long paragraphs. Display text is compact but not cramped. Body line heights remain around 1.55–1.65. Keep long reading content around 60–75 characters per line; cap prose at 720px. Align left by default; centered text is appropriate only for focused CTAs or narrow empty states. Use CSS `clamp()` for fluid headings, with mobile/tablet/desktop anchors defined in typography tokens (e.g. display 36/48/64px). Use rem-based CSS equivalents to support user text scaling. Allow text wrapping, avoid fixed-height text containers and never truncate essential information. Load font subsets efficiently with fallback stacks: Space Grotesk → system sans-serif; Inter → system sans-serif; JetBrains Mono → ui-monospace, monospace. Prefer self-hosted/optimized fonts and font-display swap.
+- Display headings can be oversized, tightly tracked and art-directed. Adjust at breakpoints and allow wrapping at meaningful phrase boundaries without clipping. Use large text only where it establishes narrative hierarchy.
+- Use General Sans for body, navigation, forms, menus, labels and helper text. It should remain calm and readable even when the surrounding composition is expressive.
+- Use Geist Mono for technical metadata, code, version identifiers, short dates and structured numeric information. Use tabular numerals where comparing values. Avoid long-form prose in monospace.
+- Typography token sizes are in rem so browser font preferences scale. Treat 16 px as the default reference, not a forced root font size. Style headings independently of heading semantics; a page has a clear h1, followed by logically nested h2/h3 headings.
+- Default body is 1 rem at 1.65 line height. Long-form content normally uses 1–1.125 rem with 55–75 characters per line (optical measure matters more than a strict count).
+- A headline should not wrap awkwardly or collide with artwork. Prefer intentional short statements over forced nowrap, clipping or ellipses. Headline tracking may tighten; body and code remain normally tracked.
+- Use sentence case. Uppercase is permitted only for short functional technical labels, not every title, paragraph or navigation link. Do not use ornamental micro-labels that merely duplicate headings.
+- Responsive groups are size anchors: use the mobile `sm` values below 768 px, `md` on tablet, `lg` on laptop, and top-level sizes at desktop (where a group lacks a role, carry the closest smaller override or use the base role). Interpolate with bounded CSS clamp where it improves fit; do not allow text to become smaller than mobile anchors. At narrow widths and high zoom, wrap as needed.
+- Load the essential families and used weights efficiently; avoid preloading every font file. Use font-display and fallback metric tuning so layout remains stable.
 
 ## Layout
 
-### Spacing and responsive grid
+### Contextual hybrid composition
 
-Use a 4px rhythm: 4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96 and 120px. Use tokenized values rather than ad hoc numbers. Dense technical groups use 4–8px; related elements 8–16px; Bento gaps 16–24px; cards 24–32px padding; major sections 64–120px separation. Large negative space belongs between major sections, not between closely related labels and values.
+Default to a responsive, bounded grid with full-bleed moments. Use an expressive asymmetric hero, cinematic featured work, editorial text/media chapters, purposeful bento cards for summaries and dependable structured grids for technical information. Do not turn every section into a bento grid. Each layout needs a recognizable reading sequence, a primary subject, and a clear next action where useful.
 
-| Viewport | Grid | Horizontal page gutter | Grid gap | Section gap |
-| --- | --- | --- | --- | --- |
-| 0–639px | 4 columns | 16px | 16px | 64px |
-| 640–767px | 4 columns | 24px | 16px | 64px |
-| 768–1023px | 8 columns | 32px | 20px | 80px |
-| 1024–1279px | 12 columns | 48px | 24px | 96px |
-| 1280–1535px | 12 columns | 64px | 24px | 120px |
-| 1536px+ | 12 columns | 96px | 24px | 120px |
+| Group | Viewport | Base grid | Horizontal page inset | Gutter | Typical section interval |
+|---|---|---|---|---|---|
+| sm | below 768 px | 4 columns | 20 px (16 px only on very narrow screens) | 16 px | 64 px |
+| md | 768–1023 px | 8 columns | 32 px | 24 px | 80 px |
+| lg | 1024–1279 px | 12 columns | 48 px | 24 px | 96 px |
+| xl | 1280 px and above | 12 columns | 64 px | 32 px | 128 px |
 
-Center a content area capped at 1440px, after reserving gutters. Use mobile-first CSS grid, fluid type and tokenized spacing. Do not use fixed card heights for text, except controlled media aspect ratios. Avoid viewport-width overflow and preserve logical DOM order across responsive grid spans. Design for 320 CSS px and zoom/reflow; only inherently two-dimensional diagrams or code may scroll within an explicitly labeled container. Floating controls must not obscure content; respect safe areas and scroll margins.
+The main content track is at most 1440 px wide, centered within the available viewport. Full-bleed background and media can extend past it while copy and interaction targets align to the inner grid. Reading max width is 720 px with comfortable type measure; forms target 640 px. Use a 4 px base rhythm with 2 px micro-adjustments and an expanded spacing progression for storytelling sections. All named values live in the YAML spacing group.
 
-### Hybrid information architecture
+Allow deliberately dramatic section intervals of 96–160 px on large screens for storytelling, 32–64 px between related sections, and denser 8–24 px spacing within structured lists and controls. Do not add empty viewport-sized regions for visual pacing. Hero sections may fill a screen when it is meaningful but must adapt to content, mobile safe areas, browser chrome and landscape; never crop necessary text to a fixed height. Content can exceed the height when zoomed.
 
-| Route | Role |
-| --- | --- |
-| `/` | Comprehensive homepage with anchored sections |
-| `/#about` | About and engineering identity |
-| `/#projects` | Selected work |
-| `/#experience` | Work history |
-| `/#skills` | Skills and technologies |
-| `/#contact` | Collaboration and contact form |
-| `/projects` | Full project catalog, filters and empty/loading states |
-| `/projects/[slug]` | Dedicated case study |
-| `/resume.pdf` | Downloadable résumé (replace with actual asset path if required) |
-| Not-found route | Custom 404 with recovery |
+### Progressive adaptive experience
 
-Homepage sequence: floating navigation → balanced Bento hero → about me → currently working on → featured projects → work experience timeline → technical skills and technology stack → engineering principles → education → contact CTA and contact form → footer. Retain the theme switcher, back-to-top affordance and résumé link. Sections may shift only when content requirements justify it; maintain clear heading and keyboard order.
+- Desktop: art-directed compositions, split panels, rich media treatments and optional cursor interactions. Use generous negative space where it enhances comprehension.
+- Tablet: recompose columns and legends, shorten pinned sequences and ensure all interactions work with touch or keyboard. Avoid simply scaling a desktop layout down.
+- Mobile: single-column narrative or compatible two-up grids when items remain legible. Put identity, project title and primary action before decorative media in reading order. Replace hover-only interactions with visible taps/focus or static equivalents; use touch-considered galleries and media.
+- Maintain DOM and keyboard order even where grid spans or visual asymmetric positions differ. Do not reorder meaning via CSS. At 320 CSS px and high zoom, essential content reflows without horizontal page scrolling (wide code/diagrams may use labeled local overflow or a text alternative).
+- Reserve intrinsic dimensions for images and diagrams. Respect device safe-area insets and make sticky navigation, floating buttons and dialogs avoid blocking focused content.
+- Deliver equivalent content and access across screens. Performance capability, input mode, reduced-motion setting and network constraints determine whether enhancement loads, not whether essential features are available.
 
-### Hero and section composition
+### Page composition
 
-Desktop hero: 12 columns, with introduction spanning 8 and portrait spanning 4; the second row contains expertise, availability and selected-work cards each spanning 4. The introduction includes name, clear role, short value proposition, primary project CTA and résumé action. Use a primary L1 introduction card, amber L1 portrait framing or highlight, neutral L1 expertise, secondary L1 availability and primary L1 selected work. The portrait is an authentic image, not a fabricated headshot. On tablet use an 8-column 5/3 or 4/4 composition as content permits; wrap secondary cards naturally. On mobile stack introduction, portrait, expertise, availability and work; compact cards may pair if readable. Do not hide core content or prioritize decorative tiles over the introduction. Ensure CTA buttons wrap.
+Home: hero → selected work → capability/engineering narrative → experience and achievements → independent products/currently building → personal introduction or selected insights → contact. The exact order can be adjusted to emphasize the strongest real evidence; do not repeat identical cards or introduce filler just to extend the scroll.
 
-About: editorial text-led layout, with one focused portrait or personal image when it adds meaning. Keep a readable column, not a card for every paragraph. Engineering principles: a concise grid of distinct principles supported by actual examples. Currently working on: concise status, project/context, and next focus; do not fabricate status or dates. Work history: reverse-chronological accessible timeline with role, organization, dates and concrete responsibilities/outcomes; one column on mobile. Skills: group by domain (e.g. mobile, web, backend, data, infrastructure) only where evidence exists; technology tags and official logos, no arbitrary percentage skill bars. Education: institution, qualification and dates in a restrained list. Contact: prominent inverse petrol panel with clear amber CTA and accessible form; on mobile stack fields and actions. Footer: brand, essential navigation, relevant social links and accurate copyright.
-
-### Project catalog and case study
-
-Featured cards: use a real screenshot or a clearly labeled illustrative mockup at 16:9 or project-appropriate aspect ratio, project type, name, concise problem/solution, role or outcome, selected technology tags and clear case study link. A 2-column desktop grid (3 only when enough space exists) becomes one column on small mobile. Catalog filters use chips or a compact select on mobile, an All option, selected count/result feedback and a clear filters action. Preserve filters in URL when practical. No-results state: explain the filter mismatch and offer a reset. Never invent a live demo or repository; omit unavailable links or explicitly explain that a project is private.
-
-Case study: editorial header with title, summary, hero media and metadata (role, dates/status, stack as applicable); problem and context; goals/constraints; solution and outcomes; architecture; trade-offs and implementation; security/performance/deployment where relevant; screenshots; results and lessons; source/demo links if available; back to projects and related work. On desktop provide a sticky contextual table of contents beside a reading-width article. On mobile use a compact accessible disclosure for section links. Show active sections without relying on color alone; anchor navigation respects fixed-header offset. Architecture diagrams need labels, legend when relevant, and a textual explanation; screenshots need accurate alt/captions and optional accessible gallery/lightbox. Separate actual outcomes from goals and distinguish personal projects from professional work. Do not reveal confidential project data, secrets or proprietary screenshots without permission.
+Case studies and articles use a legible reading column with occasional larger images/diagrams. A desktop aside or sticky section navigation is optional if it genuinely helps; it must remain unobtrusive, keyboard-accessible and collapse to an accessible mobile alternative. For complex technical diagrams pair each visualization with explanatory text and a readable enlarged view when necessary.
 
 ## Elevation & Depth
 
-Depth comes from tonal layering, typography, spacing and meaningful borders. Standard cards, buttons, inputs and content sections have no shadows, including on hover. Reserve shadows for functional overlays and floating UI. Centralize the following shadow values as CSS tokens (the Stitch schema has no dedicated shadow group); these are normative implementation values.
+Use depth selectively. Default to flat layers, distinguish surfaces with tone, spacing and borders, and avoid applying drop shadows to every card.
 
-| Shadow token | Light CSS shadow | Dark CSS shadow |
-| --- | --- | --- |
-| `--shadow-none` | `none` | `none` |
-| `--shadow-floating` | `0 4px 16px rgba(15,47,56,0.10)` | `0 4px 16px rgba(0,0,0,0.28)` |
-| `--shadow-popover` | `0 8px 24px rgba(15,47,56,0.14)` | `0 8px 24px rgba(0,0,0,0.38)` |
-| `--shadow-dialog` | `0 16px 48px rgba(15,47,56,0.18)` | `0 16px 48px rgba(0,0,0,0.50)` |
+| Level | Usage | Light shadow | Dark shadow |
+|---|---|---|---|
+| 0 — Foundation | Page, article, flat section | none | none |
+| 1 — Containment | Default cards, grouped information | none; 1 px decorative border or tonal difference | none; tonal separation and border |
+| 2 — Interactive lift | Focused interactive card, elevated panel | 0 8px 24px rgba(19,78,94,.10) | 0 10px 28px rgba(0,0,0,.22) |
+| 3 — Floating | Header pill, menu, popover | 0 12px 36px rgba(19,78,94,.14) | 0 14px 40px rgba(0,0,0,.36) |
+| 4 — Modal | Dialog or full-screen overlay | 0 24px 64px rgba(19,78,94,.20) | 0 24px 64px rgba(0,0,0,.50) |
 
-Apply floating to navigation and floating back-to-top controls only if needed; popover to dropdowns, tooltips, menus and sheets; dialog to modal/lightbox. Use the scrim token at 55% opacity for light and 65% for dark, and verify visual separation. Proposed centralized z-index scale: base 0, sticky 20, navigation 30, popover 40, overlay 50, dialog 60, toast 70; use portal layering and avoid arbitrary large z-index values. Preserve focus visibility and prevent floating elements from blocking controls. No glassmorphism, gradients, raised decorative cards, neon glows or ornamental shadow stacking as default visual treatments.
+These shadows are prose rules (not unsupported custom properties in the schema). Define them as implementation-level CSS variables. Dark surfaces benefit primarily from tonal elevation; shadows remain supporting effects.
+
+Glass is permitted for floating navigation and selectively for media overlays: use a high-opacity, contrast-tested surface (at least approximately 88% opacity as a starting point), 12–16 px backdrop blur when supported and a restrained border. Provide an opaque fallback. Avoid blurred full-page overlays or stacking several expensive filters. Dialog backdrops use the theme's overlay token; keep the modal separate from content and prevent background interaction. Cinematic lighting is compositional, never a replacement for valid layer ordering or legibility.
+
+Suggested z-order: document/artwork 0, sticky in-section UI 10, sticky header 20, popover/menu 30, modal/backdrop 40, toast 50. Implement portals and stacking contexts deliberately. Do not raise arbitrary components to extremely high z-index.
 
 ## Shapes
 
-Contextual shape system: `rounded.xs` 4px for technical tags/code blocks, `rounded.sm` 8px for ordinary controls, `rounded.md` 12px for compact containers and popovers, `rounded.lg` 16px for Bento cards and project cards, `rounded.xl` 24px for large feature panels, and `rounded.full` 9999px for navigation pills, circular avatars and status badges. `rounded.none` is reserved for full-bleed elements or technical diagrams when necessary. A child radius should not visually exceed the parent's inner corner radius unless it is a deliberate pill, icon or avatar. Use inset spacing to prevent awkward corner intersections. Avoid applying one radius to everything. Shapes should feel architectural but approachable.
+The shape language is architectural precision with intentional softness. Use rectangular composition boundaries and precise alignment; a controlled radius scale provides familiarity on interactive surfaces.
+
+- 0 px: full-bleed imagery, structural editorial divisions and intentional rectangular art.
+- 4–6 px: small control corners, compact indicators, subtle code details and small visual frames.
+- 10 px: inputs, compact utility surfaces, toast and tab clusters.
+- 16 px: default content cards, project catalogue cards, image frames and moderate containers.
+- 24–32 px: prominent hero/showcase panels, large visual frames and large overlays where appropriate. Do not round every section.
+- Full radius: floating header, pill filters, compact badges, primary action buttons, iconic circular controls and avatars.
+- Match inner radius to container geometry; avoid inconsistent mixed corners and excessive nested borders. On mobile keep large corner radii visually proportional to the surface.
+- For expressive artwork, use geometric circles, arcs, structured grids, faceted forms and original sculptural geometry. Such shapes need not obey the interface radius scale, but should echo brand color, precision and intended visual story.
 
 ## Motion & Micro-interaction
 
-Use the structured motion tokens for timing and easing. Prefer CSS for simple transitions, use Motion (Framer Motion) only for meaningful coordinated entrances or complex interactions. Motion must support understanding and feedback, not compete with portfolio content.
+### Philosophy and timing
 
-| Interaction | Behavior |
-| --- | --- |
-| Hover | 150ms color/underline transition; arrow may move 2–3px |
-| Press | 100ms subtle scale to 0.98 or tonal pressed state |
-| Project card hover | 200ms tonal change and optional 2–4px upward movement; no shadow |
-| Menu / popover / dialog | 200ms fade and small translation; 150ms exit |
-| Hero entrance | 500ms fade/translation up to 12px, stagger by 60ms, total sequence bounded |
-| Section reveal | 350ms once when appropriate; no repeated scroll-triggered flicker |
-| Theme switching | 200ms color transition for selected surfaces; suppress on initial load |
-| Page navigation | 250ms optional fade; never delay navigation or loading content |
+The motion system is comprehensively expressive, with four approved categories: interaction-driven, scroll-driven, ambient/continuous, and navigation/storytelling. It is adaptive and contextual, not uniformly maximal. Every effect has a purpose: responsive feedback, orientation, guided attention, storytelling or artistic atmosphere. Essential content is present before animation enhancement and remains usable if JavaScript, animation APIs or WebGL fail.
 
-Never use scroll hijacking, continuous parallax, mandatory motion, hover-only information or perpetual decorative movement. If availability is animated, use at most a short bounded pulse, then static label. For `prefers-reduced-motion: reduce`, remove translations, scale, stagger, smooth scrolling, animation loops and skeleton shimmer; use immediate state changes or very brief fades. Content must be visible before JavaScript and remain accessible if animation fails. Keyboard focus must never wait for animation. Avoid transitions on every CSS property; animate opacity/transform where appropriate.
+Use the purpose-specific timing tokens in YAML. Press, focus and state feedback are immediate (100–120 ms), hover is around 180 ms, menus and surfaces are around 180–280 ms, storytelling reveals 450–800 ms, and ambient motion is slow (6–32 s). Stagger successive items by 60 ms, normally cap cumulative stagger delay at 240 ms; do not withhold a long list of content while animations complete. For `stagger-step` the duration represents the interval between starts, not a separate visible animation. Entrances decelerate; exits are shorter and accelerate; shared movements use a balanced ease-in-out. Scroll-bound effects are mapped to scroll progress, not timed as delayed entrancing animations.
+
+| Context | Motion level | Guidance |
+|---|---|---|
+| Home hero | Immersive | One main visual centerpiece plus restrained supporting choreography; identity and CTAs always accessible |
+| Featured work | Expressive | High-quality media reveals, optional project interaction and progression |
+| Story/about | Moderate | Scroll reveal and spatial continuity |
+| Experience, skills, articles | Subtle | Clear state changes and limited entrances; reading comes first |
+| Forms, navigation, utilities | Functional | Predictable fast feedback without distracting looping effects |
+
+### Approved motion toolkit (all 23 techniques)
+
+**Interaction-driven**
+1. **Button and link micro-interactions:** short background or underline transitions, icon shifts ≤ 4 px, press scale roughly .98; feedback must also work on focus and touch. Do not move layout position.
+2. **Card hover effects and 3D tilt:** use subtle translation (2–4 px) and tilt (up to about 4°); keep the entire interactive hit area stationary and accessible. Reset on exit.
+3. **Magnetic buttons:** reserve for selected expressive desktop CTAs, visually offset inner artwork by no more than 8 px; preserve the actual button target, tab order and focus position.
+4. **Cursor-responsive visuals:** only for compatible fine-pointer devices, with damped motion; no replacement of the system cursor for useful actions and no collection of unnecessary pointer data.
+5. **Animated form feedback:** transition helper/error state, keep field positions stable where feasible, use descriptive status and accessible live regions; never rely on an error shake alone.
+
+**Scroll-driven**
+6. **Scroll reveals and staggered entrances:** limited, once per visit or by meaningful narrative; transform/opacity, small travel (12–24 px); never keep content invisible if intersection code fails.
+7. **Parallax effects:** decorative depth only; modest offsets and static equivalent, avoid on coarse pointer or reduced motion where it causes discomfort.
+8. **Sticky scroll storytelling:** limited to purposeful sequences; sticky areas have clear start/end, native scrolling and normal fallback at narrow viewports/zoom.
+9. **Scroll-linked transformations:** use bounded translation, scale and opacity for decorative visuals; never distort reading text or input. Prefer native scroll-driven CSS where supported.
+10. **Horizontal scroll sequences:** a deliberate media story, not forced scroll hijacking; preserve ordinary scrolling, visible controls, keyboard navigation, touch access and static vertical fallback.
+11. **Scroll progress indicators:** lightweight progress tied to real page or chapter length; useful on long content, not an unrelated loading animation.
+
+**Ambient and continuous**
+12. **Floating and rotating elements:** slow, gentle motion; decorative float amplitude about 6–12 px and rotate with consistent speed. Do not attach rotation to essential text.
+13. **Seamless marquees:** only for non-essential visual repetition or meaningful logos; one semantic copy, duplicate visual copies hidden from assistive technology. Accessible pause/restart, focus and hover pausing; provide a static wrapped list.
+14. **Animated gradients and mesh backgrounds:** subtle 18-second rhythm with stable contrast zone and static alternative.
+15. **Ambient particles and orbits:** low density, scoped to a hero or artwork; no flashing, intrusive sparks or trails near text.
+16. **Continuous geometric animations:** deliberate sculptural brand art, small number of concurrently moving groups, pause offscreen; no endless animation inside reading content.
+
+**Transitions and storytelling**
+17. **Page transitions:** short continuity animations that never delay navigation; history, back/forward, focus restoration and scroll behavior remain correct. Provide a direct route replacement fallback.
+18. **Animated typography and text reveals:** visually split or mask headings only when semantic source remains intact and linear; no permanently hidden text, no unreadable letter-by-letter paragraphs, no duplicate screen reader announcements.
+19. **Animated counters:** only real, verified metrics; final value available from first render to assistive tech. No fabricated achievements to create counters.
+20. **Image masking and reveal effects:** preserve the subject and fixed intrinsic space; avoid expensive per-frame complex masks where cheaper transforms suffice.
+21. **Shared-element transitions:** connect project preview to detail only when supported; keep destination independently understandable on deep links.
+22. **Interactive SVG animations:** prefer accessible native controls outside visual artwork and mark decorative vectors appropriately; keep paths and gradients efficient.
+23. **Interactive 3D and WebGL visuals:** optional enhancements in high-impact media sections only. Provide loading/poster/fallback fully equivalent for navigation and core information; recover from lost WebGL context, pause when offscreen, unload on route change.
+
+### Motion accessibility and performance contract
+
+Honor prefers-reduced-motion automatically and immediately, including dynamic preference changes; a reduced mode removes nonessential parallax, tilt, magnetic displacement, looping, scripted scrolling, sweeping reveals and auto rotation. Use an instantaneous state change or quiet opacity transition only when necessary; keep all content available. If automatic motion lasts more than five seconds in parallel with content, provide an obvious keyboard-operable pause/stop control unless the movement is essential. Provide control for marquees and ongoing canvas/ambient effects regardless of duration. Respect explicit paused state during rerenders and visibility transitions. Avoid flashing, especially more than three flashes per second, and avoid large disorienting movement. Do not auto-play sound.
+
+Enhance fine-pointer versus coarse-pointer interactions independently; always expose the underlying native click/tap/keyboard action. Use reduced/limited rendering if data-saving or device capability suggests it, feature-detect APIs, and provide static media where advanced features are unavailable. Avoid user-agent guessing or assumptions about phone performance. Pause animation loops when offscreen or the document is hidden; clean up observers, listeners, timers and animation frames. Use one animation abstraction per effect, avoid duplicate libraries, prefer transforms/opacity and avoid real-time reflow, layout thrashing or long-running will-change. Do not hijack scroll. Preserve the user's ability to zoom and navigate.
 
 ## Voice & Content Strategy
 
-English only, with `lang="en"`; no language switcher or localization infrastructure in initial scope. Voice is confident, editorial, approachable and technically precise. Write in first person for personal sections and ownership of work; clearly distinguish team contributions. Use factual, plain English rather than exaggerated claims or jargon-heavy generic marketing.
+English only. The voice is **confident, curious and precise**: personal and approachable, with measured professional credibility. Adjust expression by context; hero headlines may be concise and imaginative, career information is specific and factual, case studies demonstrate evidence and trade-offs, and interface microcopy is plain. Prefer active first person for the personal narrative (I build, I explore); use neutral structured text for facts. Use “we” only when describing genuine collaboration. Avoid unearned superlatives, buzzword strings, manufactured social proof, invented performance claims or decorative slogans repeated on every page.
 
-- Hero: concise statement of identity and value. Example: “Engineering with intention. Building with purpose.”
-- About: authentic and conversational; explain motivation and approach.
-- Experience: factual, outcome-oriented; use accurate roles, dates and scope.
-- Case studies: analytical, specific, evidence-driven; describe decisions and trade-offs.
-- Contact: professional and inviting. Example: “Great products begin with a conversation.”
-- UI: sentence case and verb-led actions: “Explore projects”, “Download résumé”, “View case study”, “Send message”, “Clear filters”. Use “Projects”, “Case study”, “Technology stack”, “Résumé” consistently.
-- Loading: concise status (“Loading projects…”); preserve layout and avoid noisy repeated announcements.
-- Empty: explain what is missing and a next step (“No projects match these filters. Clear filters to see all projects.”).
-- Errors: state what happened and how to recover (“Your message couldn't be sent. Please try again.”). Do not blame users or expose stack traces.
-- Success: confirm only actual completed actions (“Message sent.” only after a confirmed successful response).
+The phrase “Building meaningful digital experiences — with engineering precision and creative curiosity” illustrates the tone; it is not mandatory hero copy. Maintain sentence case in headings, labels and actions. Use navigational terms consistently: Home, About, Experience, Projects, Products, Insights, Contact; “Project”, “Case study”, “Article”, “Résumé”, “Technology stack” and “Currently building”. Do not interchange projects, products and client work when the distinction is meaningful. Use “GitHub” and actual technology spelling as appropriate.
 
-Imagery: use authentic professional portrait and real product screenshots; device mockups should preserve actual UI. Architecture diagrams must accurately reflect actual systems; company and technology logos use official assets or appropriate brand icon sets. Restrained geometric accents may use brand colors, but do not crowd content or use generic stock portraits. Optimize responsive images, reserve dimensions to prevent layout shifts, and lazy-load below-fold media. Provide meaningful alt text for informative images and empty alt for decorative ones. Do not crop away important screenshot detail.
+Actions name the outcome: “View project”, “Read case study”, “Download résumé”, “Visit live demo”, “View source”, “Copy email address”, “Send message”, “Clear filters” and “Back to home”. Use text alongside icons when their purpose is ambiguous. Keep descriptive links distinguishable from ordinary text. If a destination opens in a new tab, communicate this when helpful and use secure external link handling.
+
+- Loading: “Loading projects…” or clear skeletons reserving the correct space, not indefinite unexplained progress. Do not hide header/primary content for a global splash animation.
+- Empty: “No projects match these filters.” Offer “Clear filters”. For absent testimonials or certifications, omit the optional block until real content exists.
+- Error: explain the failed action, retain input if safe, offer concrete recovery. “Your message couldn't be sent. Please try again or use the email link.” Never show raw exception details.
+- Success: “Message sent” only when confirmed by the actual service; “Email address copied” only when clipboard success is verified. Screen reader feedback should not interrupt unrelated reading.
+- Dates: prefer “Nov 2026 – Present” for genuine ongoing work, “22 Dec 2026” for dated articles; use ISO dates for machine metadata. Do not guess missing dates. Use consistent English punctuation, thousands separators for figures, and readable units (“16 px”, “3 years”); use clear source/period context for metrics.
+- Use real public or permitted content. Respect confidentiality and do not expose client secrets or sensitive personal data. An optional interests/personal-life section may omit private details by default.
 
 ## Components
 
-### Token interpretation
+### Implementation contract
 
-The YAML component entries provide canonical light and `-dark` examples; they are not exhaustive state definitions or hardcoded styles. Runtime wrappers resolve active semantic roles and parent layer/family. Override example fills for contextual tonal buttons/cards and transparent ghost/outline controls according to the surface algorithm. The component `height` of 44px is an intended minimum, not a rigid height when text wraps. Component `padding` represents the base inset; buttons use 12px vertical intent within a min-height and 16px horizontal padding (allow content-driven growth); compact chips use 8px horizontal inset plus adequate touch target. Border, shadow, focus and behavior rules live in this prose because the current standard component property set is limited.
+This file is the design source of truth: YAML supplies exact machine-readable values and the prose defines where and how they are used. The project-level `globals.css` is the canonical implementation of shared design tokens, mapping theme variables and CSS utilities to this design system. If an implementation disagrees, reconcile deliberately against DESIGN.md rather than improvising component-local hex colors, magic spacing or unrelated fonts. Document any approved token changes in this file and synchronize the CSS. Respect the project's Tailwind version and actual file locations; no existing implementation was inspected when defining this design.
 
-### Buttons, links and icons
+Use a **hybrid expressive component system**:
+1. Use shadcn/ui for accessible interaction primitives (buttons, inputs, selects, dialogs, menus, tabs, checkboxes, radios, tooltips and comparable controls).
+2. Do not edit generated base shadcn components to implement a portfolio-specific style. Create composed/branded wrappers and variants outside that base directory; pass normal props, refs and class names where supported. Preserve accessible semantics and use the base primitive where it is sufficient.
+3. Build original domain components for portfolio content, and custom animation/layout components for art-directed experiences. Compose the base primitives within these components whenever applicable.
+4. Keep tokens in shared CSS, component variants in reusable wrappers, content and actual data outside design components, and visual motion logic behind reusable components/hooks. Avoid route-specific copies of primitives. Decorative media and code-based art must not absorb UI accessibility roles.
 
-| Variant | Use | Treatment |
-| --- | --- | --- |
-| Primary | Dominant section action | Active-theme primary fill, on-primary text |
-| Accent | Highest-priority conversion or contact action | Amber fill, dark petrol text |
-| Tonal | Supporting action | Next surface level in inherited family, family foreground |
-| Outline | Alternative action | Transparent, family control outline where essential |
-| Ghost | Low-emphasis navigation or icon controls | Transparent, contextual tonal hover |
-| Text link | Inline/editorial navigation | Underline in prose, meaningful arrow optional |
-| Disabled | Temporarily unavailable | Disabled tokens; no hover/press; native disabled when applicable |
+Suggested logical organization (adapt to the actual repo): `components/ui` (unmodified primitives), `components/brand` (branded wrappers), `components/portfolio` (domain patterns), `components/motion` (animation helpers), plus layout and page composition. General visual token names are semantic rather than dependent on a CSS framework. Do not create references in this file to nonexistent implementation files.
 
-Use a single dominant action per local group. Pair primary and secondary instead of multiple competing solid buttons. Standard min target is 44×44 CSS px, with 8px radius; icon-only controls have accessible names. Loading buttons preserve width, display spinner and action-specific text, and prevent duplicate submissions; do not show success until confirmed. For all interactive controls provide default, hover, pressed, focus-visible, disabled, and selected/loading/error when relevant. Hover uses contextual tonal step or explicit action hover token; press uses defined pressed token or motion. For outline and ghost use family foreground and never rely on hover alone. Links navigate, buttons perform actions; don't use a button disguised as a link or nested interactive elements. Mark external links meaningfully; if opening a new tab, communicate it and use appropriate security attributes.
+Map the shadcn variables --background/--foreground, --card/--card-foreground, --popover/--popover-foreground, --primary/--primary-foreground, --secondary/--secondary-foreground, --muted/--muted-foreground, --accent/--accent-foreground, --destructive, --border, --input and --ring to the same-named active color group. If needed, add --destructive-foreground and explicit hover/pressed, status, shadow and typography variables. Use --radius based on rounded.md (10 px), with explicit semantic variants for cards, pills and overlays; not a universal radius. Use separate font variables for display, body and mono. Scope cinematic section variables to the section, including portal behavior. Theme and breakpoint groups in the file are organizational; implementation must explicitly map and override them—YAML grouping alone does not change CSS at runtime.
 
-Lucide outline icons for interface controls (1.5–2px stroke, 16/20/24px), 32/48px for feature icons. Use official brand assets or Simple Icons for technology logos and official company marks for experience. Keep logos recognizable and readable in both themes; do not recolor protected marks contrary to brand rules. Feature icons may sit in primary or secondary tonal containers. Align icon/text baselines and use 8px default gap. Decorative icons are aria-hidden; never replace understandable labels with emoji.
+### Shared UI atoms and states
 
-### Cards, metadata, lists and filters
+| Pattern | Rules |
+|---|---|
+| Buttons | Petrol primary or its accessible dark counterpart, tonal secondary, ghost/tertiary, accent only for a deliberate featured action, destructive for a genuine destructive operation. Default height 44 px minimum; pill radius; body label; 16 px side padding as baseline; stronger CTA optionally 48–52 px. Keep at most one dominant CTA per action group. Icons are decorative if text already labels the action. |
+| Links and icon buttons | Use theme link role, visible focus and meaningful text. Icon-only controls have accessible names and a 44 × 44 px target; tooltips supplement rather than replace accessible naming. |
+| Cards and bento tiles | Default 16 px radius, tonal or bordered surface, 16–32 px responsive padding. Optional 24 px radius for featured project/art card. Use depth only for interactive or elevated state. Non-clickable cards do not mimic links; clickable cards support keyboard and avoid nested competing hit areas. |
+| Filters/chips | Wrap logically, default neutral pill, active primary/foreground pair plus selected semantics; optional clear individual filter and “Clear filters”. Small visual chips must still have padded hit areas. |
+| Lists and timeline items | Use aligned titles, secondary descriptions and dates; dividers only when helpful. Prefer whitespace and consistent anchors, not a card for every line. |
+| Tabs and menus | Active indicators plus text/semantic selected state; allow keyboard navigation; visible focus. Menus/popovers use scoped theme tokens and fit viewport; dismiss when appropriate. |
+| Inputs, text areas, search | Permanent labels, helpful placeholder examples, 48 px field height, minimum 16 px body text on mobile, visible input boundary, 10 px radius, clear focus and error states. Text area min height 144 px. Explain optional/required fields; errors associated with fields, not color alone. Do not use fake search or validation. |
+| Checkbox/radio | 20 px visible indicator inside at least 44 px labeled target, selected shape plus contrast-tested mark, clear unchecked/focus and mixed state where relevant. Do not visually hide selection or rely on color alone. |
+| Dialog/drawer | Scoped surface, title and useful description, 24 px radius where appropriate, readable content and dismiss control, focus trap/restore and Escape support in dismissible dialogs. On mobile adapt to viewport/safe areas; allow scroll without losing essential actions. |
+| Tooltips | Compact inverted surface, restrained enter delay (around 300 ms) and faster exit, shown on hover and keyboard focus where useful; no essential information only in tooltip. Use popover for richer interactive content. |
+| Toasts and status | Distinct status icon/label and semantic background/text pair, meaningful announcement, do not steal focus or cover forms/mobile controls. Persistent errors stay visible until addressed. |
+| Images and media | Lazy load noncritical media with reserved aspect ratio, meaningful alt text, contain screenshots where needed, accessible captions and controls for video/animation. Use high-resolution source only when necessary. |
+| Code and diagrams | Monospace code with selectable text, clearly labeled copy button, syntax style tested in both themes, accessible descriptions and local horizontal overflow plus responsive alternatives. |
+| Loading, disabled and error | Content-shaped static skeletons when motion is reduced; disable only unavailable actions with appropriate reason, preserve accessible explanation. Never indicate loading or success without actual state. |
 
-- `BentoCard`: visual layer/family/size variants; 16px radius, 24–32px padding, borderless when static, no shadow; title, supporting text and optional icon/media. Do not force equal content heights at the cost of clipping. Only interactive cards receive affordance and focus.
-- `ProjectCard`: image with stable aspect ratio, category/role, heading, concise summary, 2–5 key tags and explicit case study link. Use one primary anchor; if secondary links exist, do not wrap them in that anchor. Hover is a tonal step and optional subtle translation. Mobile and keyboard have equivalent navigation.
-- `TechTag` / `TechnologyStack`: compact mono label and optional authentic logo, 4px radius, 4–8px spacing; noninteractive unless actually filtering. Use wrap instead of overflow.
-- `FilterChip`: pill, label and optional icon/check; selected state uses primary fill, clear pressed state, keyboard support and result announcement. Use a radio group for single-select or toggle buttons for multi-select. Preserve visible focus and selected state.
-- `StatusBadge`: short text plus meaningful icon/dot; semantic feedback tokens, full radius. Never use a status dot without accessible label; no simulated availability.
-- `ExperienceTimeline`: ordered list, chronological metadata, logos optional, visible dates and role; connector is decorative and never a substitute for semantic structure. Avoid heavy lines and nested cards.
-- `EducationList`, `EngineeringPrincipleCard`, `CurrentlyWorkingOn`: follow the contextual family and level rules, provide concrete content and maintain consistent heading hierarchy.
+Use YAML component entries with explicit light or dark variants. Their suffixes indicate theme context, not separate DOM components. Hover/pressed entries override the appropriate base component's colors rather than constructing new controls. Use scoped cinematic token entries or equivalent context mapping in expressive sections. Outlines, borders, states not representable in the current schema, dimensions, accessibility behavior and shadows are specified here in prose. The separator, control-outline and focus-indicator token entries define the paint and thickness of the corresponding decorative rule or indicator stroke, not the background color of the entire control. CSS may implement these via borders, outlines or pseudo-elements. Dialog-backdrop tokens define the full overlay fill. As a default use 2 px focus ring with 2 px offset, with appropriate theme-specific contrast. Disabled UI states are not a substitute for error or empty experiences.
 
-### Navigation and floating controls
+### Iconography
 
-`FloatingNav`: centered floating pill on desktop; deep petrol inverse panel, light labels, amber selected pill with dark text. Keep padding 8–12px, generous control targets and clear focus. Desktop links point to home anchors and catalog; mobile uses a compact floating header with name/wordmark, theme control and menu trigger. Expand a menu/sheet with labeled links and correct focus management; close on route change and Escape. Use active route/section indication, `aria-current` where appropriate and no color-only distinctions. Do not cover headings when navigating to anchor links.
+Lucide outline icons are the default functional set: consistent line weight (approximately 1.75–2 px for 20–24 px icons), recognizable metaphors, 16 px inline, 20–24 px controls, 32 px or larger meaningful illustration. Use official technology logos only to represent their actual technologies, follow their brand rules and provide readable names. Brand-accented icon treatments are contextual, not all Amber. Original animated SVG/3D geometric symbols are allowed in expressive sections but are not substitutes for predictable navigation/action icons. Avoid gratuitous icon use or mixing unrelated sets. Label nondecorative controls and hide redundant decorative icons from assistive technology.
 
-`ThemeSwitcher`: accessible Light/Dark/System choice with labels, appropriate sun/moon/monitor icons, persistent selected state and system tracking. Use a small menu or radio-style control; do not rely on icon-only meaning.
+### Navigation and foundation components
 
-`CaseStudyToc`: desktop sticky sidebar, mobile disclosure; active link via scroll tracking, actual anchor URLs, keyboard operability, clear selected state and safe top offset. `BackToTop`: show only after meaningful scrolling, position away from content and footer, allow keyboard access and return focus logically; use instantaneous scroll under reduced motion. `Footer`: static flat neutral content, accessible social links with labels, navigation and contact information; no invented links.
+| Feature | Component and interaction guidance |
+|---|---|
+| Adaptive floating navigation | Centered or aligned floating capsule, translucent only when legible; bounded width, recognizable brand identifier and major routes; active route indication. Adjust opacity on scroll, not access. Sticky positioning must not obscure anchor content. |
+| Theme switcher | Light/Dark/System as labeled options using accessible toggles or menu; persist user choice and update actual theme. No ambiguous sun/moon icon as the only label. |
+| Responsive mobile menu | Compact accessible navigation control, drawer or overlay with list of routes and contact access; visible close action, Escape/focus restoration. No hover dependence. |
+| Footer | Calm closing area with verified key links, résumé/contact or social links as appropriate; accessible contrast, restrained branding. No repeated oversized CTA competing with main contact section. |
+| Back-to-top control | Present only after sufficient scrolling; meaningful label, no overlap with other controls, respect reduced motion and move focus/scroll predictably. |
+| Custom 404 page | Brand-coherent, simple explanation and “Back to home” plus useful navigation. Any artwork is optional; do not trap visitors or redirect automatically. |
+| Loading and empty states | Context-shaped skeletons, truthful waiting state and useful empty/error actions; reserve space and avoid arbitrary full-screen preloaders. |
 
-### Forms, overlays and feedback
+### Personal identity components
 
-Contact form fields: Name, Email, Message; Subject may be included only if useful. Visible labels above controls, required markers with explanation, examples as placeholders (not replacement labels), email input type/autocomplete, full-width textarea with minimum 120px height, 44px minimum input target and 8px radius. Default input uses contextual tonal surface and family control outline; focus ring, invalid border plus text, disabled/read-only states are distinct. Use `aria-invalid`, `aria-describedby`, field-level errors, and error summary when needed. Validate on appropriate interaction and submit; retain input on failure. `Send message` shows a pending state and announces result once. Do not collect unnecessary sensitive information. Provide an alternative contact link if available. Backend delivery/security implementation is outside this design file; never fake delivery.
+| Feature | Component and interaction guidance |
+|---|---|
+| Expressive hero | Desktop art-directed split or asymmetrical composition with a bold personal statement, clear professional identity, authentic portrait, one main creative visual and direct CTAs to work/contact or résumé. Use a clear H1, readable text on calm space, no “scroll to enter” gate. Mobile recomposes content before artwork. |
+| Personal portrait | Authentic, consented, high-quality photo; meaningful alt text; 4:5 or editorial crop without distorting subject; optional subtle reveal that never blocks identity. |
+| Availability status | Compact text and optional semantic dot; accurate status from content data with update date if relevant. Static by default, no endlessly flashing indicator. |
+| About me | Readable introductory block with intentional text/photo alignment. Clarify identity, interests and strengths with actual information. |
+| Personal journey and story | Editorial chapters or narrative sequence with purposeful imagery; optional scroll progress or sticky storytelling only where it helps reading. |
+| Engineering principles | Short, distinct principle cards or aligned statements with specific explanations and genuine examples; avoid repetitive marketing slogans. |
+| Interests and personal life | Optional humanizing text/media with privacy-aware content boundaries and consent for third-party photos; omit irrelevant decorative personal information. |
 
-Checkbox/radio: 16–20px visible indicator inside a 44px preferred target, labeled, distinguish checked/unchecked/indeterminate as applicable, native semantics or accessible primitives. Selection indicator and outline must meet non-text contrast. Tooltips: short nonessential help, appear on hover/focus with sensible delay (~300ms), dismiss on Escape; never rely on tooltips for critical labels. Menus/popovers: 12px radius, functional elevation, keyboard traversal, correct roles and Escape handling. Dialog/lightbox: 16px radius, scrim, accessible title, close button, focus trap/restore and keyboard operation; image gallery offers previous/next and meaningful captions. Respect reduced motion. No modal should be used for ordinary navigation unnecessarily.
+### Professional profile components
 
-### Page and content states
+| Feature | Component and interaction guidance |
+|---|---|
+| Work experience timeline | Chronological timeline with employer/role, dates, responsibilities and outcomes; strong scan hierarchy, date alignment, mobile stacking and native semantic lists. Use real verified dates and titles. |
+| Education and certifications | Structured credentials with issuer, date and verified link where available; distinguish credentials from attendance. |
+| Skills and technology stack | Group by meaningful capabilities (e.g. frontend, mobile, backend, infrastructure); official logos paired with labels, accessible grouping. Avoid invented percentage proficiency bars. |
+| Achievements and milestones | Short verifiable evidence (numbers only with unit/period/context), optional subtle count-up from final rendered value; omit placeholders for unknown achievements. |
+| Downloadable résumé | Distinct, clearly labeled file link with format if helpful; verify file exists and remains up to date. Do not gate résumé behind contact form. |
+| Professional testimonials | Quote cards with actual consented, attributable content and relevant relationship; omit if no verified testimonials. No auto-scrolling essential quotes. |
 
-Loading: reserve layout with neutral L2 skeletons or concise spinner/status; no full-page blocking overlay for routine loads. Use aria-busy on affected regions; avoid duplicate announcements. Reduced motion uses static skeletons. Empty catalog: informative copy and reset filters. Error: clear message, retry where possible, no technical secrets. 404: clear “Page not found” heading, short explanation and return-home/project actions; use a restrained geometric accent if desired, no distracting animation. For résumé, provide a descriptive download link and only label PDF/file size when known. For unavailable media, use a neutral fallback with readable title/caption; no misleading stock image. Galleries, live demo links, repository links and downloadable assets must reflect actual availability.
+### Project and product components
 
-### Accessibility acceptance criteria
+| Feature | Component and interaction guidance |
+|---|---|
+| Featured projects | Large media-led showcases, asymmetric or full-width framing within content grid, actual project title/category/role, concise outcome or context and clear CTA. Project-native visuals remain authentic. |
+| Project catalogue with filters | Consistent 16 px corner cards and thumbnail aspect ratios, visible titles and useful metadata. Filter chips/controls with active state, result count and reset; preserve query/filter where useful and support keyboard. Responsive 1/2/3-column maximum based on fit. |
+| Dedicated project case studies | Opening summary with role, scope, timeframe/status and visual evidence; sections for problem/context, goals, constraints, decisions, implementation, architecture, results and learning as applicable. State uncertainty or unfinished work; separate personal contributions from team outcomes. |
+| Architecture diagrams | Diagram plus text explanation; high-contrast semantic nodes, labeled arrows, readable legends, mobile overflow/expanded alternative. No diagram solely made of unreadable screenshot text. |
+| Product screenshots and galleries | Responsive media grid or accessible carousel/lightbox, truthful captions, expanded view with keyboard close and next/previous; keep aspect ratio and project visual fidelity. No forced autoplay. |
+| Interactive product demonstrations | Optional isolated interactive preview, poster/fallback and meaningful link to full product if available; load on request or near viewport where appropriate; never simulate real functionality deceptively. |
+| Live demo and GitHub links | Distinct labeled actions with verified destinations and external-link affordance where appropriate; omit unavailable links and communicate not-public status accurately. |
+| Independent products and ventures | Product-led grid or featured showcase, factual current status and direct call-to-action. Distinguish launched, in development and conceptual work visibly. |
+| Currently building section | Date or status when meaningful; concise project teaser, progress narrative and next steps only when supported. No fabricated progress percentage or constant animation. |
 
-Target WCAG 2.2 AA for all routes, both themes and all states. Semantic landmarks, logical heading hierarchy, one primary H1, skip link, visible focus, no keyboard traps outside deliberate dialogs, and correct accessible names. Test Tab/Shift+Tab, Enter/Space, Escape and relevant arrow-key controls. Ensure focus is not hidden by fixed navigation. Prefer 44×44px targets; never fall below applicable WCAG AA target size/spacing requirements. Test text resize to 200%, reflow at 320 CSS px, screen readers, high-contrast/forced-colors behavior, reduced motion, touch and keyboard equivalents. Do not use color alone. Diagrams and images must have useful alternatives, form fields associated labels, and dynamic feedback announced with appropriate live regions. Do not claim conformance until the rendered site has been audited.
+### Knowledge and engagement components
 
-### Implementation architecture and token contract
+| Feature | Component and interaction guidance |
+|---|---|
+| Technical articles and insights | Editorial article cards with concise title, summary, relevant date/category; readable article screen with hierarchy, links, diagrams/code and optional table of contents. |
+| Article categories and search | Labeled search + filter chips with keyboard support, real search results, meaningful count/empty state and reset; do not hide results behind animation. |
+| Open-source contributions | List or cards with repository name, contribution summary and repository/PR links where permitted; avoid unverifiable activity counts. |
+| Contact form | Accessible minimal fields (name, email, message, optionally subject); labels, required indication, keyboard navigation, server/client feedback and recovery. Preserve input on recoverable failure. Show real send success only; provide an alternative direct email link. |
+| Social and professional links | Clearly labeled verified profile links, icon + accessible name; group by purpose and avoid irrelevant channels. |
+| Copy email interaction | Accessible button, copy actual public contact address, confirm only successful copy; on failure expose selectable email and mailto alternative. |
+| Contact call-to-action | Prominent, contextual invitation with clear outcome (“Get in touch” or “Discuss a project”). No aggressive repeated CTA, countdown or simulated availability. |
 
-Use shadcn/ui accessible base components with portfolio-specific reusable wrappers. The base shadcn source is treated as upstream code: **do not modify base components for portfolio customization**. Install/update them through the library workflow, then use wrapper composition, supported props, CSS classes and semantic tokens to adapt. If a primitive is missing, add a reusable wrapper or accessible custom primitive rather than cloning inconsistent styling across pages.
+### Quality gates for implementation
 
-Suggested Next.js-style structure (adapt to actual repository without moving files unnecessarily):
-
-```text
-DESIGN.md
-src/
-  app/
-    globals.css
-    page.tsx
-    projects/page.tsx
-    projects/[slug]/page.tsx
-    not-found.tsx
-  components/
-    ui/          # unmodified shadcn/ui base components
-    shared/      # portfolio design-system wrappers
-    layout/      # navigation, shell, footer, section layout
-    sections/    # homepage and case study compositions
-  lib/           # utilities and content integration
-```
-
-`globals.css` is the centralized runtime implementation of design tokens, not a competing source of design truth. Use CSS variables for mode-aware colors, layers, border strengths, focus, shadows, font roles, type sizes, radius, spacing, motion and z-index. Define light defaults and `.dark` overrides (or the repository's equivalent single theme selector); integrate a theme provider that persists Light/Dark/System. Map shadcn variables (`--background`, `--foreground`, `--card`, `--card-foreground`, `--popover`, `--popover-foreground`, `--primary`, `--primary-foreground`, `--secondary`, `--secondary-foreground`, `--muted`, `--muted-foreground`, `--accent`, `--accent-foreground`, `--border`, `--input`, `--ring`, `--destructive`, `--radius`) to appropriate semantic roles. In shadcn, `--secondary` is a supporting tonal control, not necessarily the brand Amber; expose a separate `--brand-secondary` / `--action-accent` role for amber. Map `--input` to an essential control outline, `--border` to a subtle neutral layer token, and `--ring` to a suitable focus token. Preserve the installed Tailwind/shadcn version's expected variable syntax.
-
-Use semantic names such as `--surface-neutral-0` through `--surface-neutral-3`, `--surface-primary-0` through `--surface-primary-3`, `--surface-secondary-0` through `--surface-secondary-3`, `--border-neutral-1` through `--border-neutral-3` (similarly for other families), `--control-outline-primary`, and `--on-surface-primary`. Map each directly to the active mode's YAML values. Expose wrappers with typed family/layer variants and context propagation; clamp depth at 3 and resolve transparent vs filled surfaces explicitly. Define reusable components such as `PortfolioButton`, `Surface`, `BentoCard`, `ProjectCard`, `TechTag`, `StatusBadge`, `FilterChip`, `FloatingNav`, `ThemeSwitcher`, `CaseStudyToc`, `ContactForm`, `MediaGallery`, `SectionHeading`, `LoadingSkeleton` and `EmptyState`. Component styles may use token-backed Tailwind utilities; never duplicate raw brand hex values or arbitrary radii, spacing or timing in page files. For intrinsic component sizing use CSS/layout constraints, not token duplication. Preserve native semantics, refs, event handling and primitive accessibility. Update DESIGN.md and globals.css together when approved design rules change.
+- Test light/dark/system and cinematic theme scope including portalled controls, hover/focus/active/disabled/error states; keyboard-only and touchscreen navigation; zoom and reflow; browser text preferences; long content and missing data.
+- Use semantic HTML, landmarks, skip link, meaningful heading levels, native form elements and accessible dialogs. Manage focus predictably when changing routes or opening surfaces; support keyboard, assistive technology and visibly labeled touch targets. Design for 44 px targets where practical (especially mobile), not tiny links embedded in elaborate art.
+- Recommended launch performance objectives, to be measured rather than assumed: p75 real-user LCP ≤ 2.5 s, INP ≤ 200 ms and CLS ≤ 0.1. Target a lean baseline with initial route JavaScript (including framework) around or below 250 KiB compressed as an engineering budget, subject to profiling. Keep optional WebGL/heavy motion outside the critical bundle, behind progressive loading and static fallback. Optimize fonts and images, prioritize the actual LCP asset, defer noncritical media/third-party scripts, and reserve geometry to prevent shifts. Do not sacrifice functional content to hit an arbitrary budget.
+- Validate reduced-motion and performance behavior with actual lower-capability mobile and keyboard tests; test all critical links and the real contact form contract. Target smooth interactions but do not promise a fixed frame rate on all devices.
+- A design rule is not proof of implementation compliance. Run automated contrast/accessibility checks and manual interaction review after rendering; measure real or representative performance and fix failures before release.
 
 ## Do's and Don'ts
 
-### Do
+**Do**
+- Keep the authentic personal identity and the visitor's primary path to work, résumé and contact immediately understandable.
+- Follow this file's semantic tokens and scale; translate to shared CSS with a theme-aware mapping.
+- Use distinct motion intensity by context; keep dramatic moments purposeful, with a static and accessible core.
+- Make both light and dark complete, including scoped cinematic colors, focus indicators and all component states.
+- Build expressive pages with deliberate negative space, constrained reading widths and varied compositions; give the main evidence priority over decorative branding.
+- Use original or appropriately licensed assets, real application media and verified professional claims.
+- Reuse unmodified shadcn/ui primitives, branded wrappers and purpose-built domain/motion components; preserve keyboard and assistive semantics.
+- Design and test across device sizes, touch and pointer modes, low capability and reduced-motion preferences.
+- Measure contrast, interaction accessibility, performance and layout stability; fix failures rather than accepting screenshots that merely look impressive.
 
-- Use the confirmed Petrol Blue & Amber palette and active-theme semantic roles.
-- Use neutral surfaces for structure, petrol for purposeful emphasis, amber sparingly.
-- Select layers by actual visual nesting, not DOM depth; match borders to the component's family and layer.
-- Use strong control boundaries where essential and test contrast on actual rendered surfaces.
-- Keep Bento cards flat, with contextual rounded corners and spacing.
-- Combine Bento composition with editorial sections, grids and technical case studies.
-- Keep all 28 approved features discoverable and responsive, with appropriate loading, empty, success, failure and focus states.
-- Show authentic project evidence, accurate experience and real links.
-- Prefer semantic HTML, accessible primitives, accessible text and reduced-motion support.
-- Preserve base shadcn/ui components and use wrappers and global CSS tokens.
-- Review all UI changes in both themes, on mobile/tablet/desktop, keyboard and touch.
+**Don't**
+- Do not revive prior design decisions except choices explicitly confirmed in this interview. Do not replace the selected palette or fonts by habit.
+- Do not make a generic grid-of-cards portfolio, force a conflicting animation in every section, or imitate another designer's exact interface.
+- Do not hardcode random colors, font sizes, corners or motion timings into arbitrary components. Keep the design rules and shared tokens synchronized.
+- Do not apply Amber text to light backgrounds without checking contrast, or white text on Amber by default. Never communicate status only through color.
+- Do not animate essential copy continuously, hide content until scroll/asset loading, hijack scrolling, flash effects, or use motion as a requirement for interaction.
+- Do not make an entirely desktop-specific experience that drops content on mobile, lock orientation, disable zoom or create horizontal page overflow.
+- Do not use heavy WebGL on every route, duplicate animation engines, auto-play sound, leave offscreen loops running, or trade legibility and responsiveness for novelty.
+- Do not modify base shadcn components just for branding, create duplicate primitives, or circumvent accessibility by rendering everything as custom canvas.
+- Do not add empty labels, decorative numbering, irrelevant badges, stock slogans, fictitious achievements/testimonials, nonfunctional actions or links that go nowhere.
+- Do not expose confidential client information, third-party private data, or private personal information in the name of authenticity.
 
-### Don't
+### Specification and maintenance
 
-- Do not turn every paragraph or section into a card, or make the site resemble an admin dashboard.
-- Do not use all three color families in every section or use amber for every button.
-- Do not add decorative borders/shadows to ordinary containers, create additional tonal levels, or reset layer inside nested cards arbitrarily.
-- Do not use raw muted brand color for body text, or assume subtle layer borders satisfy accessibility.
-- Do not hardcode values that belong to centralized tokens, modify base shadcn components, or create one-off variants unnecessarily.
-- Do not use hover-only behavior, inaccessible click targets, unlabelled controls, excessive motion or scroll hijacking.
-- Do not fabricate achievements, metrics, client names, screenshots, availability or project technical details.
-- Do not implement bilingual content or a language switcher in this English-only scope.
+This independent, newly authored design system uses version alpha of the Google Stitch DESIGN.md format. The YAML front matter uses supported token groups and component properties; the ten H2 sections follow the canonical order. Additional portfolio-specific implementation constraints remain within the appropriate Markdown sections rather than inventing incompatible token types. The exact derived state colors, type scale, spacing, radii, motion timings and layout breakpoints are initial design-system values chosen to operationalize the confirmed preferences; review these in rendered implementation and evolve them deliberately. File scope is design, not a claim that the portfolio features have already been built.
 
-### Final verification checklist
-
-- [ ] All 28 features implemented or explicitly tracked: floating pill navigation, balanced Bento hero, professional portrait, availability status, about me, engineering principles, work experience timeline, technical skills, technology stack, education, download résumé, featured projects, project catalog, project categories and filters, project case studies, architecture diagrams, project screenshot gallery, live demo links, GitHub repository links, currently working on, contact CTA, contact form, social media links, footer, theme switcher, back to top, custom 404 page, page loading states.
-- [ ] Theme roles and all three surface families match YAML in light/dark modes.
-- [ ] All border, radius, spacing, typography and motion rules are applied through tokens and wrappers.
-- [ ] Responsive layouts, real content, accessible states, keyboard interaction and reduced motion tested.
-- [ ] No base shadcn modifications or hardcoded token duplicates.
-- [ ] Official DESIGN.md lint run from the project root if the CLI is available: `npx @google/design.md lint DESIGN.md`.
-- [ ] Rendered accessibility audit completed before claiming WCAG conformance.
+Reference: [Google Stitch DESIGN.md specification](https://stitch.google.com/docs/design-md/specification/) and the [official open-source specification](https://github.com/google-labs-code/design.md/blob/main/docs/spec.md).

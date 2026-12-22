@@ -10,6 +10,7 @@ Personal portfolio for Anas Zulkifli (https://anaszulkifli.dev). Next.js 15 App 
 | `npm run dev` | Dev server with Turbopack at http://localhost:3000 |
 | `npm run build` | Production build (Turbopack, `output: "standalone"`) |
 | `npm start` | Serve the production build |
+| `npm run fonts` | Download Clash Display and General Sans into `assets/fonts/`. Runs automatically before dev, test and build |
 | `npm test` | Node's built-in test runner over `tests/*.test.ts`. It starts its own dev server on port 3107 and checks rendered HTML, so nothing else may be using that port |
 | `npx tsc --noEmit` | Strict type check |
 
@@ -21,19 +22,22 @@ Before finishing a change, run `npm test`, `npx tsc --noEmit` and `npm run build
 
 ```text
 DESIGN.md              # Design source of truth (see below)
-app/                   # Routes: page.tsx (home), projects/ (catalogue), projects/[slug]/, not-found.tsx, layout.tsx, providers.tsx,
+app/                   # Routes: page.tsx (home), projects/ (catalogue), projects/[slug]/, products/, about/, experience/, contact/,
+                       # not-found.tsx, layout.tsx, providers.tsx,
                        # globals.css (design tokens), robots.ts, sitemap.ts, opengraph-image.tsx
 components/ui/         # Base shadcn/ui primitives. Vendor code, do not edit
 components/custom/     # Wrappers, sections and layout (Hero, SiteHeader, PrimaryLinkButton, ...)
-data/                  # All content: profile, projects, experience, tech-stack, navigation
-lib/                   # utils.ts (cn), seo.ts, projectSeo.ts, ogImage.tsx, hooks (useActiveSection)
+data/                  # All content: profile, about, projects, products, experience, education, tech-stack, navigation
+lib/                   # utils.ts (cn), seo.ts, projectSeo.ts, ogImage.tsx, hooks (usePointerEffects)
 public/projects/<slug>/  # Project screenshots and media
 tests/                 # *.test.ts against the running dev server
+scripts/               # fetch-fonts.mjs
+assets/fonts/          # Git-ignored licensed fonts (see "Current state")
 deploy/, Dockerfile    # Production container and deploy scripts
 docs/superpowers/      # Earlier design specs and plans (historical, for the burgundy design)
 ```
 
-DESIGN.md suggests `components/shared/`, `layout/` and `sections/`. This repo uses `components/custom/` for all of these. Do not move files to match DESIGN.md's example tree unless asked.
+DESIGN.md suggests `components/brand/`, `portfolio/` and `motion/`. This repo uses `components/custom/` for all of these. Do not move files to match DESIGN.md's example tree unless asked.
 
 ## Code conventions
 
@@ -62,30 +66,31 @@ DESIGN.md suggests `components/shared/`, `layout/` and `sections/`. This repo us
 
 ### 1. DESIGN.md is the source of truth
 
-- Read the relevant sections of `DESIGN.md` before you create, change or review any UI. Exact values are in the YAML front matter. Semantic rules are in the prose: the four-level tonal surface algorithm, family-aware borders, typography roles, the responsive grid, shapes, elevation, motion, component specs and accessibility criteria.
+- Read the relevant sections of `DESIGN.md` before you create, change or review any UI. Exact values are in the YAML front matter. Semantic rules are in the prose: the theme and cinematic palettes, typography roles, the responsive grid, shapes, elevation, motion, component specs and accessibility criteria.
 - Do not introduce patterns that contradict it.
 - If a requirement is missing or ambiguous, ask the user. Do not invent a design decision.
 - Do not edit `DESIGN.md` or change an established design decision without explicit approval. When an approved rule changes, update `DESIGN.md` and `globals.css` together.
 
 ### 2. `app/globals.css` holds the tokens
 
-- Translate DESIGN.md into semantic CSS custom properties: colors, surface levels 0–3 per family (neutral, primary, secondary), border strengths, control outlines, focus, typography roles, radii, spacing, shadows, motion and z-index.
-- Light values go on `:root`, dark values on `.dark` (the class that `next-themes` sets, `attribute="class"`). Expose them to Tailwind through `@theme inline` so they are usable as utilities (`bg-…`, `text-…`, `rounded-…`).
-- Map the shadcn variables (`--background`, `--foreground`, `--primary`, `--secondary`, `--muted`, `--accent`, `--border`, `--input`, `--ring`, `--destructive`, `--card`, `--popover`, ...) to semantic roles. shadcn's `--secondary` is a supporting tonal role, so expose amber separately (for example `--brand-secondary` / `--action-accent`).
+- Translate DESIGN.md into semantic CSS custom properties: one color per DESIGN.md role, typography roles, radii, spacing, shadows, motion and z-index.
+- Light values go on `:root`, dark values on `.dark` (the class that `next-themes` sets, `attribute="class"`). `.cinematic` rescopes the same variables for a petrol section in either theme, so descendants need no special variants. Expose them to Tailwind through `@theme inline` so they are usable as utilities (`bg-…`, `text-…`, `rounded-…`).
+- shadcn variables take the same-named DESIGN.md role: `--accent` is **amber** and `--secondary` is tonal petrol. Base primitives use `accent` for hover and focus, so wrappers must override that (see `ThemeSwitcher`).
+- Duration utilities (`duration-hover`) read `--transition-duration-*`, not `--duration-*`.
 - Reuse an existing semantic token before adding one. Do not create component-specific tokens or duplicates.
 
 ### 3. shadcn/ui is the base library
 
 - Use an existing shadcn/ui primitive before you build from scratch. Add new ones with `npx shadcn@latest add <name>` (config in `components.json`), and only when a task needs one.
 - The shadcn registry now generates files that import `cn` from the `cn` npm package and Radix from the umbrella `radix-ui` package. After adding a primitive, change only those two imports to `@/lib/utils` and the matching `@radix-ui/react-*` package, install that package, and do not keep `cn` or `radix-ui` as dependencies. This is the one allowed edit to `components/ui/`.
-- `@/lib/utils` teaches tailwind-merge the custom type and shadow tokens. When `globals.css` adds a `text-*` or `shadow-*` token, add it there too, or `cn()` will drop it.
+- `@/lib/utils` teaches tailwind-merge the custom type and shadow tokens. When `globals.css` adds a `text-*`, `shadow-*` or named `--spacing-*` token, add it there too, or `cn()` will drop it.
 - Never edit files in `components/ui/` for styling, variants or behavior. Keep their accessibility, keyboard and focus behavior intact.
 
 ### 4. Customize with wrapper components
 
 - When a primitive needs customization, write a reusable wrapper in `components/custom/` that composes it (for example `PortfolioButton` wraps `Button`, and `ThemeSwitcher` composes `DropdownMenu`). Apply tokens through `className`, `cn()` and supported props. Do not copy the primitive's source.
 - Search `components/custom/` first, and extend an existing wrapper rather than adding a near-duplicate.
-- Wrappers must be type-safe, accessible, composable, responsive, and correct in both themes. DESIGN.md names the planned wrappers (`PortfolioButton`, `Surface`, `BentoCard`, `ProjectCard`, `TechTag`, `StatusBadge`, `FilterChip`, `FloatingNav`, `ThemeSwitcher`, ...). Use those names when you build them.
+- Wrappers must be type-safe, accessible, composable, responsive, and correct in both themes. Existing ones include `PortfolioButton`, `Surface`, `BentoCard`, `ProjectCard`, `ArrowLink`, `TechTag`, `StatusBadge`, `FilterChip`, `PageIntro`, `PageSection`, `FloatingNav` and `ThemeSwitcher`.
 
 ### 5. Workflow for any UI change
 
@@ -102,67 +107,29 @@ DESIGN.md suggests `components/shared/`, `layout/` and `sections/`. This repo us
 - No hardcoded hex or rgb colors and no arbitrary Tailwind values (`p-[13px]`, `bg-[#…]`, `rounded-[10px]`) in components or pages when a token applies.
 - Do not modify `components/ui/`. Do not bypass an existing wrapper.
 - Do not duplicate components or tokens.
-- No decorative shadows, gradients, glows, glassmorphism or cards-for-everything. Shadows are for floating UI only, per DESIGN.md "Elevation & Depth".
+- Flat by default. Shadows are for floating UI and card hover, and glass is for the navigation only, per DESIGN.md "Elevation & Depth". No cards-for-everything.
 - Avoid speculative abstractions. Build only what the current task needs.
 
-## Current state: design migration in progress
+## Current state
 
-`DESIGN.md` was rewritten for a new **Petrol Blue and Amber** system. Migration order: (1) tokens and theme, (2) base wrappers, (3) restyle existing sections, (4) new features.
+The site follows the **Premium Expressive Portfolio** DESIGN.md (petrol `#134E5E`, amber `#F5A623`).
 
-- **Done (step 1):** `app/globals.css` implements the DESIGN.md tokens. The theme follows Light, Dark and System (`defaultTheme="system"`). Inter, Space Grotesk and JetBrains Mono are loaded in `app/layout.tsx`.
-- **Done (step 2):** base wrappers in `components/custom/`:
-  - `PortfolioButton`: primary, accent, tonal, outline and ghost variants, plus `ghost-inverse` and `outline-inverse` for petrol panels; `asChild` for links.
-  - `ExternalLink`: a link that opens a new tab and tells screen readers.
-  - `TechTag` and `TechTagList`.
-  - `ThemeSwitcher`: a Light/Dark/System dropdown.
-  - `Surface`: passes family and level to nested surfaces for tonal layering.
-
-  Use these instead of styling a raw `Button` or `<a>` as a button.
-- **Done (step 3):** every existing section uses the new design.
-  - `FloatingNav`: the petrol pill, which replaces `SiteHeader`.
-  - Bento `Hero`.
-  - `ProjectCard` in `SelectedWork`.
-  - `Experience` timeline and `TechStack`.
-  - `SiteFooter` with the inverse contact panel.
-  - The project page.
-
-  Shared pieces: `BentoCard` (a `Surface` with card shape), `StatusBadge`, `PageSection` (anchor, section gap and heading), and the `page-container` utility in `globals.css`.
-
-  The legacy token aliases are gone. The favicon (`app/icon.svg`) and the OG images (`lib/ogImage.tsx`, which mirrors the hex values because image rendering can't read CSS variables) use the petrol palette.
-- **Done (step 4, group A):**
-  - `/projects` catalogue (`app/projects/page.tsx`): a Mobile/Web `FilterChip` filter kept in `?type=`, a result count and compact `ProjectCard`s with a `ProjectCover`. It renders per request because it reads `searchParams`.
-  - Custom 404 (`app/not-found.tsx`).
-  - Floating `BackToTop`.
-  - `ScreenLightbox`: full-size gallery screens with previous/next and arrow keys.
-  - A petrol `app/favicon.ico`.
-
-  `catalogLink` and `NavItem` live in `data/navigation.ts`.
+- **Fonts:** the ITF Free Font License allows self-hosting Clash Display and General Sans but forbids sharing them through a repository. Never commit `assets/fonts/`. `scripts/fetch-fonts.mjs` downloads them with pinned checksums, so a clean build needs access to fontshare.com. The Docker image contains the fonts, so keep its registry package private. Geist Mono comes from `next/font/google`.
+- **Home** is a set of summaries: cinematic `Hero`, `SelectedWork`, `TechStack`, `ExperienceHighlights`, `CurrentlyBuilding`, `About`, `ContactSection`. Full content lives on `/about` (story, principles), `/experience` (timeline, education, résumé), `/products` and `/contact`. `navLinks` in `data/navigation.ts` drives the nav, mobile menu, footer and sitemap.
+- **Full-bleed openings** (home hero, project pages) use `cinematic under-header` to run behind the sticky nav. Everything else uses `page-container`.
+- **Metadata:** top-level routes use `getPageMetadata` from `lib/seo.ts`.
+- **Content rules:** copy in `data/about.ts` and `data/products.ts` must stay factual; the owner's CV is the source. `/products` lists only the owner's own products. The résumé is `public/resume.pdf`; update `fileLabel` in `data/profile.ts` when you replace it.
+- **Motion:**
+  - Entrances are CSS: `stagger-rise`, `animate-unmask`, `animate-image-reveal`.
+  - `SectionReveal` (in the layout) handles `data-reveal`, `data-reveal-stagger` and `data-reveal-image`, below the fold only.
+  - `Tilt`, `Magnetic` and the hero parallax use Framer Motion, gated by `usePointerEffects` (fine pointer, motion allowed).
+  - `HeroArt` loops pause from a button, offscreen and in hidden tabs.
+  - Route changes use React's `<ViewTransition>` through `PageTransition` and `SharedCover`, enabled by `experimental.viewTransition` in `next.config.ts`. That flag makes Next.js use its bundled experimental React; recheck it when upgrading. Wrap every page's `<main>` in `PageTransition`.
+  - Reduced motion disables all of it.
 - **Modals and sticky positioning:** keep `<html>` free of `overflow` rules. Radix modals lock scrolling with `overflow: hidden` on `<body>`; this only works with the sticky `FloatingNav` while `<body>`'s overflow propagates to the viewport.
-- **Lightbox and mobile menu use Radix Dialog directly:** shadcn's `DialogContent` always renders a fixed black overlay, which can't use the `scrim` token without editing the vendor file.
-- **Done (home page migration):**
-  - The home page follows DESIGN.md's sequence: hero, About, Currently working on (`#now`), featured projects (`#projects`), Experience, Technology stack (`#skills`), Engineering principles, Education, Contact (`#contact`).
-  - Copy for About, current work and principles lives in `data/about.ts`. It must stay factual; the owner's CV is the source.
-  - Featured projects use a two-column grid of `ProjectCard`s. The whole card is the link. Screen galleries appear only on project pages.
-  - `ContactSection` is the inverse petrol panel. The footer is flat and neutral.
-  - `TechTagList withLogos` shows official Simple Icons marks through `TechLogo`, in the current text colour. Bloc and Codex have no mark.
-  - The résumé is `public/resume.pdf`, configured by `resume` in `data/profile.ts`, and downloaded through `ResumeButton`. Update `fileLabel` when you replace the PDF.
-  - Motion is CSS only:
-    - the hero uses the `hero-enter` utility (500ms, 60ms stagger);
-    - sections reveal once through `SectionReveal` and `data-reveal` on `PageSection`, and only below the fold;
-    - reduced motion disables both.
-  - A "Skip to content" link targets `#main-content` on every `<main>`.
-  - The full nav pill shows from `lg`; below that the compact header and menu are used.
-- **Brand icon (AZ monogram):**
-  - One geometry, a fused A and Z, drives everything. Its paths live in `components/custom/BrandIcon.tsx` and `brand/make-icons.cjs`; keep them in sync.
-  - `BrandIcon` has two variants: "monogram" in the nav, where the A takes the text colour, and "tile" in the footer.
-  - `node brand/make-icons.cjs "$PWD"` regenerates:
-    - `app/icon.svg`, `app/favicon.ico` and `app/apple-icon.png`;
-    - `public/icons/*.png`, which `app/manifest.ts` uses;
-    - the `brand/` exports: light, dark, single-colour and maskable variants as SVG plus 1024px PNG.
-  - Colours are DESIGN.md's, not the reference sheet's.
+- **Lightbox and mobile menu use Radix Dialog directly:** shadcn's `DialogContent` always renders a fixed black overlay, which can't use the `overlay` token without editing the vendor file.
+- **Brand icon (AZ monogram):** the paths live in `components/custom/BrandIcon.tsx` and `brand/make-icons.cjs`; keep them in sync. `node brand/make-icons.cjs "$PWD"` regenerates `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png`, `public/icons/*.png` and the `brand/` exports. `lib/ogImage.tsx` and `app/manifest.ts` mirror hex values because they can't read CSS variables.
 - **Not done:**
   - Contact form: no delivery service yet (Resend was declined for now).
-  - Deeper case studies.
-  - HSEntra has no project page yet.
-
-Follow DESIGN.md and the existing wrappers for new work.
+  - Insights: no articles yet.
+  - Deeper case studies, and HSEntra screenshots.

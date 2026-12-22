@@ -1,35 +1,34 @@
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-
+import { ArrowLink } from "@/components/custom/ArrowLink";
 import { PageSection } from "@/components/custom/PageSection";
-import { PortfolioButton } from "@/components/custom/PortfolioButton";
 import { ProjectCard } from "@/components/custom/ProjectCard";
 import { catalogLink } from "@/data/navigation";
 import { featuredSlugs, getProject, projects, type Project } from "@/data/projects";
+import { cn } from "@/lib/utils";
 
 const featuredProjects = featuredSlugs
   .map((slug) => getProject(slug))
   .filter((project): project is Project => project !== undefined);
 
-/** DESIGN.md featured projects: a two-column card grid, one column on small screens. */
+/** The first and last featured projects span the grid; the ones between sit side by side. */
 export function SelectedWork() {
-  return (
-    <PageSection id="projects" title="Selected work">
-      <ul className="grid gap-grid md:grid-cols-2">
-        {featuredProjects.map((project) => (
-          <li key={project.slug}>
-            <ProjectCard project={project} />
-          </li>
-        ))}
-      </ul>
+  const last = featuredProjects.length - 1;
 
-      <PortfolioButton asChild variant="outline" className="mt-8 lg:mt-12">
-        <Link href={catalogLink.href}>
-          Explore projects
-          <span className="sr-only">: all {projects.length}</span>
-          <ArrowRight aria-hidden="true" />
-        </Link>
-      </PortfolioButton>
+  return (
+    <PageSection
+      id="projects"
+      title="Selected work"
+      action={<ArrowLink href={catalogLink.href}>All {projects.length} projects</ArrowLink>}
+    >
+      <ul data-reveal-stagger className="grid gap-grid md:grid-cols-2">
+        {featuredProjects.map((project, index) => {
+          const isShowcase = index === 0 || index === last;
+          return (
+            <li key={project.slug} className={cn("min-w-0", isShowcase && "md:col-span-2")}>
+              <ProjectCard project={project} layout={isShowcase ? "showcase" : "card"} reversed={index === last} />
+            </li>
+          );
+        })}
+      </ul>
     </PageSection>
   );
 }

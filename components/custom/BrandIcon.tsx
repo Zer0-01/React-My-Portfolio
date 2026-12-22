@@ -18,10 +18,10 @@ export function BrandIcon({ variant = "monogram", className }: BrandIconProps) {
   if (variant === "tile") {
     return (
       <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false" className={cn("size-8 shrink-0", className)}>
-        <rect width="100" height="100" rx="24" className="fill-inverse-surface" />
+        <rect width="100" height="100" rx="24" className="fill-petrol" />
         <g transform="translate(11.24 12.76) scale(0.76)">
-          <path d={letterA} className="fill-inverse-on-surface" />
-          <path d={letterZ} className="fill-action-accent" />
+          <path d={letterA} className="fill-white" />
+          <path d={letterZ} className="fill-accent" />
         </g>
       </svg>
     );
@@ -30,7 +30,7 @@ export function BrandIcon({ variant = "monogram", className }: BrandIconProps) {
   return (
     <svg viewBox="2 6 98 86" aria-hidden="true" focusable="false" className={cn("h-6 w-auto shrink-0", className)}>
       <path d={letterA} className="fill-current" />
-      <path d={letterZ} className="fill-action-accent" />
+      <path d={letterZ} className="fill-accent" />
     </svg>
   );
 }

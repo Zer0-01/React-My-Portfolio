@@ -1,13 +1,17 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 
 /**
  * Fades each `[data-reveal]` section in once as it scrolls into view (DESIGN.md section reveal).
  * Only sections below the fold are hidden, and only after hydration, so nothing in view flickers
- * and content stays visible without JavaScript. Does nothing under reduced motion.
+ * and content stays visible without JavaScript. Runs again on each route. Does nothing under reduced
+ * motion.
  */
 export function SectionReveal() {
+  const pathname = usePathname();
+
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
@@ -31,7 +35,7 @@ export function SectionReveal() {
       observer.observe(section);
     }
     return () => observer.disconnect();
-  }, []);
+  }, [pathname]);
 
   return null;
 }

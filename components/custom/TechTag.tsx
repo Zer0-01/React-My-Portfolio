@@ -8,12 +8,12 @@ interface TechTagProps {
   className?: string;
 }
 
-/** DESIGN.md technical tag: compact mono label on neutral L2, 4px corners, optional logo. Not interactive. */
+/** DESIGN.md technical tag: compact mono label on a muted fill, 4px corners, optional logo. Not interactive. */
 export function TechTag({ children, withLogo = false, className }: TechTagProps) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-xs bg-surface-neutral-2 px-2 py-1 font-mono text-technical text-on-surface",
+        "inline-flex items-center gap-1.5 rounded-xs bg-muted px-2 py-1 font-mono text-mono text-foreground",
         className,
       )}
     >

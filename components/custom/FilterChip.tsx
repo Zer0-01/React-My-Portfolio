@@ -21,10 +21,10 @@ export function FilterChip({ href, selected, children }: FilterChipProps) {
       scroll={false}
       aria-current={selected ? "true" : undefined}
       className={cn(
-        "inline-flex min-h-control items-center gap-2 rounded-full border px-4 text-label-md transition-colors duration-fast ease-standard",
+        "inline-flex min-h-control items-center gap-2 rounded-full border px-4 text-label-md transition-colors duration-state ease-state",
         selected
           ? "border-primary bg-primary text-primary-foreground"
-          : "border-control-outline-neutral bg-surface-neutral-1 text-on-surface hover:bg-surface-neutral-2",
+          : "border-input bg-muted text-foreground hover:bg-secondary-hover",
       )}
     >
       {selected && <Check aria-hidden="true" className="size-4" />}

@@ -15,18 +15,18 @@ const openButtonClass = "absolute inset-0 cursor-zoom-in rounded-sm focus-visibl
 
 /** Mobile apps: every screen side by side at the real phone ratio (first three on small viewports).
     All current phone captures are ~0.46 wide-to-tall, so one ratio fits them all.
-    The gallery is one tonal level above its parent; each screen frame one level above that. */
+    Frames sit on a muted panel. */
 function MobileScreens({ title, screens }: Omit<ScreenGalleryProps, "format">) {
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   return (
-    <Surface className="rounded-md p-4 sm:p-8">
+    <Surface tone="muted" className="rounded-xl p-4 sm:p-8">
       <ul className="grid grid-cols-3 gap-4 md:grid-cols-5">
         {screens.map((src, index) => (
           <Surface
             as="li"
             key={src}
-            className={cn("relative aspect-[591/1280] overflow-hidden rounded-sm", index >= 3 && "hidden md:block")}
+            className={cn("relative aspect-phone overflow-hidden rounded-md", index >= 3 && "hidden md:block")}
           >
             <button
               type="button"
@@ -63,8 +63,8 @@ function DesktopScreens({ title, screens }: Omit<ScreenGalleryProps, "format">) 
   const panelId = useId();
 
   return (
-    <Surface className="rounded-md p-4 sm:p-8">
-      <Surface id={panelId} className="relative aspect-video overflow-hidden rounded-sm">
+    <Surface tone="muted" className="rounded-xl p-4 sm:p-8">
+      <Surface id={panelId} className="relative aspect-video overflow-hidden rounded-md">
         {/* Every screen stays mounted so each one is already loaded before it is shown.
             The selected screen fades in on top; the previous one hides only after that fade ends. */}
         {screens.map((src, index) => {
@@ -74,8 +74,8 @@ function DesktopScreens({ title, screens }: Omit<ScreenGalleryProps, "format">) 
               key={src}
               aria-hidden={!isSelected}
               className={cn(
-                "absolute inset-0 transition-opacity duration-fast ease-standard",
-                isSelected ? "z-10 opacity-100" : "opacity-0 delay-150",
+                "absolute inset-0 transition-opacity duration-hover ease-state",
+                isSelected ? "z-10 opacity-100" : "opacity-0 delay-hover",
               )}
             >
               <Image
@@ -98,8 +98,7 @@ function DesktopScreens({ title, screens }: Omit<ScreenGalleryProps, "format">) 
 
       <ul
         aria-label={`${title} screens`}
-        className="mt-4 grid max-w-md gap-2"
-        style={{ gridTemplateColumns: `repeat(${screens.length}, minmax(0, 1fr))` }}
+        className="mt-4 grid max-w-2xl grid-cols-3 gap-2 sm:grid-cols-6"
       >
         {screens.map((src, index) => {
           const isSelected = index === selected;
@@ -112,11 +111,11 @@ function DesktopScreens({ title, screens }: Omit<ScreenGalleryProps, "format">) 
                 aria-controls={panelId}
                 onClick={() => setSelected(index)}
                 className={cn(
-                  "relative block aspect-video w-full overflow-hidden rounded-xs border-2 transition-colors duration-fast ease-standard",
-                  isSelected ? "border-control-outline-primary" : "border-transparent hover:border-outline",
+                  "relative block aspect-video w-full overflow-hidden rounded-xs border-2 transition-colors duration-hover ease-state",
+                  isSelected ? "border-ring" : "border-transparent hover:border-input",
                 )}
               >
-                <Image src={src} alt="" fill sizes="80px" className="object-cover object-top" />
+                <Image src={src} alt="" fill sizes="112px" className="object-cover object-top" />
               </button>
             </li>
           );

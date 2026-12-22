@@ -50,10 +50,10 @@ function parseMonth(value: string) {
   return { year, month: months[Number(month) - 1] };
 }
 
-/** "Sep 2024 – Now", "Sep 2024 – Dec 2025", or "Mar – Aug 2024" within one year. */
+/** "Sep 2024 – Present", "Sep 2024 – Dec 2025", or "Mar – Aug 2024" within one year. */
 export function formatPeriod({ start, end }: Period): string {
   const from = parseMonth(start);
-  if (end === null) return `${from.month} ${from.year} – Now`;
+  if (end === null) return `${from.month} ${from.year} – Present`;
 
   const to = parseMonth(end);
   return from.year === to.year
